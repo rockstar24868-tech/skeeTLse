@@ -211,6 +211,19 @@
       border-radius: 50%;
       border: 4px solid var(--bg);
       background: var(--offline);
+      cursor: help;
+      transition: background .2s, box-shadow .2s;
+    }
+    .status-dot.is-away {
+      animation: away-pulse 1.5s ease-in-out infinite;
+    }
+    .status-dot:hover {
+      box-shadow: 0 0 0 3px var(--bg), 0 0 12px currentColor;
+      transform: scale(1.12);
+    }
+    @keyframes away-pulse {
+      0%, 100% { background: #777d86; box-shadow: 0 0 4px #777d86; }
+      50% { background: #527b62; box-shadow: 0 0 9px rgba(82, 123, 98, .55); }
     }
 
     /* Новогодняя шапка сидит на верхнем левом краю круга.
@@ -910,10 +923,15 @@
     };
 
     // game (необязательно): { appId, icon } — тогда показываем крупный блок с обложкой
-    function showStatus(text, color, game) {
+    function showStatus(text, color, game, presence) {
       $("nowText").textContent = text;
       $("nowDot").style.background = color;
-      $("statusDot").style.background = color;
+      const avatarDot = $("statusDot");
+      avatarDot.style.background = color;
+      const presenceKey = String(presence || "").trim().toLowerCase();
+      avatarDot.classList.toggle("is-away", presenceKey === "away" || presenceKey === "snooze");
+      avatarDot.title = game ? "В сети — играет в " + text : text;
+      avatarDot.setAttribute("aria-label", avatarDot.title);
       $("now").classList.toggle("playing", Boolean(game));
 
       $("nowLabel").hidden = !game;
@@ -947,12 +965,12 @@
       }
 
       if (data.game) {
-        showStatus(data.game, "var(--online)", { appId: data.gameId, icon: data.gameIcon });
+        showStatus(data.game, "var(--online)", { appId: data.gameId, icon: data.gameIcon }, data.persona || data.state);
         return;
       }
 
       const persona = String(data.persona || data.state || "offline").trim().toLowerCase();
-      showStatus(STATUS_TEXT[persona] || "В сети", STATUS_COLOR[persona] || "var(--online)");
+      showStatus(STATUS_TEXT[persona] || "В сети", STATUS_COLOR[persona] || "var(--online)", null, persona);
     }
 
     async function fetchSteamJson() {

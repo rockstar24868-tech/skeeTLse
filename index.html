@@ -1001,11 +1001,29 @@
     }
 
     async function fetchSteamJson() {
-      try {
-        const res = await fetch(CONFIG.statusUrl + "?_=" + Date.now(), { cache: "no-store" });
-        if (res.ok) return await res.json();
-      } catch (e) { /* локальный компьютер выключен или туннель недоступен */ }
-      return null;
+      // raw.githubusercontent.com и GitHub Pages могут отдавать разные
+      // закешированные копии. Берём ту, у которой новее updated.
+      const sources = [
+        CONFIG.statusUrl,
+        new URL("steam.json", location.href).href
+      ];
+      const results = await Promise.all(sources.map(async source => {
+        try {
+          const separator = source.includes("?") ? "&" : "?";
+          const res = await fetch(source + separator + "_=" + Date.now(), {
+            cache: "no-store",
+            headers: { "Cache-Control": "no-cache" }
+          });
+          if (!res.ok) return null;
+          const data = await res.json();
+          return data && typeof data === "object" ? data : null;
+        } catch (e) {
+          return null;
+        }
+      }));
+      return results
+        .filter(Boolean)
+        .sort((a, b) => Number(b.updated || 0) - Number(a.updated || 0))[0] || null;
     }
 
     function lastPathPart(url) {

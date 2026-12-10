@@ -221,6 +221,30 @@
       box-shadow: 0 0 0 3px var(--bg), 0 0 12px currentColor;
       transform: scale(1.12);
     }
+    .status-dot::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      right: -8px;
+      bottom: calc(100% + 10px);
+      padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 9px;
+      background: rgba(12,12,20,.96);
+      color: #fff;
+      font: 500 12px/1.2 "Space Grotesk", sans-serif;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity .18s, transform .18s, visibility .18s;
+      pointer-events: none;
+      z-index: 8;
+    }
+    .status-dot:hover::after {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
     @keyframes away-pulse {
       0%, 100% { background: #777d86; box-shadow: 0 0 4px #777d86; }
       50% { background: #527b62; box-shadow: 0 0 9px rgba(82, 123, 98, .55); }
@@ -927,10 +951,13 @@
       $("nowText").textContent = text;
       $("nowDot").style.background = color;
       const avatarDot = $("statusDot");
-      avatarDot.style.background = color;
       const presenceKey = String(presence || "").trim().toLowerCase();
+      const dotColor = ({ online: "var(--online)", busy: "var(--busy)", away: "var(--away)", snooze: "var(--away)", trade: "var(--online)", play: "var(--online)", offline: "var(--offline)" })[presenceKey] || color;
+      avatarDot.style.background = dotColor;
       avatarDot.classList.toggle("is-away", presenceKey === "away" || presenceKey === "snooze");
-      avatarDot.title = game ? "В сети — играет в " + text : text;
+      const presenceLabel = STATUS_TEXT[presenceKey] || text;
+      avatarDot.title = game ? presenceLabel + " — играет в " + text : presenceLabel;
+      avatarDot.dataset.tooltip = avatarDot.title;
       avatarDot.setAttribute("aria-label", avatarDot.title);
       $("now").classList.toggle("playing", Boolean(game));
 

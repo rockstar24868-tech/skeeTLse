@@ -901,7 +901,8 @@
        3. если нет ни того ни другого — честно пишем, что связи со Steam нет. */
     const STATUS_TEXT = {
       online: "В сети", busy: "Не беспокоить", away: "Отошёл", snooze: "Отошёл",
-      trade: "В сети", play: "В сети · хочет играть", offline: "Не в сети"
+      trade: "Ищет обмен", play: "Хочет играть", "looking to trade": "Ищет обмен",
+      "looking to play": "Хочет играть", "in-game": "В игре", offline: "Не в сети"
     };
     const STATUS_COLOR = {
       online: "var(--online)", busy: "var(--busy)", away: "var(--away)", snooze: "var(--away)",
@@ -946,11 +947,11 @@
       }
 
       if (data.game) {
-        showStatus(data.game, "var(--cyan)", { appId: data.gameId, icon: data.gameIcon });
+        showStatus(data.game, "var(--online)", { appId: data.gameId, icon: data.gameIcon });
         return;
       }
 
-      const persona = data.persona || data.state || "offline";
+      const persona = String(data.persona || data.state || "offline").trim().toLowerCase();
       showStatus(STATUS_TEXT[persona] || "В сети", STATUS_COLOR[persona] || "var(--online)");
     }
 

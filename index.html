@@ -536,6 +536,7 @@
       backface-visibility: hidden;
     }
     .now, .player, .link, .game {
+      transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
       transition: transform .18s cubic-bezier(.2,.75,.25,1), border-color .2s, box-shadow .2s;
       will-change: transform;
     }

@@ -1,9 +1,4 @@
-"""Local Steam presence bridge for the skeeTLse website.
-
-Polls Steam and the local Windows process list. If cs2.exe is running, publishes
-Counter-Strike 2 even when Steam's public summary is stale or reports another app.
-Secrets stay in steam_key.txt and github_token.txt and are never printed.
-"""
+"""Local Steam presence bridge for the skeeTLse website."""
 import base64
 import json
 import os
@@ -69,7 +64,7 @@ def cs2_is_running():
             capture_output=True, text=True, timeout=8,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)
         )
-        return "cs2.exe" in result.stdout.lower()
+        return any(line.strip().lower().startswith('"cs2.exe"') for line in result.stdout.splitlines())
     except Exception:
         return False
 
@@ -83,15 +78,15 @@ def github_get(token):
     }
     try:
         data = request_json(GITHUB + f"?ref={BRANCH}", headers)
-        return headers, data.get("sha")
+        return headers, data.get("sha"), data.get("content", "")
     except urllib.error.HTTPError as e:
         if e.code == 404:
-            return headers, None
+            return headers, None, ""
         raise
 
 
 def publish(token, payload):
-    headers, sha = github_get(token)
+    headers, sha, _ = github_get(token)
     raw = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
     body = {
         "message": "Update live Steam presence",
@@ -110,17 +105,15 @@ def main():
     if not steam_key:
         raise SystemExit("Add Steam Web API key to steam_key.txt.")
     if not github_token:
-        raise SystemExit(
-            "Add a GitHub fine-grained token with Contents: Read and write "
-            "for this repository to github_token.txt."
-        )
+        raise SystemExit("Add a GitHub token with Contents: Read and write to github_token.txt.")
 
-    print("Steam bridge started; polling every 15 seconds. Ctrl+C to stop.")
+    print("Steam bridge started; polling every 15 seconds.", flush=True)
     last_signature = None
     while True:
         try:
             data = steam_profile(steam_key)
-            if cs2_is_running():
+            running = cs2_is_running()
+            if running:
                 data.update({
                     "game": "Counter-Strike 2",
                     "gameId": "730",
@@ -128,20 +121,25 @@ def main():
                     "state": "in-game",
                     "persona": "in-game",
                 })
+            elif data.get("gameId") == "730":
+                # Steam's public summary can lag after CS2 closes.
+                # Trust the local process list for this specific game.
+                data.update({"game": "", "gameId": "", "gameIcon": "",
+                             "state": "online", "persona": "online"})
             data["updated"] = int(time.time())
             signature = (data.get("game", ""), data.get("gameId", ""),
                          data.get("state", ""), data.get("persona", ""))
             if signature != last_signature:
                 publish(github_token, data)
                 last_signature = signature
-                print("Published:", data.get("game") or data.get("persona"))
+                print("Published:", data.get("game") or data.get("persona"), flush=True)
             else:
-                print("No status change:", data.get("game") or data.get("persona"))
+                print("No status change:", data.get("game") or data.get("persona"), flush=True)
         except KeyboardInterrupt:
-            print("Steam bridge stopped.")
+            print("Steam bridge stopped.", flush=True)
             return
         except Exception as exc:
-            print("Update failed:", type(exc).__name__)
+            print("Update failed:", type(exc).__name__, flush=True)
         time.sleep(POLL_SECONDS)
 
 

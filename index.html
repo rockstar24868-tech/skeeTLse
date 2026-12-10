@@ -955,7 +955,7 @@
       const dotColor = ({ online: "var(--online)", busy: "var(--busy)", away: "var(--away)", snooze: "var(--away)", trade: "var(--online)", play: "var(--online)", offline: "var(--offline)" })[presenceKey] || color;
       avatarDot.style.background = dotColor;
       avatarDot.classList.toggle("is-away", presenceKey === "away" || presenceKey === "snooze");
-      const presenceLabel = STATUS_TEXT[presenceKey] || text;
+      const presenceLabel = presenceKey === "away" || presenceKey === "snooze" ? "Отошёл" : presenceKey === "offline" ? "Не в сети" : "В сети";
       avatarDot.title = presenceLabel;
       avatarDot.dataset.tooltip = avatarDot.title;
       avatarDot.setAttribute("aria-label", avatarDot.title);

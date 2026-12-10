@@ -55,6 +55,10 @@
     @keyframes hue-cycle { from { --hue: 0; } to { --hue: 360; } }
     @keyframes glow-hue  { to { filter: hue-rotate(360deg); } }
     @keyframes shimmer   { to { background-position: 300% 0; } }
+    @keyframes neon-breathe {
+      0%, 100% { box-shadow: 0 0 10px hsl(var(--hue) 100% 60% / .28), 0 0 28px hsl(calc(var(--hue) + 70) 100% 58% / .18), inset 0 0 18px hsl(var(--hue) 100% 60% / .07); }
+      50% { box-shadow: 0 0 18px hsl(var(--hue) 100% 62% / .58), 0 0 52px hsl(calc(var(--hue) + 100) 100% 58% / .34), inset 0 0 26px hsl(var(--hue) 100% 60% / .13); }
+    }
     @keyframes pulse  { 50% { opacity: .3; } }
     @keyframes flicker {
       0%, 18%, 22%, 62%, 64%, 100% { opacity: 1; }
@@ -519,6 +523,7 @@
         linear-gradient(180deg, rgba(255,255,255,.055), rgba(8,10,20,.62));
       background-blend-mode: screen, normal;
     }
+    .card, .side { animation: neon-breathe 3.2s ease-in-out infinite; }
 
     /* ---------- Мобильная производительность и адаптация ---------- */
     @media (max-width: 600px) {
@@ -529,7 +534,7 @@
         align-items: flex-start;
         padding: max(18px, env(safe-area-inset-top)) 12px max(24px, env(safe-area-inset-bottom));
       }
-      .stage { width: min(100%, 400px); margin: auto; animation: none; }
+      .stage { width: min(100%, 400px); margin: auto; animation: hue-cycle 18s linear infinite; }
       .card {
         max-height: none;
         overflow: visible;

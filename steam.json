@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
+  "game": "PEAK",
+  "gameId": "3527290",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/3527290/capsule_184x69.jpg",
   "lastOnline": 1796928661,
   "playtime": {
     "10": 2.8,
@@ -129,5 +129,5 @@
       "total": 2.7
     }
   ],
-  "updated": 1796929041
+  "updated": 1796929371
 }

@@ -871,7 +871,12 @@
       $("hours2w").textContent = hours != null ? formatHours(+hours) + " за 2 нед." : "";
     }
 
+    let renderedGamesKey = null;
     function buildGames(games) {
+      const key = JSON.stringify(games);
+      if (key === renderedGamesKey) return;
+      renderedGamesKey = key;
+
       const box = $("games");
       box.textContent = "";
       if (!games.length) {
@@ -970,7 +975,7 @@
         : "";
       cover.hidden = !src;
       if (src) {
-        cover.src = src;
+        if (cover.getAttribute("src") !== src) cover.src = src;
         cover.onerror = () => { cover.hidden = true; $("nowDot").hidden = false; };
       }
       $("nowDot").hidden = Boolean(src);

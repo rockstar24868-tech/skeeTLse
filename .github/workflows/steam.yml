@@ -1,135 +1,97 @@
+
 name: Update Steam status
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"   # GitHub не запускает чаще, чем раз в 5 минут
   workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
 
 jobs:
   update:
+    name: Update Steam status
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - name: Fetch Steam profile
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Get Steam status
         env:
           STEAM_ID: "76561198777050284"
           STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
         run: |
           python3 - <<'PY'
-          import os, re, json, time, urllib.request
-          import xml.etree.ElementTree as ET
+          import os
+          import json
+          import time
+          import urllib.request
 
-          STEAM_ID = os.environ["STEAM_ID"]
-          KEY = os.environ.get("STEAM_API_KEY", "")
+          steam_id = os.environ["STEAM_ID"]
+          api_key = os.environ.get("STEAM_API_KEY", "")
 
-          PERSONA = {0: "offline", 1: "online", 2: "busy", 3: "away", 4: "snooze", 5: "trade", 6: "play"}
+          url = (
+              "https://api.steampowered.com/"
+              "ISteamUser/GetPlayerSummaries/v2/"
+              f"?key={api_key}&steamids={steam_id}"
+          )
 
+          if not api_key:
+              raise RuntimeError("STEAM_API_KEY is missing")
 
-          def get(url):
-              request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-              return urllib.request.urlopen(request, timeout=20).read()
+          request = urllib.request.Request(
+              url,
+              headers={"User-Agent": "Mozilla/5.0"}
+          )
 
+          with urllib.request.urlopen(request, timeout=30) as response:
+              result = json.loads(response.read())
 
-          def last_segment(url):
-              return (url or "").rstrip("/").split("/")[-1]
+          players = result.get("response", {}).get("players", [])
 
+          if not players:
+              raise RuntimeError("Steam profile not found or API error")
 
-          def minutes_from_message(message):
-              """'Last Online 2 days, 3 hrs, 5 mins ago' -> минуты. Если такой фразы нет — None."""
-              if not re.search(r"last online", message, re.I):
-                  return None
-              units = {"day": 1440, "hr": 60, "min": 1}
-              return sum(int(n) * units[u.lower()] for n, u in re.findall(r"(\d+)\s*(day|hr|min)", message, re.I))
+          player = players[0]
 
+          game = player.get("gameextrainfo", "")
+          game_id = str(player.get("gameid", "")) if game else ""
 
-          def parse_xml(xml_text):
-              """Публичный XML профиля: ник, аватар, статус, текущая игра, недавние игры."""
-              root = ET.fromstring(xml_text)
-              text = lambda path: (root.findtext(path) or "").strip()
+          data = {
+              "name": player.get("personaname", ""),
+              "avatar": player.get("avatarfull", ""),
+              "state": "in-game" if game else "online",
+              "persona": "online",
+              "privacy": "public",
+              "game": game,
+              "gameId": game_id,
+              "gameIcon": (
+                  f"https://cdn.cloudflare.steamstatic.com/steam/apps/{game_id}/capsule_184x69.jpg"
+                  if game_id else ""
+              ),
+              "lastOnline": player.get("lastlogoff"),
+              "updated": int(time.time())
+          }
 
-              if not text("steamID"):
-                  raise ValueError("профиль не найден")
-
-              now = int(time.time())
-              game = text("inGameInfo/gameName")
-              online_state = text("onlineState")
-              minutes_ago = minutes_from_message(text("stateMessage"))
-
-              played = root.findall("mostPlayedGames/mostPlayedGame")
-              number = lambda value: float((value or "0").replace(",", "") or 0)
-
-              return {
-                  "name": text("steamID"),
-                  "avatar": text("avatarFull"),
-                  "state": "in-game" if game else online_state,
-                  "persona": "in-game" if game else online_state,
-                  "privacy": text("privacyState") or "public",
-                  "game": game,
-                  "gameId": last_segment(text("inGameInfo/gameLink")) if game else "",
-                  "gameIcon": text("inGameInfo/gameIcon"),
-                  "lastOnline": now - minutes_ago * 60 if minutes_ago is not None else None,
-                  "playtime": {last_segment(m.findtext("gameLink")): number(m.findtext("hoursOnRecord")) for m in played},
-                  "hours2w": round(sum(number(m.findtext("hoursPlayed")) for m in played), 1),
-                  "recent": [
-                      {"id": last_segment(m.findtext("gameLink")), "n": (m.findtext("gameName") or "").strip(),
-                       "h": number(m.findtext("hoursOnRecord"))}
-                      for m in played[:3]
-                  ],
-                  "updated": now,
-              }
-
-
-          def from_api():
-              """Steam Web API: точнее (отличает «отошёл» и «не беспокоить») и знает часы по всем играм."""
-              base = "https://api.steampowered.com/"
-              player = json.loads(get(f"{base}ISteamUser/GetPlayerSummaries/v2/?key={KEY}&steamids={STEAM_ID}"))["response"]["players"][0]
-              owned = json.loads(get(f"{base}IPlayerService/GetOwnedGames/v1/?key={KEY}&steamid={STEAM_ID}")).get("response", {}).get("games", [])
-              recent = json.loads(get(f"{base}IPlayerService/GetRecentlyPlayedGames/v1/?key={KEY}&steamid={STEAM_ID}")).get("response", {}).get("games", [])
-
-              game = player.get("gameextrainfo", "")
-              game_id = str(player.get("gameid", "")) if game else ""
-              persona = PERSONA.get(player.get("personastate", 0), "online")
-
-              return {
-                  "name": player["personaname"],
-                  "avatar": player["avatarfull"],
-                  "state": "in-game" if game else persona,
-                  "persona": "in-game" if game else persona,
-                  "privacy": "public" if player.get("communityvisibilitystate") == 3 else "private",
-                  "game": game,
-                  "gameId": game_id,
-                  "gameIcon": f"https://cdn.cloudflare.steamstatic.com/steam/apps/{game_id}/capsule_184x69.jpg" if game_id else "",
-                  "lastOnline": player.get("lastlogoff"),
-                  "playtime": {str(g["appid"]): round(g.get("playtime_forever", 0) / 60, 1) for g in owned},
-                  "hours2w": round(sum(g.get("playtime_2weeks", 0) for g in recent) / 60, 1),
-                  "recent": [{"id": str(g["appid"]), "n": g.get("name", ""), "h": round(g.get("playtime_forever", 0) / 60, 1)} for g in recent[:3]],
-                  "updated": int(time.time()),
-              }
-
-
-          def fetch_steam():
-              """Сначала API (если есть ключ), иначе публичный профиль."""
-              if KEY:
-                  try:
-                      return from_api()
-                  except Exception as error:
-                      print("API не сработал, беру публичный профиль:", error)
-              return parse_xml(get(f"https://steamcommunity.com/profiles/{STEAM_ID}/?xml=1"))
-
-
-          data = fetch_steam()
           with open("steam.json", "w", encoding="utf-8") as file:
-              json.dump(data, file, ensure_ascii=False)
-          print(data["name"], "|", data["game"] or data["persona"])
+              json.dump(data, file, ensure_ascii=False, indent=2)
+
+          print("Steam profile:", data["name"])
+          print("Current game:", game or "No game")
           PY
 
-      - name: Commit if changed
+      - name: Commit Steam data
         run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add steam.json
-          git diff --cached --quiet || (git commit -m "update steam status" && git push)
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Steam status"
+            git push
+          else
+            echo "No changes to commit"
+          fi

@@ -2,9 +2,6 @@ name: Update Steam status
 
 on:
   workflow_dispatch:
-  # Run away from the busiest minute marks to reduce schedule delays.
-  schedule:
-    - cron: "3/5 * * * *"
   # Run immediately when this workflow is changed, so its schedule is tested.
   push:
     paths:

@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>@skeeTLse</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="skeeTLse — bio page">
+  <meta name="theme-color" content="#07070b">
+  <meta property="og:title" content="@skeeTLse">
+  <meta property="og:description" content="listening to the quiet ❅">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❅</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Базовые настройки ---------- */
+    :root {
+      --bg: #07070b;
+      --card: rgba(16, 16, 24, .55);
+      --line: rgba(255, 255, 255, .1);
+      --text: #f2f2f7;
+      --muted: #9a9ab0;
+      --violet: #b388ff;
+      --cyan: #00e5ff;
+      --pink: #ff3d9a;
+      --green: #2dff8a;
+      --red: #ff3b4e;
+      --gold: #ffd23f;
+      --online: #3ddc84;
+      --offline: #6b6b80;
+      --away: #f5b942;
+      --busy: #ef5350;
+    }
+
+    * { box-sizing: border-box; margin: 0; }
+    [hidden] { display: none !important; }
+    html, body { height: 100%; }
+
+    body {
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+      padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    }
+
+    canvas { position: fixed; inset: 0; pointer-events: none; }
+    #snow { z-index: 1; }
+    #fx { z-index: 30; }
+
+    /* ---------- Анимации ---------- */
+    /* --hue крутится по кругу: от него зависит цвет неона у обеих карточек */
+    @property --hue { syntax: "<number>"; initial-value: 190; inherits: true; }
+    @keyframes hue-cycle { from { --hue: 0; } to { --hue: 360; } }
+    @keyframes glow-hue  { to { filter: hue-rotate(360deg); } }
+    @keyframes shimmer   { to { background-position: 300% 0; } }
+    @keyframes pulse  { 50% { opacity: .3; } }
+    @keyframes flicker {
+      0%, 18%, 22%, 62%, 64%, 100% { opacity: 1; }
+      20%, 63% { opacity: .72; }
+    }
+    @keyframes float {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(18vmax, 8vmax) scale(1.2); }
+      100% { transform: translate(-14vmax, 16vmax) scale(.9); }
+    }
+    @keyframes nudge { 50% { transform: translateY(-50%) translateX(4px); } }
+
+    /* ---------- Фон ---------- */
+    /* Тёмный новогодний фон: красное, зелёное, синее и фиолетовое пятна
+       плавно плывут и смешиваются, а виньетка затемняет края */
+    .glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      animation: glow-hue 30s linear infinite;
+    }
+    .glow i {
+      position: absolute;
+      width: 60vmax;
+      height: 60vmax;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .34;
+      mix-blend-mode: screen;
+      animation: float 15s ease-in-out infinite alternate;
+    }
+    .glow i:nth-child(1) { background: #c2183e; left: -15vmax;  top: -20vmax; }
+    .glow i:nth-child(2) { background: #16a05d; right: -20vmax; top: -10vmax;    animation-duration: 19s; animation-delay: -6s; }
+    .glow i:nth-child(3) { background: #2a46d8; right: -10vmax; bottom: -30vmax; animation-duration: 17s; animation-delay: -10s; }
+    .glow i:nth-child(4) { background: #8a34c8; left: -20vmax;  bottom: -25vmax; animation-duration: 22s; animation-delay: -3s; }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, .15) 15%, rgba(0, 0, 0, .8) 100%);
+    }
+
+    #bgVideo {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .45;
+    }
+
+    /* ---------- Экран входа ---------- */
+    /* Экран входа — запотевшее стекло: размытие + лёгкая зернистость */
+    #enter {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      letter-spacing: .25em;
+      color: #fff;
+      text-shadow: 0 0 14px rgba(255, 255, 255, .6), 0 0 34px var(--cyan);
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .04)),
+        rgba(8, 8, 14, .3);
+      backdrop-filter: blur(22px) saturate(1.25);
+      -webkit-backdrop-filter: blur(22px) saturate(1.25);
+      transition: opacity .8s, visibility .8s;
+    }
+    #enter span { animation: pulse 2s ease-in-out infinite; }
+    #enter.gone { opacity: 0; visibility: hidden; }
+
+    /* ---------- Основная карточка ---------- */
+    main {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      transform: translateY(16px) scale(.98);
+      transition: opacity .9s .25s, transform .9s .25s;
+    }
+    main.show { opacity: 1; transform: none; }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      --neon: hsl(var(--hue) 100% 62%);
+      --neon-glow:
+        0 0 14px hsl(var(--hue) 100% 60% / .55),
+        0 0 46px hsl(calc(var(--hue) + 60) 100% 58% / .32),
+        inset 0 0 24px hsl(var(--hue) 100% 60% / .1);
+      animation: hue-cycle 16s linear infinite;
+    }
+
+    .card {
+      width: 100%;
+      max-height: calc(100vh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      overflow: auto;
+      scrollbar-width: none;
+      padding: 56px 24px 22px;
+      border: 1.5px solid var(--neon);
+      border-radius: 24px;
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--neon-glow);
+      text-align: center;
+      transition: transform .15s;
+    }
+
+    /* Аватар */
+    .avatar-wrap {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 16px;
+    }
+    .avatar {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      object-fit: cover;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      box-shadow:
+        0 0 0 3px var(--bg),
+        0 0 0 5px var(--cyan),
+        0 0 26px var(--cyan),
+        0 0 58px var(--pink);
+    }
+    .status-dot {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 4px solid var(--bg);
+      background: var(--offline);
+    }
+
+    /* Новогодняя шапка сидит на верхнем левом краю круга.
+       Точка вращения — центр ободка шапки, он лежит на окружности аватара. */
+    .hat {
+      position: absolute;
+      left: -13px;
+      top: -45px;
+      width: 74px;
+      z-index: 3;
+      transform-origin: 31.5px 50px;
+      transform: rotate(-35deg);
+      filter: drop-shadow(0 0 8px rgba(255, 59, 78, .8));
+    }
+
+    /* Ник: в покое светится неоном, при наведении буквы заливаются
+       переливающимся градиентом и слегка «раздвигаются» */
+    h1 {
+      display: inline-block;
+      font-size: 1.8rem;
+      letter-spacing: .02em;
+      cursor: default;
+      text-shadow: 0 0 6px var(--cyan), 0 0 20px var(--cyan), 0 0 42px var(--violet);
+      animation: flicker 6s infinite;
+      transition: letter-spacing .45s, transform .45s;
+    }
+    h1:hover {
+      letter-spacing: .07em;
+      transform: scale(1.05);
+      color: transparent;
+      text-shadow: none;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink), var(--gold), var(--green), var(--cyan));
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 0 10px rgba(0, 229, 255, .7)) drop-shadow(0 0 22px rgba(179, 136, 255, .5));
+      animation: shimmer 2.4s linear infinite;
+    }
+
+    /* Блок «чем занят» под ником: в игре — крупно, с обложкой игры */
+    .now {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      max-width: 100%;
+      margin: 12px auto 0;
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: .85rem;
+    }
+    .now.playing {
+      padding: 8px 16px 8px 8px;
+      border-radius: 16px;
+      border-color: var(--neon);
+      box-shadow: 0 0 18px hsl(var(--hue) 100% 60% / .35), inset 0 0 14px hsl(var(--hue) 100% 60% / .1);
+    }
+    .now-cover { flex: none; width: 92px; height: 34px; border-radius: 6px; object-fit: cover; }
+    .now-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--offline); }
+    .now-body { min-width: 0; display: grid; text-align: left; }
+    .now-body small { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    #nowText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .now.playing #nowText { font-weight: 700; font-size: .92rem; }
+
+    .typed {
+      min-height: 1.3em;
+      margin: 10px 0 18px;
+      font-size: .92rem;
+      color: var(--cyan);
+      text-shadow: 0 0 10px var(--cyan);
+    }
+    .typed::after { content: "▍"; margin-left: 2px; animation: pulse 1s steps(2) infinite; }
+
+    /* ---------- Ссылки ---------- */
+    .links { display: grid; gap: 9px; }
+
+    .link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: .95rem;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .15s, border-color .2s, box-shadow .2s;
+    }
+    .link:hover {
+      transform: translateY(-2px);
+      border-color: var(--neon);
+      box-shadow: 0 0 18px hsl(var(--hue) 100% 60% / .4), inset 0 0 14px hsl(var(--hue) 100% 60% / .12);
+    }
+    .link small { margin-left: auto; font-size: .74rem; color: var(--muted); }
+
+    .icon {
+      flex: none;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, .12);
+    }
+    .icon::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      background: currentColor;
+      -webkit-mask: var(--icon) center / contain no-repeat;
+      mask: var(--icon) center / contain no-repeat;
+    }
+
+    /* ---------- Плеер ---------- */
+    .player {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .player.on { display: flex; }
+    .player button {
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--violet);
+      color: #fff;
+      font-size: .8rem;
+      cursor: pointer;
+    }
+    .player span {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: left;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .player input { width: 70px; accent-color: var(--violet); }
+
+    /* ---------- Стрелка и панель «Недавняя активность» ---------- */
+    .arrow {
+      position: absolute;
+      top: 50%;
+      right: -17px;
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      padding: 0 0 3px;
+      border: 1px solid var(--neon);
+      border-radius: 50%;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 0 16px hsl(var(--hue) 100% 60% / .5);
+      color: var(--text);
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      transform: translateY(-50%);
+      transition: transform .35s, background .2s;
+      animation: nudge 2.4s ease-in-out infinite;
+    }
+    .arrow:hover { background: rgba(0, 229, 255, .25); }
+    .stage.open .arrow { transform: translateY(-50%) rotate(180deg); animation: none; }
+
+    .side {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(100% + 30px);
+      width: 290px;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 16px;
+      border: 1.5px solid var(--neon);
+      border-radius: 24px;
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--neon-glow);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-24px) scale(.97);
+      transition: opacity .4s, transform .4s, visibility .4s;
+    }
+    .stage.open .side { opacity: 1; visibility: visible; transform: none; }
+
+    .side-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 0 2px;
+    }
+    .side-head h2 { font-size: .9rem; white-space: nowrap; text-shadow: 0 0 12px hsl(var(--hue) 100% 60% / .7); }
+    #hours2w { font-size: .74rem; color: var(--muted); text-align: right; white-space: nowrap; }
+
+    .games { display: grid; align-content: start; gap: 9px; overflow-y: auto; scrollbar-width: none; }
+
+    .game {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: .88rem;
+      text-decoration: none;
+      transition: transform .15s, border-color .2s, box-shadow .2s;
+    }
+    .game:hover {
+      transform: translateX(3px);
+      border-color: var(--neon);
+      box-shadow: 0 0 14px hsl(var(--hue) 100% 60% / .4), inset 0 0 12px hsl(var(--hue) 100% 60% / .1);
+    }
+    .game img,
+    .game .placeholder {
+      flex: none;
+      width: 92px;
+      height: 34px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: var(--line);
+    }
+    .game .info { min-width: 0; display: grid; gap: 2px; }
+    .game .info span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .game small { font-size: .76rem; color: var(--muted); }
+
+    /* На узких экранах панель закрывает карточку, а не выезжает сбоку */
+    @media (max-width: 1100px) {
+      .side { left: 0; right: 0; width: auto; z-index: 4; transform: translateX(24px) scale(.97); }
+      .arrow { right: -10px; }
+    }
+
+    /* ---------- Уведомление ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      z-index: 40;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: .85rem;
+      opacity: 0;
+      transform: translate(-50%, 20px);
+      transition: .3s;
+    }
+    .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stage, h1, .arrow, .glow, .glow i { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ======================= НАСТРОЙКИ ======================= -->
+  <script>
+    const CONFIG = {
+      name: "skeeTLse ♛",
+      avatar: "",             // свой файл, например "avatar.png". Пусто — берётся аватар из Steam
+      steamId: "76561198777050284",
+      bgVideo: "",            // "bg.mp4" — фоновое видео. Пусто — анимированный градиент
+      music: "",              // "track.mp3" — музыка. Пусто — плеер скрыт
+      musicTitle: "♪ my track",
+      snow: true,
+
+      // Строки, которые печатаются под ником
+      lines: [
+        "listening to the quiet ❅",
+        "offline, but never gone",
+        "just another snowflake",
+        "с наступающим 🎄✦"
+      ],
+
+      // Запасные данные, пока не загрузился steam.json
+      hours2w: 90.8,
+      favGames: [
+        { name: "Vealo - Clean Desktop", hours: 15.6 },
+        { name: "PEAK", appId: 3527290, hours: 31 },
+        { name: "Dota 2", appId: 570, hours: 112 }
+      ],
+
+      // Ссылки: url — открыть, copy — скопировать текст
+      links: [
+        { icon: "steam",   title: "Steam",   hint: "skeeTLse ♛", url: "https://steamcommunity.com/profiles/76561198777050284/" },
+        { icon: "discord", title: "Discord", hint: "skeetlse", copy: "skeetlse" }
+      ]
+    };
+  </script>
+  <!-- ========================================================= -->
+
+  <div id="enter"><span>click to enter...</span></div>
+
+  <div class="glow"><i></i><i></i><i></i><i></i></div>
+  <video id="bgVideo" muted loop playsinline hidden></video>
+  <canvas id="snow"></canvas>
+  <canvas id="fx"></canvas>
+
+  <main id="main">
+    <div class="stage" id="stage">
+      <section class="card" id="card">
+        <div class="avatar-wrap">
+          <img class="avatar" id="avatar" alt="" hidden>
+          <div class="avatar" id="letter"></div>
+          <span class="status-dot" id="statusDot"></span>
+          <svg class="hat" viewBox="0 0 80 64" aria-hidden="true">
+            <path d="M6 52C14 14 40 2 66 20C58 24 54 34 56 52Z" fill="#e5253a"/>
+            <rect x="2" y="47" width="64" height="15" rx="7.5" fill="#fff"/>
+            <circle cx="68" cy="20" r="8" fill="#fff"/>
+          </svg>
+        </div>
+
+        <h1 id="name"></h1>
+        <div class="now" id="now" hidden>
+          <img class="now-cover" id="nowCover" alt="" hidden>
+          <span class="now-dot" id="nowDot"></span>
+          <span class="now-body">
+            <small id="nowLabel" hidden></small>
+            <span id="nowText"></span>
+          </span>
+        </div>
+        <div class="typed" id="typed"></div>
+
+        <div class="links" id="links"></div>
+
+        <div class="player" id="player">
+          <button id="playBtn" type="button">▶</button>
+          <span id="trackName"></span>
+          <input id="volume" type="range" min="0" max="1" step=".05" value=".4" aria-label="Громкость">
+        </div>
+      </section>
+
+      <button class="arrow" id="arrow" type="button" aria-label="Недавняя активность" aria-expanded="false">›</button>
+
+      <aside class="side">
+        <div class="side-head">
+          <h2>Недавняя активность</h2>
+          <span id="hours2w"></span>
+        </div>
+        <div class="games" id="games"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+    /* ---------- Имя и аватар ---------- */
+    const plainName = CONFIG.name.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+    document.title = "@" + plainName;
+    $("name").textContent = CONFIG.name;
+    $("letter").textContent = (CONFIG.name.match(/\p{L}/u) || ["S"])[0].toUpperCase();
+
+    function showAvatar(url) {
+      const img = $("avatar");
+      img.src = url;
+      img.onload = () => {
+        img.hidden = false;
+        $("letter").hidden = true;
+      };
+    }
+    if (CONFIG.avatar) showAvatar(CONFIG.avatar);
+
+
+    /* ---------- Ссылки ---------- */
+    let toastTimer;
+    function showToast(text) {
+      const toast = $("toast");
+      toast.textContent = text;
+      toast.classList.add("on");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("on"), 1800);
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(
+        () => showToast("Скопировано: " + text),
+        () => showToast(text)
+      );
+    }
+
+    CONFIG.links.forEach(link => {
+      const el = document.createElement(link.url ? "a" : "button");
+      el.className = "link";
+
+      if (link.url) {
+        el.href = link.url;
+        el.target = "_blank";
+        el.rel = "noopener noreferrer";
+      } else {
+        el.type = "button";
+        el.onclick = () => copyText(link.copy);
+      }
+
+      const icon = document.createElement("span");
+      icon.className = "icon";
+      icon.style.setProperty("--icon", "url(https://cdn.simpleicons.org/" + link.icon + ")");
+
+      const title = document.createElement("span");
+      title.textContent = link.title;
+
+      const hint = document.createElement("small");
+      hint.textContent = link.hint || "";
+
+      el.append(icon, title, hint);
+      $("links").appendChild(el);
+    });
+
+
+    /* ---------- Печатающаяся строка ---------- */
+    let lineIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function typeNext() {
+      const line = CONFIG.lines[lineIndex];
+      $("typed").textContent = line.slice(0, charIndex);
+
+      if (!deleting && charIndex < line.length) {
+        charIndex++;
+        setTimeout(typeNext, 90);
+      } else if (!deleting) {
+        deleting = true;
+        setTimeout(typeNext, 1600);
+      } else if (charIndex > 0) {
+        charIndex--;
+        setTimeout(typeNext, 40);
+      } else {
+        deleting = false;
+        lineIndex = (lineIndex + 1) % CONFIG.lines.length;
+        setTimeout(typeNext, 300);
+      }
+    }
+
+
+    /* ---------- Видео и музыка ---------- */
+    if (CONFIG.bgVideo) {
+      const video = $("bgVideo");
+      video.src = CONFIG.bgVideo;
+      video.hidden = false;
+      video.play().catch(() => {});
+    }
+
+    const audio = new Audio();
+    if (CONFIG.music) {
+      audio.src = CONFIG.music;
+      audio.loop = true;
+      $("player").classList.add("on");
+      $("trackName").textContent = CONFIG.musicTitle;
+
+      $("playBtn").onclick = () => {
+        if (audio.paused) {
+          audio.play();
+          $("playBtn").textContent = "❚❚";
+        } else {
+          audio.pause();
+          $("playBtn").textContent = "▶";
+        }
+      };
+      $("volume").oninput = e => { audio.volume = +e.target.value; };
+    }
+
+
+    /* ---------- Вход на сайт ---------- */
+    function enterSite() {
+      $("enter").classList.add("gone");
+      $("main").classList.add("show");
+      typeNext();
+
+      if (CONFIG.music) {
+        audio.volume = +$("volume").value;
+        audio.play().then(() => { $("playBtn").textContent = "❚❚"; }).catch(() => {});
+      }
+
+      // Салют при входе, дальше — время от времени
+      if (!reduceMotion) {
+        launchFirework(innerWidth / 2, innerHeight / 2);
+        setInterval(() => {
+          if (document.hidden) return;
+          launchFirework(
+            innerWidth * (0.1 + Math.random() * 0.8),
+            70 + Math.random() * innerHeight * 0.4
+          );
+        }, 4000);
+      }
+    }
+    $("enter").addEventListener("click", enterSite);
+
+
+    /* ---------- Наклон карточки за мышкой ---------- */
+    if (!reduceMotion) {
+      document.addEventListener("mousemove", e => {
+        const rotateY = (e.clientX / innerWidth - 0.5) * 7;
+        const rotateX = (e.clientY / innerHeight - 0.5) * -7;
+        $("card").style.transform = "perspective(800px) rotateX(" + rotateX + "deg) rotateY(" + rotateY + "deg)";
+      });
+    }
+
+
+    /* ---------- Панель «Недавняя активность» ---------- */
+    function formatHours(hours) {
+      return hours.toLocaleString("ru-RU", { maximumFractionDigits: 1 }) + " ч";
+    }
+
+    function setHours2w(hours) {
+      $("hours2w").textContent = hours != null ? formatHours(+hours) + ". за 2 нед." : "";
+    }
+
+    function buildGames(games) {
+      const box = $("games");
+      box.textContent = "";
+
+      games.forEach(game => {
+        const item = document.createElement(game.appId ? "a" : "div");
+        item.className = "game";
+
+        const placeholder = () => {
+          const stub = document.createElement("div");
+          stub.className = "placeholder";
+          return stub;
+        };
+
+        if (game.appId) {
+          item.href = "https://store.steampowered.com/app/" + game.appId;
+          item.target = "_blank";
+          item.rel = "noopener noreferrer";
+
+          const cover = document.createElement("img");
+          cover.alt = "";
+          cover.loading = "lazy";
+          cover.src = "https://cdn.cloudflare.steamstatic.com/steam/apps/" + game.appId + "/capsule_184x69.jpg";
+          cover.onerror = () => cover.replaceWith(placeholder());
+          item.appendChild(cover);
+        } else {
+          item.appendChild(placeholder());
+        }
+
+        const info = document.createElement("div");
+        info.className = "info";
+        const name = document.createElement("span");
+        name.textContent = game.name;
+        const hours = document.createElement("small");
+        hours.textContent = game.hours != null ? formatHours(+game.hours) + " всего" : "";
+        info.append(name, hours);
+
+        item.appendChild(info);
+        box.appendChild(item);
+      });
+    }
+
+    setHours2w(CONFIG.hours2w);
+    if (CONFIG.favGames.length) buildGames(CONFIG.favGames);
+    else $("arrow").hidden = true;
+
+    $("arrow").onclick = () => {
+      const isOpen = $("stage").classList.toggle("open");
+      $("arrow").setAttribute("aria-expanded", isOpen);
+    };
+
+
+    /* ---------- Steam ----------
+       Источники данных (по порядку):
+       1. steam.json — его обновляет start.py (каждые 30 сек) или GitHub Actions (раз в 5 мин);
+       2. если файл старше двух минут — пробуем взять публичный профиль напрямую через прокси;
+       3. если нет ни того ни другого — честно пишем, что связи со Steam нет. */
+    const STATUS_TEXT = {
+      online: "В сети", busy: "Не беспокоить", away: "Отошёл", snooze: "Отошёл",
+      trade: "В сети", play: "В сети · хочет играть", offline: "Не в сети"
+    };
+    const STATUS_COLOR = {
+      online: "var(--online)", busy: "var(--busy)", away: "var(--away)", snooze: "var(--away)",
+      trade: "var(--online)", play: "var(--online)", offline: "var(--offline)"
+    };
+
+    // game (необязательно): { appId, icon } — тогда показываем крупный блок с обложкой
+    function showStatus(text, color, game) {
+      $("nowText").textContent = text;
+      $("nowDot").style.background = color;
+      $("statusDot").style.background = color;
+      $("now").classList.toggle("playing", Boolean(game));
+
+      $("nowLabel").hidden = !game;
+      $("nowLabel").textContent = game ? "Сейчас играет" : "";
+
+      const cover = $("nowCover");
+      const src = game
+        ? (game.appId ? "https://cdn.cloudflare.steamstatic.com/steam/apps/" + game.appId + "/capsule_184x69.jpg" : game.icon)
+        : "";
+      cover.hidden = !src;
+      if (src) {
+        cover.src = src;
+        cover.onerror = () => { cover.hidden = true; $("nowDot").hidden = false; };
+      }
+      $("nowDot").hidden = Boolean(src);
+      $("now").hidden = !game;      // вне игры под ником ничего не показываем
+    }
+
+    function renderSteam(data) {
+      if (data.recent && data.recent.length) {
+        const games = data.recent.slice(0, 3).map(g => ({ name: g.n, appId: g.id, hours: g.h }));
+        $("arrow").hidden = false;
+        buildGames(games);
+      }
+      if (data.hours2w != null) setHours2w(data.hours2w);
+      if (!CONFIG.avatar && data.avatar) showAvatar(data.avatar);
+
+      if (data.privacy && data.privacy !== "public") {
+        showStatus("Профиль Steam закрыт", "var(--offline)");
+        return;
+      }
+
+      if (data.game) {
+        showStatus(data.game, "var(--cyan)", { appId: data.gameId, icon: data.gameIcon });
+        return;
+      }
+
+      const persona = data.persona || data.state || "offline";
+      showStatus(STATUS_TEXT[persona] || "В сети", STATUS_COLOR[persona] || "var(--online)");
+    }
+
+    async function fetchSteamJson() {
+      try {
+        const res = await fetch("steam.json?_=" + Date.now(), { cache: "no-store" });
+        if (res.ok) return await res.json();
+      } catch (e) { /* файла нет */ }
+      return null;
+    }
+
+    function lastPathPart(url) {
+      return url.replace(/\/$/, "").split("/").pop();
+    }
+
+    function parseSteamXml(xml) {
+      const text = (parent, selector) => {
+        const el = parent.querySelector(selector);
+        return el ? el.textContent.trim() : "";
+      };
+      const number = value => parseFloat(value.replace(/,/g, "")) || 0;
+
+      const now = Date.now() / 1000;
+      const played = [...xml.querySelectorAll("mostPlayedGame")];
+      const game = text(xml, "inGameInfo gameName");
+
+      return {
+        avatar: text(xml, "avatarFull"),
+        persona: game ? "in-game" : text(xml, "onlineState"),
+        privacy: text(xml, "privacyState") || "public",
+        game: game,
+        gameId: game ? lastPathPart(text(xml, "inGameInfo gameLink")) : "",
+        playtime: Object.fromEntries(played.map(g => [lastPathPart(text(g, "gameLink")), number(text(g, "hoursOnRecord"))])),
+        hours2w: Math.round(played.reduce((sum, g) => sum + number(text(g, "hoursPlayed")), 0) * 10) / 10,
+        recent: played.slice(0, 3).map(g => ({
+          id: lastPathPart(text(g, "gameLink")),
+          n: text(g, "gameName"),
+          h: number(text(g, "hoursOnRecord"))
+        })),
+        updated: now
+      };
+    }
+
+    async function fetchSteamLive() {
+      const source = "https://steamcommunity.com/profiles/" + CONFIG.steamId + "/?xml=1";
+      const proxies = [
+        url => "https://api.allorigins.win/raw?url=" + encodeURIComponent(url),
+        url => "https://corsproxy.io/?" + encodeURIComponent(url),
+        url => "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(url)
+      ];
+
+      for (const makeUrl of proxies) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 8000);
+          const res = await fetch(makeUrl(source + "&_=" + Date.now()), { signal: controller.signal, cache: "no-store" });
+          clearTimeout(timer);
+
+          const xml = new DOMParser().parseFromString(await res.text(), "text/xml");
+          if (xml.querySelector("steamID")) return parseSteamXml(xml);
+        } catch (e) { /* пробуем следующий прокси */ }
+      }
+      return null;
+    }
+
+    let liveRetryAt = 0;
+    async function loadSteam() {
+      let data = await fetchSteamJson();
+
+      const age = data && data.updated ? Date.now() / 1000 - data.updated : Infinity;
+      if (age > 120 && Date.now() > liveRetryAt) {
+        const live = await fetchSteamLive();
+        if (live) data = live;
+        else liveRetryAt = Date.now() + 3 * 60 * 1000;   // прокси не отвечают — не долбим их три минуты
+      }
+
+      if (data) renderSteam(data);
+      else showStatus("Нет связи со Steam", "var(--offline)");
+    }
+
+    if (CONFIG.steamId) {
+      loadSteam();
+      setInterval(loadSteam, 30000);
+    }
+
+
+    /* ---------- Снег, звёзды, салюты и след курсора ---------- */
+    const snowCanvas = $("snow");
+    const fxCanvas = $("fx");
+    const snowCtx = snowCanvas.getContext("2d");
+    const fxCtx = fxCanvas.getContext("2d");
+
+    let width, height;
+    function resizeCanvases() {
+      width = snowCanvas.width = fxCanvas.width = innerWidth;
+      height = snowCanvas.height = fxCanvas.height = innerHeight;
+    }
+    resizeCanvases();
+    addEventListener("resize", resizeCanvases);
+
+    const snowflakes = [];
+    const stars = [];
+    const sparks = [];
+    let trail = [];            // точки следа курсора: { x, y, time, hue, start }
+    let lastPointer = null;
+
+    const TRAIL_LIFETIME = 700;   // сколько миллисекунд живёт хвост за курсором
+
+    // depth: 0 — далёкие мелкие снежинки, 1 — близкие крупные
+    const flakeCount = innerWidth < 600 ? 90 : 180;
+    for (let i = 0; i < flakeCount; i++) {
+      const depth = Math.random();
+      snowflakes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        depth: depth,
+        radius: depth * 2.8 + 0.7,
+        speed: depth * 1.1 + 0.25,
+        phase: Math.random() * Math.PI * 2,
+        isGlyph: Math.random() < 0.12
+      });
+    }
+
+    for (let i = 0; i < 70; i++) {
+      stars.push({
+        x: Math.random(),
+        y: Math.random() * 0.75,
+        size: Math.random() * 1.6 + 0.4,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 2 + 0.5
+      });
+    }
+
+    /* След курсора. Браузер присылает события мыши не чаще кадра, и при быстром
+       движении между ними остаются большие промежутки — линия получалась ломаной.
+       Поэтому берём все промежуточные события и дорисовываем точки через каждые 4px. */
+    function addTrailPoint(x, y, now) {
+      const pause = lastPointer && now - lastPointer.time > 120;
+      if (lastPointer && !pause) {
+        const dx = x - lastPointer.x;
+        const dy = y - lastPointer.y;
+        const steps = Math.min(Math.floor(Math.hypot(dx, dy) / 4), 80);
+        for (let i = 1; i <= steps; i++) {
+          const t = i / (steps + 1);
+          const tNow = lastPointer.time + (now - lastPointer.time) * t;
+          trail.push({ x: lastPointer.x + dx * t, y: lastPointer.y + dy * t, time: tNow, hue: (tNow / 6) % 360 });
+        }
+      }
+      trail.push({ x: x, y: y, time: now, hue: (now / 6) % 360, start: !lastPointer || pause });
+      lastPointer = { x: x, y: y, time: now };
+    }
+
+    addEventListener("pointermove", e => {
+      if (reduceMotion || e.pointerType !== "mouse") return;
+      const events = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+      (events.length ? events : [e]).forEach(ev => addTrailPoint(ev.clientX, ev.clientY, performance.now()));
+    });
+
+    /* Салют: все искры одного цвета (с небольшим разбросом), летят шаром,
+       медленно падают и гаснут около четырёх секунд */
+    function launchFirework(x, y) {
+      const baseHue = Math.random() * 360;
+      for (let i = 0; i < 90; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2 + Math.random() * 4.5;
+        sparks.push({
+          x: x, y: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          hue: baseHue + (Math.random() - 0.5) * 50
+        });
+      }
+    }
+
+    function drawStars(time) {
+      snowCtx.fillStyle = "#fff";
+      stars.forEach(star => {
+        snowCtx.globalAlpha = 0.25 + 0.5 * Math.abs(Math.sin(time * 0.001 * star.speed + star.phase));
+        snowCtx.fillRect(star.x * width, star.y * height, star.size, star.size);
+      });
+    }
+
+    // step — сколько «кадров по 60 fps» прошло, чтобы на любом мониторе скорость была одинаковой
+    function drawSnow(time, step) {
+      const wind = Math.sin(time * 0.0003) * 0.7;
+      snowCtx.fillStyle = "#e8f6ff";
+
+      snowflakes.forEach(f => {
+        f.y += f.speed * step;
+        f.phase += 0.012 * step;
+        f.x += (Math.sin(f.phase) * 0.5 * (f.depth + 0.3) + wind * (f.depth + 0.2)) * step;
+
+        if (f.y > height + 10) { f.y = -10; f.x = Math.random() * width; }
+        if (f.x > width + 10) f.x = -10;
+        if (f.x < -10) f.x = width;
+
+        snowCtx.globalAlpha = 0.25 + f.depth * 0.65;
+
+        if (f.isGlyph && f.depth > 0.5) {
+          snowCtx.font = f.radius * 5 + "px sans-serif";
+          snowCtx.shadowBlur = 8;
+          snowCtx.shadowColor = "#7fe9ff";
+          snowCtx.fillText("❅", f.x, f.y);
+        } else {
+          snowCtx.shadowBlur = f.depth > 0.75 ? 8 : 0;
+          snowCtx.shadowColor = "#bfeaff";
+          snowCtx.beginPath();
+          snowCtx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+          snowCtx.fill();
+        }
+      });
+      snowCtx.shadowBlur = 0;
+    }
+
+    function drawTrail(now) {
+      trail = trail.filter(p => now - p.time < TRAIL_LIFETIME);
+      fxCtx.lineCap = "round";
+      fxCtx.shadowBlur = 12;
+
+      for (let i = 1; i < trail.length; i++) {
+        const prev = trail[i - 1];
+        const p = trail[i];
+        if (p.start) continue;                       // начало нового движения — линию не тянем
+
+        const life = 1 - (now - p.time) / TRAIL_LIFETIME;
+        const color = "hsl(" + p.hue + ",100%,62%)";
+        fxCtx.strokeStyle = color;
+        fxCtx.shadowColor = color;
+        fxCtx.globalAlpha = life * 0.9;
+        fxCtx.lineWidth = 1 + 5 * life;
+        fxCtx.beginPath();
+        fxCtx.moveTo(prev.x, prev.y);
+        fxCtx.lineTo(p.x, p.y);
+        fxCtx.stroke();
+      }
+    }
+
+    function drawSparks(step) {
+      fxCtx.lineCap = "round";
+      fxCtx.shadowBlur = 10;
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        const prevX = s.x;
+        const prevY = s.y;
+
+        s.x += s.vx * step;
+        s.y += s.vy * step;
+        s.vy += 0.045 * step;                 // гравитация
+        s.vx *= Math.pow(0.988, step);        // сопротивление воздуха
+        s.vy *= Math.pow(0.988, step);
+        s.life -= 0.0042 * step;
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+
+        const color = "hsl(" + s.hue + ",100%,62%)";
+        fxCtx.strokeStyle = color;
+        fxCtx.shadowColor = color;
+        fxCtx.globalAlpha = Math.min(1, s.life * 1.8);   // почти до конца горят ярко, потом гаснут
+        fxCtx.lineWidth = 1.2 + 2 * s.life;
+        fxCtx.beginPath();
+        fxCtx.moveTo(prevX - s.vx * 1.5, prevY - s.vy * 1.5);
+        fxCtx.lineTo(s.x, s.y);
+        fxCtx.stroke();
+      }
+    }
+
+    let lastTime = 0;
+    function animate(time) {
+      const step = Math.min(time - lastTime, 50) / 16.67;
+      lastTime = time;
+
+      snowCtx.clearRect(0, 0, width, height);
+      fxCtx.clearRect(0, 0, width, height);
+
+      drawStars(time);
+      if (CONFIG.snow && !reduceMotion) drawSnow(time, step);
+      drawTrail(time);
+      drawSparks(step);
+      fxCtx.shadowBlur = 0;
+
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>

@@ -956,7 +956,7 @@
       avatarDot.style.background = dotColor;
       avatarDot.classList.toggle("is-away", presenceKey === "away" || presenceKey === "snooze");
       const presenceLabel = STATUS_TEXT[presenceKey] || text;
-      avatarDot.title = game ? presenceLabel + " — играет в " + text : presenceLabel;
+      avatarDot.title = presenceLabel;
       avatarDot.dataset.tooltip = avatarDot.title;
       avatarDot.setAttribute("aria-label", avatarDot.title);
       $("now").classList.toggle("playing", Boolean(game));

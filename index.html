@@ -301,7 +301,7 @@
       font-size: .85rem;
     }
     .now.playing {
-      padding: 8px 16px 8px 8px;
+      padding: 8px 16px;
       border-radius: 16px;
       border-color: var(--neon);
       box-shadow: 0 0 18px hsl(var(--hue) 100% 60% / .35), inset 0 0 14px hsl(var(--hue) 100% 60% / .1);
@@ -903,10 +903,21 @@
           item.rel = "noopener noreferrer";
 
           const cover = document.createElement("img");
-          cover.alt = "";
+          cover.alt = game.name + " — обложка";
           cover.loading = "lazy";
-          cover.src = "https://cdn.cloudflare.steamstatic.com/steam/apps/" + game.appId + "/capsule_184x69.jpg";
-          cover.onerror = () => cover.replaceWith(placeholder());
+          cover.decoding = "async";
+          const imageUrls = [
+            "https://cdn.akamai.steamstatic.com/steam/apps/" + game.appId + "/capsule_184x69.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/" + game.appId + "/capsule_184x69.jpg",
+            "https://cdn.cloudflare.steamstatic.com/steam/apps/" + game.appId + "/capsule_184x69.jpg"
+          ];
+          let imageIndex = 0;
+          cover.onerror = () => {
+            imageIndex++;
+            if (imageIndex < imageUrls.length) cover.src = imageUrls[imageIndex];
+            else cover.replaceWith(placeholder());
+          };
+          cover.src = imageUrls[imageIndex];
           item.appendChild(cover);
         } else {
           item.appendChild(placeholder());
@@ -969,16 +980,11 @@
       $("nowLabel").hidden = true;
       $("nowLabel").textContent = "";
 
+      // В текущей игре показываем только название — без обложки и точки.
       const cover = $("nowCover");
-      const src = game
-        ? (game.appId ? "https://cdn.cloudflare.steamstatic.com/steam/apps/" + game.appId + "/capsule_184x69.jpg" : game.icon)
-        : "";
-      cover.hidden = !src;
-      if (src) {
-        if (cover.getAttribute("src") !== src) cover.src = src;
-        cover.onerror = () => { cover.hidden = true; $("nowDot").hidden = false; };
-      }
-      $("nowDot").hidden = Boolean(src);
+      cover.hidden = true;
+      cover.removeAttribute("src");
+      $("nowDot").hidden = true;
       $("now").hidden = !game;      // вне игры под ником ничего не показываем
     }
 

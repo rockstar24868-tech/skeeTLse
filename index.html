@@ -1480,19 +1480,18 @@
 
     /* След курсора полностью отключён: обработчик pointermove не нужен. */
 
-    /* Салют: все искры одного цвета (с небольшим разбросом), летят шаром,
-       медленно падают и гаснут около четырёх секунд */
+    /* Крупный салют: плотный шар искр с широким разлётом и долгим свечением */
     function launchFirework(x, y) {
       const baseHue = Math.random() * 360;
-      for (let i = 0; i < 90; i++) {
+      for (let i = 0; i < 240; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 2 + Math.random() * 4.5;
+        const speed = 2.8 + Math.random() * 6.2;
         sparks.push({
           x: x, y: y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           life: 1,
-          hue: baseHue + (Math.random() - 0.5) * 50
+          hue: baseHue + (Math.random() - 0.5) * 36
         });
       }
     }
@@ -1539,7 +1538,7 @@
 
     function drawSparks(step) {
       fxCtx.lineCap = "round";
-      fxCtx.shadowBlur = 10;
+      fxCtx.shadowBlur = 16;
 
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
@@ -1551,14 +1550,14 @@
         s.vy += 0.045 * step;                 // гравитация
         s.vx *= Math.pow(0.988, step);        // сопротивление воздуха
         s.vy *= Math.pow(0.988, step);
-        s.life -= 0.0042 * step;
+        s.life -= 0.0035 * step;
         if (s.life <= 0) { sparks.splice(i, 1); continue; }
 
         const color = "hsl(" + s.hue + ",100%,62%)";
         fxCtx.strokeStyle = color;
         fxCtx.shadowColor = color;
         fxCtx.globalAlpha = Math.min(1, s.life * 1.8);   // почти до конца горят ярко, потом гаснут
-        fxCtx.lineWidth = 1.2 + 2 * s.life;
+        fxCtx.lineWidth = 1.7 + 3 * s.life;
         fxCtx.beginPath();
         fxCtx.moveTo(prevX - s.vx * 1.5, prevY - s.vy * 1.5);
         fxCtx.lineTo(s.x, s.y);

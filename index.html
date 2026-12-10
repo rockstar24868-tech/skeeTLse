@@ -917,18 +917,35 @@
     }
 
     let liveRetryAt = 0;
+    let steamLoadInProgress = false;
     async function loadSteam() {
-      let data = await fetchSteamJson();
+      if (steamLoadInProgress) return;
+      steamLoadInProgress = true;
 
-      const age = data && data.updated ? Date.now() / 1000 - data.updated : Infinity;
-      if (age > 120 && Date.now() > liveRetryAt) {
-        const live = await fetchSteamLive();
-        if (live) data = live;
-        else liveRetryAt = Date.now() + 3 * 60 * 1000;   // прокси не отвечают — не долбим их три минуты
+      try {
+        const data = await fetchSteamJson();
+
+        // Сразу показываем данные из steam.json, не заставляя страницу
+        // ждать внешние прокси до 24 секунд.
+        if (data) renderSteam(data);
+        else showStatus("Загружаем Steam…", "var(--offline)");
+
+        const age = data && data.updated ? Date.now() / 1000 - data.updated : Infinity;
+        if (age > 120 && Date.now() > liveRetryAt) {
+          // Не чаще раза в три минуты запускаем фоновое обновление через прокси.
+          liveRetryAt = Date.now() + 3 * 60 * 1000;
+          fetchSteamLive().then(live => {
+            if (live) {
+              renderSteam(live);
+              liveRetryAt = 0;
+            }
+          }).catch(() => {});
+        }
+
+        if (!data) showStatus("Нет связи со Steam", "var(--offline)");
+      } finally {
+        steamLoadInProgress = false;
       }
-
-      if (data) renderSteam(data);
-      else showStatus("Нет связи со Steam", "var(--offline)");
     }
 
     if (CONFIG.steamId) {

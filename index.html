@@ -772,6 +772,39 @@
       .player input#volume { flex-basis: 88px; width: 88px; }
     }
 
+  
+    /* На телефоне сохраняем то же оформление, что и на ПК; меняем только размеры под экран. */
+    @media (max-width: 600px) {
+      .stage { animation: hue-cycle 16s linear infinite; }
+      .glow { animation: glow-hue 48s linear infinite; }
+      .glow i {
+        filter: blur(72px);
+        opacity: .23;
+        animation: float 18s ease-in-out infinite alternate;
+      }
+      .card, .side {
+        background:
+          linear-gradient(145deg, rgba(255,255,255,.105), rgba(255,255,255,.018) 48%, rgba(122,164,255,.045)),
+          rgba(8,13,26,.76);
+        border: 1px solid rgba(184,216,255,.2);
+        box-shadow:
+          0 24px 60px rgba(0,0,0,.42),
+          0 0 32px rgba(111,164,255,.10),
+          inset 0 1px 0 rgba(255,255,255,.16);
+        -webkit-backdrop-filter: blur(16px) saturate(1.2);
+        backdrop-filter: blur(16px) saturate(1.2);
+      }
+      .link, .game, .player, .now {
+        background: linear-gradient(135deg, rgba(255,255,255,.075), rgba(255,255,255,.018));
+        -webkit-backdrop-filter: blur(12px) saturate(1.2);
+        backdrop-filter: blur(12px) saturate(1.2);
+      }
+      .link, .game { transition: transform .28s, border-color .28s, box-shadow .28s, background .28s; }
+      .arrow { animation: nudge 2.4s ease-in-out infinite; }
+      .player input#volume { flex-basis: 104px; width: 104px; }
+      #fx { display: block; }
+    }
+
   </style>
 </head>
 

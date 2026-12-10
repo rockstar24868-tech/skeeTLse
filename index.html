@@ -135,8 +135,124 @@
       -webkit-backdrop-filter: blur(22px) saturate(1.25);
       transition: opacity .8s, visibility .8s;
     }
-    #enter span { animation: pulse 2s ease-in-out infinite; }
+    #enter {
+      overflow: hidden;
+      isolation: isolate;
+      flex-direction: column;
+      gap: 0;
+      letter-spacing: normal;
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(80,165,255,.2), transparent 38%),
+        radial-gradient(ellipse at 18% 82%, rgba(112,82,220,.15), transparent 34%),
+        radial-gradient(ellipse at 82% 18%, rgba(62,202,255,.12), transparent 30%),
+        rgba(3,7,17,.82);
+    }
+    #enter::before, #enter::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: min(74vw, 680px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(151,207,255,.15);
+      border-radius: 50%;
+      box-shadow: 0 0 70px rgba(89,160,255,.09), inset 0 0 70px rgba(89,160,255,.06);
+      animation: enter-orbit 26s linear infinite;
+    }
+    #enter::after {
+      width: min(58vw, 520px);
+      border-style: dashed;
+      border-color: rgba(190,164,255,.19);
+      animation-direction: reverse;
+      animation-duration: 38s;
+    }
+    @keyframes enter-orbit { to { transform: rotate(360deg); } }
+    .enter-top {
+      position: absolute;
+      top: max(34px, env(safe-area-inset-top));
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(218,235,255,.72);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+    .enter-top i {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #8cecff; box-shadow: 0 0 12px #8cecff;
+    }
+    .enter-center {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      gap: 20px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+    }
+    #enter .welcome {
+      display: block;
+      padding-left: .12em;
+      font-size: clamp(4.2rem, 13.5vw, 9.5rem);
+      line-height: .92;
+      font-weight: 700;
+      letter-spacing: .12em;
+      color: transparent;
+      background: linear-gradient(105deg, #fff 5%, #b8eaff 28%, #aebcff 52%, #e1c4ff 75%, #fff 95%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 0 18px rgba(132,194,255,.52)) drop-shadow(0 0 55px rgba(132,155,255,.26));
+      animation: enter-shimmer 5s ease-in-out infinite, enter-float 4s ease-in-out infinite;
+    }
+    @keyframes enter-shimmer { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    @keyframes enter-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    .enter-subtitle {
+      color: rgba(205,224,255,.72);
+      font-size: clamp(10px, 1.5vw, 13px);
+      letter-spacing: .42em;
+      text-transform: uppercase;
+    }
+    .enter-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 15px;
+      padding: 13px 22px;
+      border: 1px solid rgba(165,211,255,.48);
+      border-radius: 999px;
+      background: linear-gradient(110deg, rgba(91,157,255,.2), rgba(176,143,255,.16));
+      box-shadow: 0 0 25px rgba(106,174,255,.17), inset 0 1px 0 rgba(255,255,255,.18);
+      color: #eef7ff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      animation: enter-cta-pulse 2.8s ease-in-out infinite;
+    }
+    .enter-cta b { font-size: 17px; font-weight: 400; }
+    @keyframes enter-cta-pulse { 50% { box-shadow: 0 0 38px rgba(106,174,255,.32), inset 0 1px 0 rgba(255,255,255,.24); border-color: rgba(190,220,255,.78); } }
+    .enter-bottom {
+      position: absolute;
+      bottom: max(30px, env(safe-area-inset-bottom));
+      color: rgba(185,207,239,.48);
+      font-size: 10px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
     #enter.gone { opacity: 0; visibility: hidden; }
+    @media (max-width: 600px) {
+      #enter::before { width: 92vw; }
+      #enter::after { width: 74vw; }
+      #enter .welcome { font-size: clamp(3.1rem, 15vw, 5.2rem); letter-spacing: .07em; }
+      .enter-subtitle { letter-spacing: .22em; }
+      .enter-cta { padding: 12px 17px; letter-spacing: .15em; }
+      .enter-bottom { font-size: 9px; letter-spacing: .16em; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #enter::before, #enter::after, #enter .welcome, .enter-cta { animation: none; }
+    }
 
     /* ---------- Основная карточка ---------- */
     main {
@@ -916,7 +1032,15 @@
   </script>
   <!-- ========================================================= -->
 
-  <div id="enter"><span>WELCOME</span></div>
+  <div id="enter" role="button" aria-label="WELCOME — нажмите, чтобы войти">
+    <div class="enter-top"><i></i><span>SK EETLSE · PERSONAL SPACE</span><i></i></div>
+    <div class="enter-center">
+      <span class="welcome">WELCOME</span>
+      <span class="enter-subtitle">A little space on the internet</span>
+      <span class="enter-cta"><b>✦</b> TAP TO ENTER <b>✦</b></span>
+    </div>
+    <div class="enter-bottom">WINTER EDITION · 2026</div>
+  </div>
 
   <div class="glow"><i></i><i></i><i></i><i></i></div>
   <video id="bgVideo" muted loop playsinline hidden></video>

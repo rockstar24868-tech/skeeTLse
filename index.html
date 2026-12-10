@@ -246,8 +246,8 @@
       transform: translateY(0);
     }
     @keyframes away-pulse {
-      0%, 100% { background: #777d86; box-shadow: 0 0 4px #777d86; }
-      50% { background: #527b62; box-shadow: 0 0 9px rgba(82, 123, 98, .55); }
+      0%, 100% { background: #858d96; box-shadow: 0 0 5px rgba(133, 141, 150, .75); }
+      50% { background: #39d879; box-shadow: 0 0 12px rgba(57, 216, 121, .8); }
     }
 
     /* Новогодняя шапка сидит на верхнем левом краю круга.
@@ -956,13 +956,12 @@
       avatarDot.style.background = dotColor;
       avatarDot.classList.toggle("is-away", presenceKey === "away" || presenceKey === "snooze");
       const presenceLabel = presenceKey === "away" || presenceKey === "snooze" ? "Отошёл" : presenceKey === "offline" ? "Не в сети" : "В сети";
-      avatarDot.title = presenceLabel;
-      avatarDot.dataset.tooltip = avatarDot.title;
-      avatarDot.setAttribute("aria-label", avatarDot.title);
+      avatarDot.dataset.tooltip = presenceLabel;
+      avatarDot.setAttribute("aria-label", presenceLabel);
       $("now").classList.toggle("playing", Boolean(game));
 
-      $("nowLabel").hidden = !game;
-      $("nowLabel").textContent = game ? "Сейчас играет в" : "";
+      $("nowLabel").hidden = true;
+      $("nowLabel").textContent = "";
 
       const cover = $("nowCover");
       const src = game

@@ -1,19 +1,19 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "in-game",
-  "persona": "in-game",
+  "state": "online",
+  "persona": "online",
   "privacy": "public",
-  "game": "Counter-Strike 2",
-  "gameId": "730",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/capsule_184x69.jpg",
+  "game": "",
+  "gameId": "",
+  "gameIcon": "",
   "lastOnline": 1796928661,
   "playtime": {
     "10": 2.8,
     "80": 0.0,
     "100": 0.0,
     "240": 2.9,
-    "730": 752.6,
+    "730": 752.7,
     "8650": 0.0,
     "204450": 0.0,
     "214340": 0.0,
@@ -129,5 +129,5 @@
       "total": 2.7
     }
   ],
-  "updated": 1796929761
+  "updated": 1796929796
 }

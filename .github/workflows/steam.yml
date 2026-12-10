@@ -3,6 +3,7 @@ name: Update Steam status
 
 on:
   workflow_dispatch:
+  # Refresh Steam status every five minutes
   schedule:
     - cron: "*/5 * * * *"
 
@@ -16,7 +17,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Get Steam status
         env:

@@ -716,6 +716,62 @@
       .link:hover, .game:hover { transform: none; }
     }
 
+  
+    /* Новый аккуратный ползунок громкости */
+    .player input#volume {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 0 0 104px;
+      width: 104px;
+      height: 22px;
+      margin: 0 2px;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      cursor: pointer;
+      background: transparent;
+      accent-color: auto;
+      touch-action: pan-y;
+    }
+    .player input#volume::-webkit-slider-runnable-track {
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #8cecff, #a9b8ff 58%, rgba(190,210,245,.2));
+      box-shadow: 0 0 12px rgba(140,205,255,.2);
+    }
+    .player input#volume::-moz-range-track {
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #8cecff, #a9b8ff 58%, rgba(190,210,245,.2));
+      box-shadow: 0 0 12px rgba(140,205,255,.2);
+    }
+    .player input#volume::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      margin-top: -5px;
+      border: 2px solid rgba(255,255,255,.9);
+      border-radius: 50%;
+      background: #a9dfff;
+      box-shadow: 0 0 0 4px rgba(140,205,255,.13), 0 0 14px rgba(140,205,255,.7);
+    }
+    .player input#volume::-moz-range-thumb {
+      width: 11px;
+      height: 11px;
+      border: 2px solid rgba(255,255,255,.9);
+      border-radius: 50%;
+      background: #a9dfff;
+      box-shadow: 0 0 0 4px rgba(140,205,255,.13), 0 0 14px rgba(140,205,255,.7);
+    }
+    .player input#volume:focus-visible {
+      outline: 2px solid rgba(140,205,255,.7);
+      outline-offset: 5px;
+      border-radius: 8px;
+    }
+    @media (max-width: 600px) {
+      .player input#volume { flex-basis: 88px; width: 88px; }
+    }
+
   </style>
 </head>
 

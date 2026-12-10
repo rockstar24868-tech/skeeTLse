@@ -454,6 +454,14 @@
     .game .info { min-width: 0; display: grid; gap: 2px; }
     .game .info span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .game small { font-size: .76rem; color: var(--muted); }
+    .activity-empty {
+      padding: 18px 12px;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: .82rem;
+      text-align: center;
+    }
 
     /* На узких экранах панель закрывает карточку, а не выезжает сбоку */
     @media (max-width: 1100px) {
@@ -582,12 +590,8 @@
       ],
 
       // Запасные данные, пока не загрузился steam.json
-      hours2w: 90.8,
-      favGames: [
-        { name: "Vealo - Clean Desktop", hours: 15.6 },
-        { name: "PEAK", appId: 3527290, hours: 31 },
-        { name: "Dota 2", appId: 570, hours: 112 }
-      ],
+      hours2w: null,
+      favGames: [],
 
       // Ссылки: url — открыть, copy — скопировать текст
       links: [
@@ -827,12 +831,19 @@
     }
 
     function setHours2w(hours) {
-      $("hours2w").textContent = hours != null ? formatHours(+hours) + ". за 2 нед." : "";
+      $("hours2w").textContent = hours != null ? formatHours(+hours) + " за 2 нед." : "";
     }
 
     function buildGames(games) {
       const box = $("games");
       box.textContent = "";
+      if (!games.length) {
+        const empty = document.createElement("div");
+        empty.className = "activity-empty";
+        empty.textContent = "За последние 2 недели игр нет";
+        box.appendChild(empty);
+        return;
+      }
 
       games.forEach(game => {
         const item = document.createElement(game.appId ? "a" : "div");
@@ -864,7 +875,7 @@
         const name = document.createElement("span");
         name.textContent = game.name;
         const hours = document.createElement("small");
-        hours.textContent = game.hours != null ? formatHours(+game.hours) + " всего" : "";
+        hours.textContent = game.hours2w != null ? formatHours(+game.hours2w) + " за 2 нед. · " + formatHours(+(game.totalHours || 0)) + " всего" : (game.totalHours != null ? formatHours(+game.totalHours) + " всего" : "");
         info.append(name, hours);
 
         item.appendChild(info);
@@ -921,8 +932,8 @@
     }
 
     function renderSteam(data) {
-      if (data.recent && data.recent.length) {
-        const games = data.recent.slice(0, 3).map(g => ({ name: g.n, appId: g.id, hours: g.h }));
+      if (Array.isArray(data.recent)) {
+        const games = data.recent.slice(0, 5).map(g => ({ name: g.n, appId: g.id, hours2w: g.h, totalHours: g.total }));
         $("arrow").hidden = false;
         buildGames(games);
       }

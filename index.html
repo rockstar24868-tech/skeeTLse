@@ -1073,8 +1073,11 @@
 
         // Сразу показываем данные из steam.json, не заставляя страницу
         // ждать внешние прокси до 24 секунд.
-        if (data) renderSteam(data);
-        else showStatus("Загружаем Steam…", "var(--offline)");
+        if (data) {
+          renderSteam(data);
+          $("stage").classList.add("open");
+          $("arrow").setAttribute("aria-expanded", "true");
+        } else showStatus("Загружаем Steam…", "var(--offline)");
 
         if (!data) showStatus("Компьютер выключен или нет связи", "var(--offline)");
       } finally {

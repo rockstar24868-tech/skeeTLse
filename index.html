@@ -969,9 +969,11 @@
         if (data) renderSteam(data);
         else showStatus("Загружаем Steam…", "var(--offline)");
 
-        const age = data && data.updated ? Date.now() / 1000 - data.updated : Infinity;
-        if (age > 120 && Date.now() > liveRetryAt) {
-          // Не чаще раза в три минуты запускаем фоновое обновление через прокси.
+        // steam.json — единственный авторитетный источник текущей игры.
+        // Прокси Steam XML может отдавать устаревшие данные и перезаписывать
+        // свежий статус (например, показывать предыдущую игру). Используем
+        // прокси только если основной JSON вообще недоступен.
+        if (!data && Date.now() > liveRetryAt) {
           liveRetryAt = Date.now() + 3 * 60 * 1000;
           fetchSteamLive().then(live => {
             if (live) {

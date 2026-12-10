@@ -461,6 +461,52 @@
       .arrow { right: -10px; }
     }
 
+
+    /* ---------- Мобильная производительность и адаптация ---------- */
+    @media (max-width: 600px) {
+      body { min-height: 100%; height: auto; overflow-x: hidden; overflow-y: auto; }
+      main {
+        height: auto;
+        min-height: 100svh;
+        align-items: flex-start;
+        padding: max(18px, env(safe-area-inset-top)) 12px max(24px, env(safe-area-inset-bottom));
+      }
+      .stage { width: min(100%, 400px); margin: auto; animation: none; }
+      .card {
+        max-height: none;
+        overflow: visible;
+        padding: 46px 18px 20px;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+      .side {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        max-height: 100%;
+        overflow: hidden;
+        padding: 16px 12px;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+      .arrow { right: -5px; }
+      .avatar-wrap { width: 88px; height: 88px; margin-bottom: 13px; }
+      h1 { font-size: clamp(1.45rem, 7vw, 1.8rem); }
+      .typed { margin-bottom: 15px; }
+      .link { min-height: 46px; }
+      .glow { animation: none; }
+      .glow i { filter: blur(42px); animation: none; opacity: .22; }
+      #fx { display: none; }
+    }
+
+    @media (max-width: 380px) {
+      .card { padding-right: 14px; padding-left: 14px; }
+      .now-cover { width: 76px; }
+      .game img, .game .placeholder { width: 76px; }
+      .side-head h2 { font-size: .82rem; }
+      #hours2w { font-size: .68rem; }
+    }
+
     /* ---------- Уведомление ---------- */
     .toast {
       position: fixed;
@@ -709,7 +755,7 @@
       }
 
       // Салют при входе, дальше — время от времени
-      if (!reduceMotion) {
+      if (!reduceMotion && innerWidth > 600) {
         launchFirework(innerWidth / 2, innerHeight / 2);
         setInterval(() => {
           if (document.hidden) return;
@@ -967,7 +1013,7 @@
     // След курсора отключён: не создаём и не обрабатываем его точки.
 
     // depth: 0 — далёкие мелкие снежинки, 1 — близкие крупные
-    const flakeCount = innerWidth < 600 ? 90 : 180;
+    const flakeCount = innerWidth < 600 ? 26 : 140;
     for (let i = 0; i < flakeCount; i++) {
       const depth = Math.random();
       snowflakes.push({
@@ -981,7 +1027,7 @@
       });
     }
 
-    for (let i = 0; i < 70; i++) {
+    for (let i = 0, starCount = innerWidth < 600 ? 22 : 55; i < starCount; i++) {
       stars.push({
         x: Math.random(),
         y: Math.random() * 0.75,
@@ -1085,12 +1131,14 @@
       lastTime = time;
 
       snowCtx.clearRect(0, 0, width, height);
-      fxCtx.clearRect(0, 0, width, height);
+      if (innerWidth > 600) fxCtx.clearRect(0, 0, width, height);
 
       drawStars(time);
       if (CONFIG.snow && !reduceMotion) drawSnow(time, step);
-      drawSparks(step);
-      fxCtx.shadowBlur = 0;
+      if (innerWidth > 600) {
+        drawSparks(step);
+        fxCtx.shadowBlur = 0;
+      }
 
       requestAnimationFrame(animate);
     }
@@ -1098,5 +1146,3 @@
   </script>
 </body>
 </html>
-
-[executed on device: skeeTLse (49c84563-dcc4-415c-b66a-6396815a048a)]

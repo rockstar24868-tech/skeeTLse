@@ -507,6 +507,36 @@
       #hours2w { font-size: .68rem; }
     }
 
+    /* ---------- Стеклянные поверхности и мягкие появления ---------- */
+    .card, .side {
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.018) 48%, rgba(120,100,255,.035)),
+        rgba(10, 11, 20, .58);
+      border-color: hsl(var(--hue) 85% 78% / .62);
+      box-shadow:
+        0 18px 60px rgba(0,0,0,.32),
+        0 0 34px hsl(var(--hue) 100% 60% / .13),
+        inset 0 1px 0 rgba(255,255,255,.14),
+        var(--neon-glow);
+    }
+    .link, .game, .player, .now {
+      background: linear-gradient(120deg, rgba(255,255,255,.055), rgba(255,255,255,.012));
+      backdrop-filter: blur(12px) saturate(1.2);
+      -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    }
+    .link, .game {
+      transition: transform .28s cubic-bezier(.2,.8,.2,1), border-color .28s, box-shadow .28s, background .28s;
+    }
+    .link:hover, .game:hover {
+      background: linear-gradient(120deg, rgba(255,255,255,.12), rgba(255,255,255,.035));
+    }
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px) scale(.985);
+      transition: opacity .55s ease, transform .55s cubic-bezier(.2,.8,.2,1);
+    }
+    .reveal-item.revealed { opacity: 1; transform: translateY(0) scale(1); }
+
     /* ---------- Уведомление ---------- */
     .toast {
       position: fixed;
@@ -537,6 +567,7 @@
       name: "skeeTLse ♛",
       avatar: "",             // свой файл, например "avatar.png". Пусто — берётся аватар из Steam
       steamId: "76561198777050284",
+      statusUrl: "https://finished-performer-authors-beast.trycloudflare.com/status",
       bgVideo: "",            // "bg.mp4" — фоновое видео. Пусто — анимированный градиент
       music: "",              // "track.mp3" — музыка. Пусто — плеер скрыт
       musicTitle: "♪ my track",
@@ -626,6 +657,23 @@
     const $ = id => document.getElementById(id);
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    // Появление элементов при прокрутке внутри карточек.
+    function revealOnScroll(element, root) {
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        element.classList.add("revealed");
+        return;
+      }
+      element.classList.add("reveal-item");
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("revealed");
+          observer.unobserve(entry.target);
+        });
+      }, { root, threshold: 0.08, rootMargin: "0px 0px -12px 0px" });
+      observer.observe(element);
+    }
+
 
     /* ---------- Имя и аватар ---------- */
     const plainName = CONFIG.name.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
@@ -686,6 +734,7 @@
 
       el.append(icon, title, hint);
       $("links").appendChild(el);
+      revealOnScroll(el, $("card"));
     });
 
 
@@ -820,6 +869,7 @@
 
         item.appendChild(info);
         box.appendChild(item);
+        revealOnScroll(item, box);
       });
     }
 
@@ -895,9 +945,9 @@
 
     async function fetchSteamJson() {
       try {
-        const res = await fetch("steam.json?_=" + Date.now(), { cache: "no-store" });
+        const res = await fetch(CONFIG.statusUrl + "?_=" + Date.now(), { cache: "no-store" });
         if (res.ok) return await res.json();
-      } catch (e) { /* файла нет */ }
+      } catch (e) { /* локальный компьютер выключен или туннель недоступен */ }
       return null;
     }
 
@@ -969,21 +1019,7 @@
         if (data) renderSteam(data);
         else showStatus("Загружаем Steam…", "var(--offline)");
 
-        // steam.json — единственный авторитетный источник текущей игры.
-        // Прокси Steam XML может отдавать устаревшие данные и перезаписывать
-        // свежий статус (например, показывать предыдущую игру). Используем
-        // прокси только если основной JSON вообще недоступен.
-        if (!data && Date.now() > liveRetryAt) {
-          liveRetryAt = Date.now() + 3 * 60 * 1000;
-          fetchSteamLive().then(live => {
-            if (live) {
-              renderSteam(live);
-              liveRetryAt = 0;
-            }
-          }).catch(() => {});
-        }
-
-        if (!data) showStatus("Нет связи со Steam", "var(--offline)");
+        if (!data) showStatus("Компьютер выключен или нет связи", "var(--offline)");
       } finally {
         steamLoadInProgress = false;
       }
@@ -991,7 +1027,7 @@
 
     if (CONFIG.steamId) {
       loadSteam();
-      setInterval(loadSteam, 30000);
+      setInterval(loadSteam, 10000);
     }
 
 

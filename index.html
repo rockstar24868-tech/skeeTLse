@@ -179,7 +179,10 @@
       -webkit-backdrop-filter: blur(20px);
       box-shadow: var(--neon-glow);
       text-align: center;
-      transition: transform .15s;
+      transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+      transform-style: preserve-3d;
+      transition: transform .15s ease-out;
+      will-change: transform;
     }
 
     /* Аватар */
@@ -448,10 +451,11 @@
       box-shadow: var(--neon-glow);
       opacity: 0;
       visibility: hidden;
-      transform: translateX(-24px) scale(.97);
+      transform: translateX(-24px) scale(.97) perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+      transform-style: preserve-3d;
       transition: opacity .4s, transform .4s, visibility .4s;
     }
-    .stage.open .side { opacity: 1; visibility: visible; transform: none; }
+    .stage.open .side { opacity: 1; visibility: visible; transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); }
 
     .side-head {
       display: flex;
@@ -1110,7 +1114,30 @@
     $("enter").addEventListener("click", enterSite);
 
 
-    /* Наклон карточки за мышкой отключён для снижения нагрузки. */
+    /* Наклон карточек вслед за курсором — только для мыши, без нагрузки на телефоны. */
+    if (!reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const tiltCards = [
+        { el: $("card"), closed: "" },
+        { el: $("side"), closed: "translateX(-24px) scale(.97) " }
+      ];
+
+      tiltCards.forEach(({ el, closed }) => {
+        if (!el) return;
+        el.style.setProperty("--tilt-x", "0deg");
+        el.style.setProperty("--tilt-y", "0deg");
+        el.addEventListener("pointermove", event => {
+          const rect = el.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          el.style.setProperty("--tilt-x", (-y * 9).toFixed(2) + "deg");
+          el.style.setProperty("--tilt-y", (x * 9).toFixed(2) + "deg");
+        });
+        el.addEventListener("pointerleave", () => {
+          el.style.setProperty("--tilt-x", "0deg");
+          el.style.setProperty("--tilt-y", "0deg");
+        });
+      });
+    }
 
 
     /* ---------- Панель «Недавняя активность» ---------- */

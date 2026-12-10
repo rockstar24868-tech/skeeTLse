@@ -623,6 +623,99 @@
     @media (prefers-reduced-motion: reduce) {
       .stage, h1, .arrow, .glow, .glow i { animation: none; }
     }
+  
+    /* ---------- Единое зимнее оформление ---------- */
+    :root {
+      --violet: #a9b8ff;
+      --cyan: #8cecff;
+      --pink: #c9a7ff;
+      --line: rgba(190, 220, 255, .16);
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(80,125,190,.16), transparent 48%),
+        radial-gradient(ellipse at 100% 100%, rgba(112,82,180,.12), transparent 42%),
+        #060912;
+      letter-spacing: .005em;
+    }
+    body::before {
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(7,12,25,.08) 0%, rgba(4,7,15,.72) 100%),
+        linear-gradient(180deg, rgba(7,12,24,.08), rgba(4,6,14,.32));
+    }
+    .glow { animation-duration: 48s; }
+    .glow i { opacity: .23; filter: blur(96px); }
+    .card, .side {
+      border: 1px solid rgba(184,216,255,.2);
+      border-radius: 26px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.105), rgba(255,255,255,.018) 48%, rgba(122,164,255,.045)),
+        rgba(8,13,26,.76);
+      box-shadow:
+        0 24px 80px rgba(0,0,0,.46),
+        0 0 42px rgba(111,164,255,.10),
+        inset 0 1px 0 rgba(255,255,255,.16);
+    }
+    .avatar-wrap {
+      filter: drop-shadow(0 0 18px rgba(130,190,255,.24));
+    }
+    h1 {
+      letter-spacing: -.045em;
+      text-shadow: 0 0 28px rgba(145,194,255,.2);
+    }
+    .typed { color: #b9c9e8; }
+    .link, .game, .player, .now {
+      border: 1px solid rgba(190,215,255,.13);
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(255,255,255,.075), rgba(255,255,255,.018));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.055);
+    }
+    .link { min-height: 50px; }
+    .link:hover, .game:hover {
+      transform: translateY(-2px);
+      border-color: rgba(151,207,255,.42);
+      box-shadow: 0 10px 28px rgba(0,0,0,.22), 0 0 22px rgba(113,181,255,.10);
+    }
+    .player, .now { padding: 12px; }
+    .side-head {
+      border-bottom: 1px solid rgba(190,215,255,.12);
+      padding-bottom: 12px;
+    }
+    .arrow {
+      border: 1px solid rgba(190,215,255,.22);
+      background: rgba(12,20,36,.86);
+      box-shadow: 0 5px 22px rgba(0,0,0,.3), 0 0 16px rgba(130,190,255,.12);
+    }
+    #enter {
+      letter-spacing: .3em;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(91,140,210,.16), transparent 50%),
+        rgba(5,9,18,.72);
+    }
+    #enter span {
+      text-shadow: 0 0 18px rgba(150,205,255,.72), 0 0 44px rgba(122,160,255,.34);
+    }
+    .toast {
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      box-shadow: 0 12px 36px rgba(0,0,0,.34);
+    }
+    @media (max-width: 600px) {
+      .card, .side {
+        border-radius: 22px;
+        background:
+          linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.018)),
+          rgba(8,13,26,.9);
+        box-shadow: 0 18px 48px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.12);
+      }
+      .link, .game, .player, .now { background: rgba(255,255,255,.045); }
+      .link:hover, .game:hover { transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .link, .game { transition: none; }
+      .link:hover, .game:hover { transform: none; }
+    }
+
   </style>
 </head>
 

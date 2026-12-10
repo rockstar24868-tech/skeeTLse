@@ -1480,19 +1480,32 @@
 
     /* След курсора полностью отключён: обработчик pointermove не нужен. */
 
-    /* Крупный салют: плотный шар искр с широким разлётом и долгим свечением */
-    function launchFirework(x, y) {
-      const baseHue = Math.random() * 360;
-      for (let i = 0; i < 240; i++) {
+    /* Салют с естественным разбросом скорости, затуханием и вторичными искрами */
+    function launchFirework(x, y, secondary = false) {
+      const baseHue = secondary ? 42 + Math.random() * 18 : Math.random() * 360;
+      const count = secondary ? 58 : 205;
+      for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 2.8 + Math.random() * 6.2;
+        const speed = secondary ? 1.2 + Math.random() * 3.8 : 2.2 + Math.random() * 6.8;
+        const hue = baseHue + (Math.random() - 0.5) * (secondary ? 24 : 30);
         sparks.push({
-          x: x, y: y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          life: 1,
-          hue: baseHue + (Math.random() - 0.5) * 36
+          x, y,
+          vx: Math.cos(angle) * speed * (0.82 + Math.random() * 0.36),
+          vy: Math.sin(angle) * speed * (0.82 + Math.random() * 0.36),
+          gravity: 0.032 + Math.random() * 0.035,
+          drag: 0.984 + Math.random() * 0.009,
+          decay: 0.0032 + Math.random() * 0.0028,
+          width: 0.65 + Math.random() * 1.15,
+          trail: 1.2 + Math.random() * 2.2,
+          life: 1, hue
         });
+      }
+      if (!secondary) {
+        sparks.push({ x, y, life: 1, flash: true, hue: baseHue });
+        // Небольшая запоздалая золотая вспышка добавляет эффект настоящего разрыва.
+        setTimeout(() => {
+          if (!document.hidden) launchFirework(x + (Math.random() - 0.5) * 34, y + (Math.random() - 0.5) * 34, true);
+        }, 170 + Math.random() * 170);
       }
     }
 
@@ -1538,31 +1551,41 @@
 
     function drawSparks(step) {
       fxCtx.lineCap = "round";
-      fxCtx.shadowBlur = 16;
-
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
-        const prevX = s.x;
-        const prevY = s.y;
-
+        if (s.flash) {
+          s.life -= 0.12 * step;
+          if (s.life <= 0) { sparks.splice(i, 1); continue; }
+          const radius = (1 - s.life) * 34 + 5;
+          const glow = fxCtx.createRadialGradient(s.x, s.y, 0, s.x, s.y, radius);
+          glow.addColorStop(0, "rgba(255,255,255," + (s.life * 0.95) + ")");
+          glow.addColorStop(0.18, "hsla(" + s.hue + ",100%,75%," + (s.life * 0.7) + ")");
+          glow.addColorStop(1, "hsla(" + s.hue + ",100%,60%,0)");
+          fxCtx.fillStyle = glow;
+          fxCtx.beginPath(); fxCtx.arc(s.x, s.y, radius, 0, Math.PI * 2); fxCtx.fill();
+          continue;
+        }
+        const prevX = s.x, prevY = s.y;
         s.x += s.vx * step;
         s.y += s.vy * step;
-        s.vy += 0.045 * step;                 // гравитация
-        s.vx *= Math.pow(0.988, step);        // сопротивление воздуха
-        s.vy *= Math.pow(0.988, step);
-        s.life -= 0.0035 * step;
+        s.vy += s.gravity * step;
+        s.vx *= Math.pow(s.drag, step);
+        s.vy *= Math.pow(s.drag, step);
+        s.life -= s.decay * step;
         if (s.life <= 0) { sparks.splice(i, 1); continue; }
-
-        const color = "hsl(" + s.hue + ",100%,62%)";
+        const color = "hsl(" + s.hue + ",100%," + (68 + (1 - s.life) * 20) + "%)";
         fxCtx.strokeStyle = color;
         fxCtx.shadowColor = color;
-        fxCtx.globalAlpha = Math.min(1, s.life * 1.8);   // почти до конца горят ярко, потом гаснут
-        fxCtx.lineWidth = 1.7 + 3 * s.life;
+        fxCtx.shadowBlur = 7 + s.life * 9;
+        fxCtx.globalAlpha = Math.min(1, s.life * 1.5) * (0.55 + Math.random() * 0.45);
+        fxCtx.lineWidth = s.width * (0.45 + s.life * 0.65);
         fxCtx.beginPath();
-        fxCtx.moveTo(prevX - s.vx * 1.5, prevY - s.vy * 1.5);
+        fxCtx.moveTo(prevX - s.vx * s.trail, prevY - s.vy * s.trail);
         fxCtx.lineTo(s.x, s.y);
         fxCtx.stroke();
       }
+      fxCtx.globalAlpha = 1;
+      fxCtx.shadowBlur = 0;
     }
 
     let lastTime = 0;

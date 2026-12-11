@@ -1092,14 +1092,12 @@
     }
     @media (max-width: 600px) {
       .card, .side {
-        background:
-          linear-gradient(180deg, rgba(5, 8, 18, .42), rgba(5, 8, 18, .58)),
-          url("https://community.steamstatic.com/economy/image/a0b44yVZG6xneuQqGEgxNyzAxlmouy8Ipo0bUlJjRDfF9dQS1eD3AHU-t8xnioHyGdqSZpgsmMIM6FMBdg2TUKoh7AUx3BdRmH2POc66QvLD_G-s-9UEQ6Pcseb33ZPi-idW2ZRza44aJcut4_1t-MbJTw") center / cover no-repeat;
-        /* Fit the full artwork to narrow phone cards instead of cropping the sides. */
-        background-size: 100% 100%, 100% 100%;
-        background-position: center center, center center;
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
+        /* Override an earlier mobile performance rule that forced an opaque background. */
+        background: linear-gradient(180deg, rgba(5, 8, 18, .12), rgba(5, 8, 18, .24)),
+          url("https://community.steamstatic.com/economy/image/a0b44yVZG6xneuQqGEgxNyzAxlmouy8Ipo0bUlJjRDfF9dQS1eD3AHU-t8xnioHyGdqSZpgsmMIM6FMBdg2TUKoh7AUx3BdRmH2POc66QvLD_G-s-9UEQ6Pcseb33ZPi-idW2ZRza44aJcut4_1t-MbJTw") center / 100% 100% no-repeat !important;
+        background-blend-mode: normal !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
       }
     }
 

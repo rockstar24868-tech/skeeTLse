@@ -1,13 +1,13 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "in-game",
+  "state": "online",
   "persona": "online",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
-  "lastOnline": 1796928661,
+  "game": "",
+  "gameId": "",
+  "gameIcon": "",
+  "lastOnline": 1796931936,
   "playtime": {
     "10": 2.8,
     "80": 0.0,
@@ -96,7 +96,7 @@
     "4233550": 0.5,
     "4704690": 16.7
   },
-  "hours2w": 88.6,
+  "hours2w": 88.9,
   "recent": [
     {
       "id": "730",
@@ -107,8 +107,8 @@
     {
       "id": "4940750",
       "n": "Vealo - Clean Desktop",
-      "h": 26.2,
-      "total": 26.2
+      "h": 26.5,
+      "total": 26.5
     },
     {
       "id": "4262460",
@@ -129,5 +129,5 @@
       "total": 2.7
     }
   ],
-  "updated": 1796930832
+  "updated": 1796971471
 }

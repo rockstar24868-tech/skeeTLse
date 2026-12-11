@@ -7,7 +7,7 @@
   "game": "Euro Truck Simulator 2",
   "gameId": "227300",
   "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/227300/capsule_184x69.jpg",
-  "lastOnline": 1797012829,
+  "lastOnline": 1797018925,
   "playtime": {
     "10": 2.8,
     "80": 0.0,
@@ -96,12 +96,12 @@
     "4233550": 0.5,
     "4704690": 16.7
   },
-  "hours2w": 95.8,
+  "hours2w": 96.0,
   "recent": [
     {
       "id": "4940750",
       "n": "Vealo - Clean Desktop",
-      "h": 39.4,
+      "h": 39.7,
       "total": 39.4
     },
     {
@@ -129,5 +129,5 @@
       "total": 106.6
     }
   ],
-  "updated": 1797018786
+  "updated": 1797018975
 }

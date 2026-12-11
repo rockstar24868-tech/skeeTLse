@@ -1075,6 +1075,31 @@
         border-color: hsl(var(--hue) 96% 80% / .76);
       }
     }
+    /* Local Steam background: Phasmophobia — Warped Souls */
+    .card, .side {
+      background:
+        linear-gradient(180deg, rgba(5, 8, 18, .38), rgba(5, 8, 18, .52)),
+        url("https://community.steamstatic.com/economy/image/a0b44yVZG6xneuQqGEgxNyzAxlmouy8Ipo0bUlJjRDfF9dQS1eD3AHU-t8xnioHyGdqSZpgsmMIM6FMBdg2TUKoh7AUx3BdRmH2POc66QvLD_G-s-9UEQ6Pcseb33ZPi-idW2ZRza44aJcut4_1t-MbJTw") center / cover no-repeat;
+      background-blend-mode: normal;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .card {
+      background-position: center center;
+    }
+    .side {
+      background-position: center center;
+    }
+    @media (max-width: 600px) {
+      .card, .side {
+        background:
+          linear-gradient(180deg, rgba(5, 8, 18, .42), rgba(5, 8, 18, .58)),
+          url("https://community.steamstatic.com/economy/image/a0b44yVZG6xneuQqGEgxNyzAxlmouy8Ipo0bUlJjRDfF9dQS1eD3AHU-t8xnioHyGdqSZpgsmMIM6FMBdg2TUKoh7AUx3BdRmH2POc66QvLD_G-s-9UEQ6Pcseb33ZPi-idW2ZRza44aJcut4_1t-MbJTw") center / cover no-repeat;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
+
     </style>
 </head>
 
@@ -1517,7 +1542,6 @@
       avatarDot.classList.toggle("is-away", presenceKey === "away" || presenceKey === "snooze");
       const presenceLabel = presenceKey === "away" || presenceKey === "snooze" ? "Отошёл" : presenceKey === "offline" ? "Не в сети" : "В сети";
       avatarDot.setAttribute("aria-label", presenceLabel);
-      avatarDot.title = presenceLabel;
       $("now").classList.toggle("playing", Boolean(game));
 
       $("nowLabel").hidden = true;
@@ -2044,5 +2068,3 @@
   </script>
 </body>
 </html>
-
-[executed on device: skeeTLse (49c84563-dcc4-415c-b66a-6396815a048a)]

@@ -1669,8 +1669,16 @@
     function renderSteam(data) {
       updateWrapped(data);
       if (Array.isArray(data.recent)) {
-        pendingRecentGames = data.recent.slice(0, 5).map(g => ({ name: g.n, appId: g.id, hours2w: g.h, totalHours: g.total }));
+        const latestRecentGames = data.recent.slice(0, 5).map(g => ({
+          name: g.n, appId: g.id, hours2w: g.h, totalHours: g.total
+        }));
         $("arrow").hidden = false;
+        if ($("stage").classList.contains("open")) {
+          buildGames(latestRecentGames);
+          pendingRecentGames = null;
+        } else {
+          pendingRecentGames = latestRecentGames;
+        }
       }
       if (data.hours2w != null) setHours2w(data.hours2w);
       if (!CONFIG.avatar && data.avatar) showAvatar(data.avatar);
@@ -1690,16 +1698,16 @@
     }
 
     async function fetchSteamJson() {
-
       const sources = [
-        new URL("steam.json", location.href).href,
-        CONFIG.statusUrl
+        new URL("steam.json", location.href),
+        new URL(CONFIG.statusUrl)
       ];
       const requests = sources.map(async source => {
+        source.searchParams.set("_", String(Date.now()));
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 2200);
+        const timer = setTimeout(() => controller.abort(), 5000);
         try {
-          const res = await fetch(source, {
+          const res = await fetch(source.href, {
             signal: controller.signal,
             cache: "no-store"
           });
@@ -1711,11 +1719,12 @@
           clearTimeout(timer);
         }
       });
-      try {
-        return await Promise.any(requests);
-      } catch (e) {
-        return null;
-      }
+      const results = await Promise.allSettled(requests);
+      const fresh = results
+        .filter(result => result.status === "fulfilled")
+        .map(result => result.value)
+        .sort((a, b) => Number(b.updated || 0) - Number(a.updated || 0));
+      return fresh[0] || null;
     }
 
     function lastPathPart(url) {
@@ -2240,23 +2249,5 @@
 .status-dot:hover::after {
   opacity: 1;
   visibility: visible;
-}
-</style>
-
-<style>
-/* Keep the Warped Souls Steam background available on the public site. */
-.card, .side, .wrapped-side {
-  background: linear-gradient(180deg, rgba(5, 8, 18, .38), rgba(5, 8, 18, .52)), url("https://community.steamstatic.com/economy/image/a0b44yVZG6xneuQqGEgxNyzAxlmouy8Ipo0bUlJjRDfF9dQS1eD3AHU-t8xnioHyGdqSZpgsmMIM6FMBdg2TUKoh7AUx3BdRmH2POc66QvLD_G-s-9UEQ6Pcseb33ZPi-idW2ZRza44aJcut4_1t-MbJTw") center / cover no-repeat !important;
-  background-blend-mode: normal !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-@media (max-width: 600px) {
-  .card, .side, .wrapped-side {
-    background: linear-gradient(180deg, rgba(5, 8, 18, .12), rgba(5, 8, 18, .24)), url("https://community.steamstatic.com/economy/image/a0b44yVZG6xneuQqGEgxNyzAxlmouy8Ipo0bUlJjRDfF9dQS1eD3AHU-t8xnioHyGdqSZpgsmMIM6FMBdg2TUKoh7AUx3BdRmH2POc66QvLD_G-s-9UEQ6Pcseb33ZPi-idW2ZRza44aJcut4_1t-MbJTw") center / 100% 100% no-repeat !important;
-    background-blend-mode: normal !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
 }
 </style>

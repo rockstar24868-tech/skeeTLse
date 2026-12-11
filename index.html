@@ -11,7 +11,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❅</text></svg>">
 
   <style>
-    /* ---------- Базовые настройки ---------- */
+    
     :root {
       --bg: #07070b;
       --card: rgba(16, 16, 24, .55);
@@ -46,8 +46,6 @@
     #snow { z-index: 1; }
     #fx { z-index: 30; }
 
-    /* ---------- Анимации ---------- */
-    /* --hue крутится по кругу: от него зависит цвет неона у обеих карточек */
     @property --hue { syntax: "<number>"; initial-value: 190; inherits: true; }
     @keyframes hue-cycle { from { --hue: 0; } to { --hue: 360; } }
     @keyframes glow-hue  { to { filter: hue-rotate(360deg); } }
@@ -68,9 +66,6 @@
     }
     @keyframes nudge { 50% { transform: translateY(-50%) translateX(4px); } }
 
-    /* ---------- Фон ---------- */
-    /* Тёмный новогодний фон: красное, зелёное, синее и фиолетовое пятна
-       плавно плывут и смешиваются, а виньетка затемняет края */
     .glow {
       position: fixed;
       inset: 0;
@@ -111,8 +106,6 @@
       opacity: .45;
     }
 
-    /* ---------- Экран входа ---------- */
-    /* Экран входа — запотевшее стекло: размытие + лёгкая зернистость */
     #enter {
       position: fixed;
       inset: 0;
@@ -176,7 +169,6 @@
       #enter::before, #enter::after, #enter .welcome, .enter-cta { animation: none; }
     }
 
-    /* ---------- Основная карточка ---------- */
     main {
       position: relative;
       z-index: 2;
@@ -223,7 +215,6 @@
       will-change: transform;
     }
 
-    /* Аватар */
     .avatar-wrap {
       position: relative;
       width: 100px;
@@ -256,7 +247,7 @@
       border-radius: 50%;
       border: 4px solid var(--bg);
       background: var(--offline);
-      cursor: help;
+      cursor: default;
       transition: background .2s, box-shadow .2s;
     }
     .status-dot.is-away {
@@ -266,37 +257,12 @@
       box-shadow: 0 0 0 3px var(--bg), 0 0 12px currentColor;
       transform: scale(1.12);
     }
-    .status-dot::after {
-      content: attr(data-tooltip);
-      position: absolute;
-      right: -8px;
-      bottom: calc(100% + 10px);
-      padding: 7px 10px;
-      border: 1px solid rgba(255,255,255,.16);
-      border-radius: 9px;
-      background: rgba(12,12,20,.96);
-      color: #fff;
-      font: 500 12px/1.2 "Space Grotesk", sans-serif;
-      white-space: nowrap;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(4px);
-      transition: opacity .18s, transform .18s, visibility .18s;
-      pointer-events: none;
-      z-index: 8;
-    }
-    .status-dot:hover::after {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
+    
     @keyframes away-pulse {
       0%, 100% { background: #858d96; box-shadow: 0 0 5px rgba(133, 141, 150, .75); }
       50% { background: #00ff4c; box-shadow: 0 0 16px rgba(0, 255, 76, .98), 0 0 28px rgba(0, 255, 76, .55); }
     }
 
-    /* Новогодняя шапка сидит на верхнем левом краю круга.
-       Точка вращения — центр ободка шапки, он лежит на окружности аватара. */
     .hat {
       position: absolute;
       left: -13px;
@@ -308,8 +274,6 @@
       filter: drop-shadow(0 0 8px rgba(255, 59, 78, .8));
     }
 
-    /* Ник: в покое светится неоном, при наведении буквы заливаются
-       переливающимся градиентом и слегка «раздвигаются» */
     h1 {
       display: inline-block;
       font-size: 1.8rem;
@@ -332,7 +296,6 @@
       animation: shimmer 2.4s linear infinite;
     }
 
-    /* Блок «чем занят» под ником: в игре — крупно, с обложкой игры */
     .now {
       display: flex;
       align-items: center;
@@ -367,7 +330,6 @@
     }
     .typed::after { content: "▍"; margin-left: 2px; animation: pulse 1s steps(2) infinite; }
 
-    /* ---------- Ссылки ---------- */
     .links { display: grid; gap: 9px; }
 
     .link {
@@ -412,7 +374,6 @@
       mask: var(--icon) center / contain no-repeat;
     }
 
-    /* ---------- Плеер ---------- */
     .player {
       display: none;
       align-items: center;
@@ -444,7 +405,6 @@
     }
     .player input { width: 70px; accent-color: var(--violet); }
 
-    /* ---------- Стрелка и панель «Недавняя активность» ---------- */
     .arrow {
       position: absolute;
       top: 50%;
@@ -547,14 +507,11 @@
       text-align: center;
     }
 
-    /* На узких экранах панель закрывает карточку, а не выезжает сбоку */
     @media (max-width: 1100px) {
       .side { left: 0; right: 0; width: auto; z-index: 4; transform: translateX(24px) scale(.97) perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); }
       .arrow { right: -10px; }
     }
 
-
-    /* Зеркальный блик на стекле карточек: мягкое отражение без переворота контента. */
     .card, .side {
       background:
         linear-gradient(118deg,
@@ -568,7 +525,6 @@
     }
     .card, .side { animation: neon-breathe 3.2s ease-in-out infinite; }
 
-    /* Мягкий блик следует за курсором на каждой интерактивной плитке. */
     .card, .side, .now, .player, .link, .game {
       transform-style: preserve-3d;
       backface-visibility: hidden;
@@ -589,7 +545,6 @@
       .card, .side, .now, .player, .link, .game { transition: none !important; will-change: auto; }
     }
 
-    /* ---------- Мобильная производительность и адаптация ---------- */
     @media (max-width: 600px) {
       body { min-height: 100%; height: auto; overflow-x: hidden; overflow-y: auto; }
       main {
@@ -623,7 +578,7 @@
       .link { min-height: 46px; }
       .glow { animation: none; }
       .glow i { filter: blur(32px); animation: none; opacity: .16; }
-      /* На телефонах убираем тяжёлое размытие и постоянную анимацию карточек. */
+      
       .card, .side, .link, .game, .player, .now {
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
@@ -642,7 +597,6 @@
       #hours2w { font-size: .68rem; }
     }
 
-    /* ---------- Стеклянные поверхности и мягкие появления ---------- */
     .card, .side {
       background:
         linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.018) 48%, rgba(120,100,255,.035)),
@@ -672,7 +626,6 @@
     }
     .reveal-item.revealed { opacity: 1; transform: translateY(0) scale(1); }
 
-    /* ---------- Уведомление ---------- */
     .toast {
       position: fixed;
       left: 50%;
@@ -692,8 +645,7 @@
     @media (prefers-reduced-motion: reduce) {
       .stage, h1, .arrow, .glow, .glow i { animation: none; }
     }
-  
-    /* ---------- Единое зимнее оформление ---------- */
+
     :root {
       --violet: #a9b8ff;
       --cyan: #8cecff;
@@ -785,8 +737,6 @@
       .link:hover, .game:hover { transform: none; }
     }
 
-  
-    /* Новый аккуратный ползунок громкости */
     .player input#volume {
       -webkit-appearance: none;
       appearance: none;
@@ -841,8 +791,6 @@
       .player input#volume { flex-basis: 88px; width: 88px; }
     }
 
-  
-    /* На телефоне сохраняем то же оформление, что и на ПК; меняем только размеры под экран. */
     @media (max-width: 600px) {
       .stage { animation: hue-cycle 16s linear infinite; }
       .glow { animation: glow-hue 48s linear infinite; }
@@ -874,8 +822,6 @@
       #fx { display: block; }
     }
 
-  
-    /* Мягкий неон: холодный свет по краям, без яркого свечения в глаза. */
     .card, .side {
       border: 1px solid rgba(151, 190, 255, .22);
       box-shadow:
@@ -917,8 +863,6 @@
       .link:hover, .game:hover { transform: none; }
     }
 
-
-    /* ---------- Дополнительная оптимизация телефонов ---------- */
     @media (max-width: 600px) {
       .glow i { filter: blur(24px); opacity: .11; }
       .card, .side {
@@ -948,8 +892,7 @@
     @media (max-width: 600px), (prefers-reduced-motion: reduce) {
       .card, .side, .link, .game, .player, .now { will-change: auto; }
     }
-  
-    /* Финальный лёгкий режим для смартфонов: меньше GPU-эффектов и сетевых запросов. */
+
     @media (max-width: 600px) {
       .glow, .glow i, .stage, .card, .side, h1, .arrow {
         animation: none !important;
@@ -983,19 +926,18 @@
 </head>
 
 <body>
-  <!-- ======================= НАСТРОЙКИ ======================= -->
+  
   <script>
     const CONFIG = {
       name: "skeeTLse ♛",
-      avatar: "",             // свой файл, например "avatar.png". Пусто — берётся аватар из Steam
+      avatar: "",             
       steamId: "76561198777050284",
       statusUrl: "https://raw.githubusercontent.com/rockstar24868-tech/skeeTLse/main/steam.json",
-      bgVideo: "",            // "bg.mp4" — фоновое видео. Пусто — анимированный градиент
+      bgVideo: "",            
       music: "mp3/jingle-bells-piano.mp3",
       musicTitle: "♪ Jingle Bells · piano",
       snow: true,
 
-      // Строки, которые печатаются под ником
       lines: [
         "listening to the quiet ❅",
         "offline, but never gone",
@@ -1059,18 +1001,15 @@
         "здесь и сейчас — уже прекрасно"
       ],
 
-      // Запасные данные, пока не загрузился steam.json
       hours2w: null,
       favGames: [],
 
-      // Ссылки: url — открыть, copy — скопировать текст
       links: [
-        { icon: "steam",   title: "Steam",   hint: "skeeTLse ♛", url: "https://steamcommunity.com/profiles/76561198777050284/" },
-        { icon: "discord", title: "Discord", hint: "skeetlse", copy: "skeetlse" }
+        { icon: "steam",   title: "Steam", url: "https://steamcommunity.com/profiles/76561198777050284/" },
+        { icon: "discord", title: "Discord", copy: "skeetlse" }
       ]
     };
   </script>
-  <!-- ========================================================= -->
 
   <div id="enter" role="button" aria-label="WELCOME — нажмите, чтобы войти"><span class="welcome">WELCOME</span><span class="enter-prompt">enter ?</span></div>
 
@@ -1131,7 +1070,6 @@
     const $ = id => document.getElementById(id);
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Появление элементов при прокрутке внутри карточек.
     function revealOnScroll(element, root) {
       if (reduceMotion || !("IntersectionObserver" in window)) {
         element.classList.add("revealed");
@@ -1148,8 +1086,6 @@
       observer.observe(element);
     }
 
-
-    /* ---------- Имя и аватар ---------- */
     const plainName = CONFIG.name.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
     document.title = "@" + plainName;
     $("name").textContent = CONFIG.name;
@@ -1165,8 +1101,6 @@
     }
     if (CONFIG.avatar) showAvatar(CONFIG.avatar);
 
-
-    /* ---------- Ссылки ---------- */
     let toastTimer;
     function showToast(text) {
       const toast = $("toast");
@@ -1202,17 +1136,11 @@
 
       const title = document.createElement("span");
       title.textContent = link.title;
-
-      const hint = document.createElement("small");
-      hint.textContent = link.hint || "";
-
-      el.append(icon, title, hint);
+      el.append(icon, title);
       $("links").appendChild(el);
       revealOnScroll(el, $("card"));
     });
 
-
-    /* ---------- Печатающаяся строка ---------- */
     let lineIndex = 0;
     let charIndex = 0;
     let deleting = false;
@@ -1237,8 +1165,6 @@
       }
     }
 
-
-    /* ---------- Видео и музыка ---------- */
     if (CONFIG.bgVideo) {
       const video = $("bgVideo");
       video.src = CONFIG.bgVideo;
@@ -1266,8 +1192,6 @@
       $("volume").oninput = e => { audio.volume = +e.target.value; };
     }
 
-
-    /* ---------- Вход на сайт ---------- */
     function enterSite() {
       $("enter").classList.add("gone");
       $("main").classList.add("show");
@@ -1278,7 +1202,6 @@
         audio.play().then(() => { $("playBtn").textContent = "❚❚"; }).catch(() => {});
       }
 
-      // Салют при входе, дальше — время от времени
       if (!reduceMotion && innerWidth > 600) {
         launchFirework(innerWidth / 2, innerHeight / 2);
         setInterval(() => {
@@ -1292,8 +1215,6 @@
     }
     $("enter").addEventListener("click", enterSite);
 
-
-    /* 3D-наклон всех карточек и плиток, включая динамически загружаемые игры. */
     if (!reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
       const tiltSelector = ".card, .side, .now, .player, .link, .game";
       let tiltedElement = null;
@@ -1332,8 +1253,6 @@
       });
     }
 
-
-    /* ---------- Панель «Недавняя активность» ---------- */
     function formatHours(hours) {
       return hours.toLocaleString("ru-RU", { maximumFractionDigits: 1 }) + " ч";
     }
@@ -1422,12 +1341,6 @@
       }
     };
 
-
-    /* ---------- Steam ----------
-       Источники данных (по порядку):
-       1. steam.json — его обновляет start.py (каждые 30 сек) или GitHub Actions (раз в 5 мин);
-       2. если файл старше двух минут — пробуем взять публичный профиль напрямую через прокси;
-       3. если нет ни того ни другого — честно пишем, что связи со Steam нет. */
     const STATUS_TEXT = {
       online: "В сети", busy: "Не беспокоить", away: "Отошёл", snooze: "Отошёл",
       trade: "Ищет обмен", play: "Хочет играть", "looking to trade": "Ищет обмен",
@@ -1438,7 +1351,6 @@
       trade: "var(--online)", play: "var(--online)", offline: "var(--offline)"
     };
 
-    // game (необязательно): { appId, icon } — тогда показываем крупный блок с обложкой
     function showStatus(text, color, game, presence) {
       $("nowText").textContent = text;
       $("nowDot").style.background = color;
@@ -1448,20 +1360,17 @@
       avatarDot.style.background = dotColor;
       avatarDot.classList.toggle("is-away", presenceKey === "away" || presenceKey === "snooze");
       const presenceLabel = presenceKey === "away" || presenceKey === "snooze" ? "Отошёл" : presenceKey === "offline" ? "Не в сети" : "В сети";
-      avatarDot.removeAttribute("title");
-      avatarDot.dataset.tooltip = presenceLabel;
       avatarDot.setAttribute("aria-label", presenceLabel);
       $("now").classList.toggle("playing", Boolean(game));
 
       $("nowLabel").hidden = true;
       $("nowLabel").textContent = "";
 
-      // В текущей игре показываем только название — без обложки и точки.
       const cover = $("nowCover");
       cover.hidden = true;
       cover.removeAttribute("src");
       $("nowDot").hidden = true;
-      $("now").hidden = !game;      // вне игры под ником ничего не показываем
+      $("now").hidden = !game;      
     }
 
     function renderSteam(data) {
@@ -1487,8 +1396,7 @@
     }
 
     async function fetchSteamJson() {
-      // Сначала берём первый успешно ответивший источник, не ждём медленный второй.
-      // У каждого запроса есть тайм-аут; GitHub Pages служит резервом для raw.
+
       const sources = [
         new URL("steam.json", location.href).href,
         CONFIG.statusUrl
@@ -1565,7 +1473,7 @@
 
           const xml = new DOMParser().parseFromString(await res.text(), "text/xml");
           if (xml.querySelector("steamID")) return parseSteamXml(xml);
-        } catch (e) { /* пробуем следующий прокси */ }
+        } catch (e) {  }
       }
       return null;
     }
@@ -1579,12 +1487,9 @@
       try {
         const data = await fetchSteamJson();
 
-        // Сразу показываем данные из steam.json, не заставляя страницу
-        // ждать внешние прокси до 24 секунд.
         if (data) {
           renderSteam(data);
-          // Не раскрываем панель активности при каждом обновлении Steam.
-          // Она открывается только по нажатию на стрелку.
+
         } else showStatus("Загружаем Steam…", "var(--offline)");
 
         if (!data) showStatus("Компьютер выключен или нет связи", "var(--offline)");
@@ -1598,8 +1503,6 @@
       setInterval(loadSteam, innerWidth < 600 ? 30000 : 10000);
     }
 
-
-    /* ---------- Снег, звёзды, салюты и след курсора ---------- */
     const snowCanvas = $("snow");
     const fxCanvas = $("fx");
     const snowCtx = snowCanvas.getContext("2d", { alpha: true });
@@ -1609,7 +1512,7 @@
     function resizeCanvases() {
       width = innerWidth;
       height = innerHeight;
-      // Ограничиваем плотность буфера: меньше пикселей для отрисовки на HiDPI-экранах.
+
       canvasScale = Math.min(devicePixelRatio || 1, innerWidth < 600 ? 1 : 1.25);
       for (const canvas of [snowCanvas, fxCanvas]) {
         canvas.width = Math.round(width * canvasScale);
@@ -1625,9 +1528,7 @@
     const stars = [];
     const sparks = [];
     let windX = 0, windTarget = 0, nextWindChange = 0;
-    // След курсора отключён: не создаём и не обрабатываем его точки.
 
-    // depth: 0 — далёкие мелкие снежинки, 1 — близкие крупные
     const flakeCount = innerWidth < 600 ? 7 : 88;
     for (let i = 0; i < flakeCount; i++) {
       const depth = Math.random();
@@ -1653,9 +1554,6 @@
       });
     }
 
-    /* След курсора полностью отключён: обработчик pointermove не нужен. */
-
-    /* Реалистичный разрыв: быстрый белый центр, неодинаковые искры и золотое догорание */
     function launchFirework(x, y, secondary = false) {
       const palette = [8, 38, 48, 190, 218, 278, 330];
       const baseHue = secondary ? 42 : palette[Math.floor(Math.random() * palette.length)];
@@ -1695,7 +1593,6 @@
       });
     }
 
-    // step — сколько «кадров по 60 fps» прошло, чтобы на любом мониторе скорость была одинаковой
     function drawSnow(time, step) {
       snowCtx.fillStyle = "#e8f6ff";
       snowflakes.forEach(f => {
@@ -1721,7 +1618,7 @@
           snowCtx.shadowColor = "#bceaff";
           snowCtx.fillText("❄", f.x, f.y);
         } else {
-          // Рисуем только круглые снежинки — без длинных белых следов.
+
           snowCtx.shadowBlur = f.depth > 0.82 ? 4 : 0;
           snowCtx.beginPath();
           snowCtx.arc(f.x, f.y, f.radius * 0.72, 0, Math.PI * 2);
@@ -1732,8 +1629,7 @@
     }
 
     function drawSparks(step) {
-      // Обновляем частицы каждый кадр, но рисуем их сгруппированными путями:
-      // это убирает сотни отдельных операций свечения и заметно снижает нагрузку.
+
       const groups = Array.from({ length: 24 }, () => []);
       for (let i = sparks.length - 1; i >= 0; i--) {
         const p = sparks[i];
@@ -1785,7 +1681,7 @@
         requestAnimationFrame(animate);
         return;
       }
-      // На телефонах ограничиваем отрисовку 30 кадрами/с: меньше нагрев и расход батареи.
+
       if (innerWidth < 600 && time - lastMobileFrame < 33) {
         requestAnimationFrame(animate);
         return;
@@ -1793,7 +1689,7 @@
       lastMobileFrame = time;
       const step = Math.min(time - lastTime, 50) / 16.67;
       lastTime = time;
-      // Ветер плавно меняет направление: порывы бывают влево, вправо и почти без ветра.
+
       if (time >= nextWindChange) {
         windTarget = (Math.random() - 0.5) * 6.8;
         nextWindChange = time + 2600 + Math.random() * 4300;

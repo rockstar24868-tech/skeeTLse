@@ -7,7 +7,7 @@
   "game": "Vealo - Clean Desktop",
   "gameId": "4940750",
   "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
-  "lastOnline": 1796986949,
+  "lastOnline": 1796988904,
   "playtime": {
     "10": 2.8,
     "80": 0.0,
@@ -113,7 +113,7 @@
     {
       "id": "4262460",
       "n": "ROB RUN",
-      "h": 15.4,
+      "h": 15.3,
       "total": 106.6
     },
     {
@@ -129,5 +129,5 @@
       "total": 2.7
     }
   ],
-  "updated": 1796988749
+  "updated": 1796988904
 }

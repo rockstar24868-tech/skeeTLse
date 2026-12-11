@@ -1,3 +1,5 @@
+[Reading 2548 lines from start (total: 2548 lines, 0 remaining)]
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -1408,24 +1410,39 @@
     let lineIndex = 0;
     let charIndex = 0;
     let deleting = false;
+    let typingTimer = 0;
+
+    function scheduleTypeNext(delay) {
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(() => {
+        typingTimer = 0;
+        typeNext();
+      }, delay);
+    }
+
+    function stopTyping() {
+      clearTimeout(typingTimer);
+      typingTimer = 0;
+    }
 
     function typeNext() {
+      if (document.hidden) return;
       const line = CONFIG.lines[lineIndex];
       $("typed").textContent = line.slice(0, charIndex);
 
       if (!deleting && charIndex < line.length) {
         charIndex++;
-        setTimeout(typeNext, 90);
+        scheduleTypeNext(90);
       } else if (!deleting) {
         deleting = true;
-        setTimeout(typeNext, 1600);
+        scheduleTypeNext(1600);
       } else if (charIndex > 0) {
         charIndex--;
-        setTimeout(typeNext, 40);
+        scheduleTypeNext(40);
       } else {
         deleting = false;
         lineIndex = (lineIndex + 1) % CONFIG.lines.length;
-        setTimeout(typeNext, 300);
+        scheduleTypeNext(300);
       }
     }
 
@@ -1456,29 +1473,93 @@
       $("volume").oninput = e => { audio.volume = +e.target.value; };
     }
 
+    let siteEntered = false;
+    let fireworksActive = false;
+    let fireworksGeneration = 0;
+    const fireworksTimers = new Set();
+
+    function clearFireworksTimers() {
+      for (const timer of fireworksTimers) clearTimeout(timer);
+      fireworksTimers.clear();
+    }
+
+    function stopFireworks() {
+      fireworksActive = false;
+      fireworksGeneration++;
+      clearFireworksTimers();
+      sparks.length = 0;
+      if (fxCtx && width && height) fxCtx.clearRect(0, 0, width, height);
+    }
+
+    function startFireworks() {
+      if (!siteEntered || reduceMotion || document.hidden || fireworksActive) return;
+      fireworksActive = true;
+      const generation = ++fireworksGeneration;
+      const later = (callback, delay) => {
+        const timer = setTimeout(() => {
+          fireworksTimers.delete(timer);
+          if (!fireworksActive || document.hidden || generation !== fireworksGeneration) return;
+          callback();
+        }, delay);
+        fireworksTimers.add(timer);
+      };
+      const randomShell = style => {
+        if (document.hidden || generation !== fireworksGeneration) return;
+        const x = innerWidth * (0.08 + Math.random() * 0.84);
+        const targetY = innerHeight * (0.14 + Math.random() * 0.54);
+        launchShell(x, targetY, style);
+      };
+      const scheduleNormal = () => later(() => {
+        randomShell("normal");
+        scheduleNormal();
+      }, 5000);
+      const specialSequence = ["heart", "star", "ring", "spiral"];
+      let specialIndex = 0;
+      const scheduleSpecial = () => later(() => {
+        randomShell(specialSequence[specialIndex++ % specialSequence.length]);
+        scheduleSpecial();
+      }, 7000);
+      const scheduleSalvo = () => later(() => {
+        const mobile = innerWidth < 600;
+        const count = mobile ? 7 : 10;
+        const specialSlots = new Set([Math.floor(Math.random() * count)]);
+        const styles = ["heart", "star", "ring", "spiral"];
+        for (let i = 0; i < count; i++) {
+          const delay = i * (mobile ? 520 : 430) + Math.random() * 180;
+          later(() => {
+            const x = innerWidth * (0.06 + Math.random() * 0.88);
+            const y = innerHeight * (0.12 + Math.random() * 0.52);
+            const style = specialSlots.has(i) ? styles[Math.floor(Math.random() * styles.length)] : "normal";
+            launchShell(x, y, style);
+          }, delay);
+        }
+        scheduleSalvo();
+      }, 60000);
+
+      later(() => {
+        randomShell("normal");
+        scheduleNormal();
+        scheduleSalvo();
+        later(() => {
+          randomShell("heart");
+          specialIndex = 1;
+          scheduleSpecial();
+        }, 2500);
+      }, 1200);
+    }
+
     function enterSite() {
       $("enter").classList.add("gone");
       $("main").classList.add("show");
+      siteEntered = true;
       typeNext();
+      startFireworks();
 
       if (CONFIG.music) {
         audio.volume = +$("volume").value;
         audio.play().then(() => { $("playBtn").textContent = "❚❚"; }).catch(() => {});
       }
 
-      if (!reduceMotion) {
-        const mobile = innerWidth <= 600;
-        const launchRandomShell = () => {
-          if (document.hidden) return;
-          // Spread launches across the whole width and vary burst altitude.
-          const x = innerWidth * (0.06 + Math.random() * 0.88);
-          const targetY = innerHeight * (0.12 + Math.random() * 0.58);
-          launchShell(x, targetY);
-        };
-        launchRandomShell();
-        // One deliberate, colorful firework launch every five seconds on all devices.
-        setInterval(launchRandomShell, 5000);
-      }
     }
     $("enter").addEventListener("click", enterSite);
 
@@ -1784,7 +1865,7 @@
     let liveRetryAt = 0;
     let steamLoadInProgress = false;
     async function loadSteam() {
-      if (steamLoadInProgress) return;
+      if (document.hidden || steamLoadInProgress) return;
       steamLoadInProgress = true;
 
       try {
@@ -1803,12 +1884,14 @@
 
     if (CONFIG.steamId) {
       loadSteam();
-      setInterval(loadSteam, innerWidth < 600 ? 30000 : 10000);
+      setInterval(loadSteam, innerWidth < 600 ? 30000 : 30000);
     }
 
     const snowCanvas = $("snow");
     const fxCanvas = $("fx");
     const snowCtx = snowCanvas.getContext("2d", { alpha: true });
+    snowCtx.imageSmoothingEnabled = true;
+    snowCtx.imageSmoothingQuality = "high";
     const fxCtx = fxCanvas.getContext("2d", { alpha: true });
 
     let width, height, canvasScale = 1;
@@ -1816,7 +1899,7 @@
       width = innerWidth;
       height = innerHeight;
 
-      canvasScale = Math.min(devicePixelRatio || 1, 1);
+      canvasScale = Math.min(devicePixelRatio || 1, 2);
       for (const canvas of [snowCanvas, fxCanvas]) {
         canvas.width = Math.round(width * canvasScale);
         canvas.height = Math.round(height * canvasScale);
@@ -1830,6 +1913,152 @@
     const snowflakes = [];
     const stars = [];
     const sparks = [];
+    const clouds = [];
+    const cloudSprites = [];
+
+    // Procedural cloud banks: irregular silhouettes first, layered vapor density second.
+    function makeCloudSprite(seed) {
+      const canvas = document.createElement("canvas");
+      const W = 1024, H = 400;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      let state = (seed * 9301 + 49297) >>> 0;
+      const rand = () => {
+        state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+        return state / 4294967296;
+      };
+      const smooth = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+      const fields = [256, 128, 64, 32, 16, 8, 4].map(cell => {
+        const cols = Math.ceil(W / cell) + 2, rows = Math.ceil(H / cell) + 2;
+        const values = new Float32Array(cols * rows);
+        for (let i = 0; i < values.length; i++) values[i] = rand();
+        return { cell, cols, rows, values };
+      });
+      const noise = (x, y, f) => {
+        const gx = x / f.cell, gy = y / f.cell, ix = Math.floor(gx), iy = Math.floor(gy);
+        const tx = smooth(gx - ix), ty = smooth(gy - iy);
+        const at = (a, b) => f.values[b * f.cols + a];
+        const a = at(ix, iy) * (1 - tx) + at(ix + 1, iy) * tx;
+        const b = at(ix, iy + 1) * (1 - tx) + at(ix + 1, iy + 1) * tx;
+        return a * (1 - ty) + b * ty;
+      };
+
+      // Overlapping broad domes create a broken, natural upper cloud contour.
+      const domes = Array.from({ length: 10 }, (_, i) => ({
+        x: 72 + i * 212 + (rand() - .5) * 136,
+        width: 120 + rand() * 128,
+        height: .10 + rand() * .16,
+        phase: rand() * Math.PI * 2
+      }));
+      const image = ctx.createImageData(W, H);
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const u = x / W, v = y / H;
+          const n0 = noise(x, y, fields[0]);
+          const n1 = noise(x, y, fields[1]);
+          const n2 = noise(x, y, fields[2]);
+          const n3 = noise(x, y, fields[3]);
+          const n4 = noise(x, y, fields[4]);
+          const n5 = noise(x, y, fields[5]);
+          const n6 = noise(x, y, fields[6]);
+          const broad = n0 * .36 + n1 * .25 + n2 * .16 + n3 * .10 + n4 * .07 + n5 * .04 + n6 * .02;
+
+          let crown = 0;
+          for (const d of domes) {
+            const dx = (x - d.x) / d.width;
+            const lobe = Math.exp(-dx * dx * 1.55);
+            crown = Math.max(crown, lobe * d.height);
+          }
+
+          // Wind-shaped cloud edge and an uneven, flatter underside.
+          const edgeWarp = (n0 - .5) * .055 + (n2 - .5) * .035 + (n4 - .5) * .018 + (n6 - .5) * .008;
+          const top = .43 - crown * 1.42 + edgeWarp;
+          const base = .76 + (n0 - .5) * .075 + (n2 - .5) * .045;
+          const leftEdge = .025 + (n1 - .5) * .045;
+          const rightEdge = .975 + (n3 - .5) * .045;
+          const sideFade = smooth((u - leftEdge) / .095) * smooth((rightEdge - u) / .095);
+          const topFade = smooth((v - top + .018) / .075);
+          const bottomFade = smooth((base - v + .018) / .10);
+          const body = smooth((broad - .34) / .30);
+          const edgeErosion = smooth((broad - (.30 + Math.max(0, v - .55) * .12)) / .16);
+          const alpha = sideFade * topFade * bottomFade * body * (.48 + edgeErosion * .52);
+          if (alpha < .008) continue;
+
+          // Soft directional moonlight, self-shadowing and layered billows.
+          const underside = smooth((v - .34) / .48);
+          const upperLight = 1 - smooth((v - .12) / .58);
+          const billow = smooth((broad - .43) / .28);
+          const localRelief = (n2 - .5) * .16 + (n3 - .5) * .10 + (n4 - .5) * .07 + (n5 - .5) * .045 + (n6 - .5) * .025;
+          const silver = .72 + upperLight * .17 + billow * .13 + localRelief - underside * .30;
+          const i = (y * W + x) * 4;
+          image.data[i] = 174 * silver;
+          image.data[i + 1] = 192 * silver;
+          image.data[i + 2] = 218 * silver;
+          image.data[i + 3] = Math.round(Math.min(1, alpha) * 232);
+        }
+      }
+      const layer = document.createElement("canvas");
+      layer.width = W; layer.height = H;
+      layer.getContext("2d").putImageData(image, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.filter = "blur(2.6px)";
+      ctx.drawImage(layer, 0, 0, canvas.width, canvas.height);
+      ctx.filter = "none";
+      return canvas;
+    }
+
+    for (let i = 0; i < 4; i++) {
+      cloudSprites.push(makeCloudSprite(i + 1));
+      clouds.push({
+        x: Math.random() * width,
+        y: height * (.10 + Math.random() * .66),
+        scale: .72 + Math.random() * 1.05,
+        speed: .125 + Math.random() * .30,
+        alpha: .48 + Math.random() * .28,
+        sprite: i,
+        morphFrom: i,
+        morphTo: (i + 1 + Math.floor(Math.random() * 3)) % 4,
+        morphStart: performance.now() + 3500 + Math.random() * 9000,
+        morphDuration: 14000 + Math.random() * 12000,
+      });
+    }
+
+    function drawClouds(step) {
+      const now = performance.now();
+      snowCtx.save();
+      snowCtx.globalCompositeOperation = "screen";
+      clouds.forEach(cloud => {
+        cloud.x += cloud.speed * step;
+        const cloudWidth = 760 * cloud.scale;
+        const cloudHeight = 300 * cloud.scale;
+        if (cloud.x > width + cloudWidth) cloud.x = -cloudWidth;
+
+        if (now >= cloud.morphStart) {
+          let progress = (now - cloud.morphStart) / cloud.morphDuration;
+          if (progress >= 1) {
+            cloud.morphFrom = cloud.morphTo;
+            let nextShape = Math.floor(Math.random() * (cloudSprites.length - 1));
+            if (nextShape >= cloud.morphFrom) nextShape++;
+            cloud.morphTo = nextShape;
+            cloud.morphStart = now;
+            cloud.morphDuration = 14000 + Math.random() * 12000;
+            progress = 0;
+          }
+          // Smoothstep crossfade makes the cloud silhouette gradually reshape.
+          const blend = progress * progress * (3 - 2 * progress);
+          snowCtx.globalAlpha = cloud.alpha * (1 - blend);
+          snowCtx.drawImage(cloudSprites[cloud.morphFrom], cloud.x, cloud.y, cloudWidth, cloudHeight);
+          snowCtx.globalAlpha = cloud.alpha * blend;
+          snowCtx.drawImage(cloudSprites[cloud.morphTo], cloud.x, cloud.y, cloudWidth, cloudHeight);
+        } else {
+          snowCtx.globalAlpha = cloud.alpha;
+          snowCtx.drawImage(cloudSprites[cloud.morphFrom], cloud.x, cloud.y, cloudWidth, cloudHeight);
+        }
+      });
+      snowCtx.restore();
+    }
+
     let windX = 0, windTarget = 0, nextWindChange = 0;
 
     const flakeCount = innerWidth < 600 ? 12 : 65;
@@ -1857,12 +2086,13 @@
       });
     }
 
-    function launchShell(x, targetY) {
+    function launchShell(x, targetY, style = "normal") {
       const mobile = innerWidth < 600;
       // Launch from close to the bottom edge so the full rocket ascent is visible.
       const startY = height - (mobile ? 8 : 12);
+      // Active particles are allowed to finish; expired particles are removed in drawSparks.
       sparks.push({
-        rocket: true, x, y: startY,
+        rocket: true, style, x, y: startY,
         vx: (Math.random() - 0.5) * (mobile ? 1.0 : 1.8),
         vy: -(mobile ? 5.4 : 6.4 + Math.random() * 1.8),
         targetY, fuse: 220, trailPoints: [{ x, y: startY }],
@@ -1870,16 +2100,22 @@
       });
     }
 
-    function launchFirework(x, y, secondary = false) {
-      const palette = [8, 28, 42, 52, 112, 158, 188, 202, 220, 252, 278, 302, 328];
-      const baseHue = secondary ? 42 : palette[Math.floor(Math.random() * palette.length)];
+    function launchFirework(x, y, secondary = false, style = "normal") {
+      const palettes = [[42, 48, 54], [0, 8, 16], [190, 202, 214], [112, 124, 136], [278, 288, 300]];
+      const palette = palettes[Math.floor(Math.random() * palettes.length)];
+      const baseHue = secondary ? 44 : palette[Math.floor(Math.random() * palette.length)];
       const mobile = innerWidth < 600;
-      // Every launch keeps the same red-and-blue bottle rocket, but the burst varies.
-      const shellTypes = ["peony", "chrysanthemum", "willow", "ring", "doubleRing", "spiral", "star", "heart"];
-      const shellType = secondary ? "peony" : shellTypes[Math.floor(Math.random() * shellTypes.length)];
-      const count = secondary ? (mobile ? 10 : 20) : (mobile ? 32 : 105);
-      const maxSparks = mobile ? 120 : 320;
-      if (sparks.length > maxSparks) sparks.splice(0, sparks.length - maxSparks);
+      // Normal shells run on the 5-second rhythm; decorative shapes on the 10-second rhythm.
+      const normalTypes = ["peony", "chrysanthemum", "willow"];
+      const specialTypes = ["heart", "star", "ring", "spiral"];
+      const choices = style === "special" ? specialTypes : normalTypes;
+      const shellType = secondary ? "willow" :
+        (specialTypes.includes(style) ? style : choices[Math.floor(Math.random() * choices.length)]);
+      const count = secondary ? (mobile ? 14 : 28) :
+        shellType === "heart" ? (mobile ? 48 : 76) :
+        shellType === "star" ? (mobile ? 34 : 54) :
+        shellType === "ring" ? (mobile ? 30 : 52) :
+        (mobile ? 34 + Math.floor(Math.random() * 12) : 95 + Math.floor(Math.random() * 46));
       const startAngle = Math.random() * Math.PI * 2;
       for (let i = 0; i < count; i++) {
         const t = i / count;
@@ -1890,45 +2126,78 @@
           const a = t * Math.PI * 2;
           const hx = 16 * Math.pow(Math.sin(a), 3);
           const hy = 13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a);
-          const mag = Math.hypot(hx, hy) || 1;
-          const scale = mobile ? 2.0 : 3.2;
-          const vx = hx / mag * scale * (0.72 + mag / 22 * 0.28);
-          const vy = -hy / mag * scale * (0.72 + mag / 22 * 0.28);
+          // Keep the heart's original radial contour; normalizing hx/hy would turn it into a circle.
+          const scale = mobile ? 0.19 : 0.27;
+          const vx = hx * scale;
+          const vy = -hy * scale;
           angle = Math.atan2(vy, vx);
           speed = Math.hypot(vx, vy);
         } else {
-          if (shellType === "spiral") angle += t * Math.PI * 3.2;
-          if (shellType === "star") angle += (i % 2 ? 0.10 : -0.10);
+          if (shellType === "spiral") angle += t * Math.PI * 12;
           const ringSpeed = shellType === "ring" ? (mobile ? 2.5 : 4.3) + Math.random() * 0.9 :
             shellType === "doubleRing" ? ((i % 2 ? 1.75 : 3.65) * (mobile ? 0.78 : 1)) + Math.random() * 0.35 :
             shellType === "willow" ? (mobile ? 1.35 : 2.15) + Math.random() * (mobile ? 1.7 : 2.7) :
-            shellType === "star" ? (i % 2 ? 2.0 : 4.8) + Math.random() * 0.55 :
             (mobile ? 1.7 : 2.7) + Math.random() * (mobile ? 3.3 : 6.3);
-          speed = shellType === "spiral" ? ringSpeed * (0.72 + t * 0.42) : ringSpeed;
-          angle += (Math.random() - 0.5) * (shellType === "ring" || shellType === "doubleRing" ? 0.025 : 0.09);
+          if (shellType === "star") {
+            // Five clear long points alternating with short inner valleys.
+            speed = (mobile ? 1.15 : 1.45) + (0.5 + 0.5 * Math.cos(t * Math.PI * 10)) * (mobile ? 2.6 : 3.8);
+          } else if (shellType === "spiral") {
+            // Several visible turns with a much stronger outward expansion.
+            speed = (mobile ? 0.65 : 0.85) + t * (mobile ? 3.5 : 5.2);
+          } else {
+            speed = ringSpeed;
+          }
+          angle += (Math.random() - 0.5) * (shellType === "ring" || shellType === "doubleRing" ? 0.025 : shellType === "spiral" ? 0.018 : 0.09);
         }
-        const hue = baseHue + (Math.random() - 0.5) * (shellType === "ring" || shellType === "doubleRing" ? 9 : 24);
+        const isSpecialShape = shellType === "heart" || shellType === "star" || shellType === "ring" || shellType === "spiral";
+        const shapeHue = shellType === "heart" ? 340 : shellType === "star" ? 46 : shellType === "ring" ? 190 : shellType === "spiral" ? 278 : baseHue;
+        const hue = (isSpecialShape ? shapeHue : baseHue) + (Math.random() - 0.5) * (isSpecialShape ? 12 : 24);
+        const velocityScale = isSpecialShape ? 0.96 + Math.random() * 0.08 : 0.78 + Math.random() * 0.44;
         sparks.push({
           x, y,
-          vx: Math.cos(angle) * speed * (0.78 + Math.random() * 0.44),
-          vy: Math.sin(angle) * speed * (0.78 + Math.random() * 0.44),
-          gravity: shellType === "willow" ? 0.052 + Math.random() * 0.025 : shellType === "heart" ? 0.018 + Math.random() * 0.012 : 0.025 + Math.random() * 0.026,
-          drag: shellType === "willow" ? 0.974 + Math.random() * 0.012 : shellType === "spiral" ? 0.988 : 0.982 + Math.random() * 0.01,
-          decay: shellType === "willow" ? 0.0019 + Math.random() * 0.0012 : shellType === "heart" ? 0.0035 + Math.random() * 0.0015 : 0.0028 + Math.random() * 0.0024,
-          width: 0.65 + Math.random() * 1.15,
-          trail: shellType === "willow" ? 3.0 + Math.random() * 3.8 : 1.8 + Math.random() * 3.0,
+          vx: Math.cos(angle) * speed * velocityScale,
+          vy: Math.sin(angle) * speed * velocityScale,
+          gravity: isSpecialShape ? 0.006 + Math.random() * 0.008 : shellType === "willow" ? 0.060 + Math.random() * 0.025 : 0.030 + Math.random() * 0.024,
+          drag: isSpecialShape ? 0.991 + Math.random() * 0.004 : shellType === "willow" ? 0.970 + Math.random() * 0.014 : 0.979 + Math.random() * 0.014,
+          // Explosion particles smoothly fade out over about four seconds at 60 FPS.
+          decay: 1 / 240,
+          width: isSpecialShape ? 1.0 + Math.random() * 1.1 : 0.55 + Math.random() * 1.0,
+          trail: isSpecialShape ? 3.8 + Math.random() * 3.0 : shellType === "willow" ? 3.4 + Math.random() * 4.0 : 1.5 + Math.random() * 2.8,
           life: 1, hue,
-          flicker: 0.78 + Math.random() * 0.22,
-          glitter: Math.random() < (mobile ? 0.16 : 0.28)
+          flicker: 0.72 + Math.random() * 0.28,
+          // Tiny per-particle drift keeps the burst from looking mechanically uniform.
+          drift: (Math.random() - 0.5) * 0.012,
+          windFactor: 0.010 + Math.random() * 0.014,
+          glitter: Math.random() < (isSpecialShape ? 0.48 : mobile ? 0.16 : 0.28)
         });
       }
+
+      // A fine outer halo expands around the main burst for a layered, jewel-like finish.
       if (!secondary) {
-        sparks.push({ x, y, life: 1, flash: true, hue: baseHue });
-        if (sparks.length < (innerWidth < 600 ? 125 : 330)) {
-          setTimeout(() => {
-            if (!document.hidden && sparks.length < (innerWidth < 600 ? 125 : 330)) launchFirework(x + (Math.random() - 0.5) * 26, y + (Math.random() - 0.5) * 26, true);
-          }, 190 + Math.random() * 150);
+        const haloCount = mobile ? 16 : 30;
+        const haloStart = Math.random() * Math.PI * 2;
+        for (let i = 0; i < haloCount; i++) {
+          const angle = haloStart + i / haloCount * Math.PI * 2;
+          const speed = (mobile ? 2.2 : 3.1) + Math.random() * 0.55;
+          sparks.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            gravity: 0.008 + Math.random() * 0.008,
+            drag: 0.986 + Math.random() * 0.006,
+            decay: 1 / 240,
+            width: 0.8 + Math.random() * 0.65,
+            trail: 2.2 + Math.random() * 1.8,
+            life: 1,
+            hue: (baseHue + 28 + Math.random() * 24) % 360,
+            flicker: 0.85 + Math.random() * 0.15,
+            glitter: true
+          });
         }
+        sparks.push({ x, y, life: 1, flash: true, hue: baseHue });
+        setTimeout(() => {
+          if (!document.hidden) launchFirework(x + (Math.random() - 0.5) * 26, y + (Math.random() - 0.5) * 26, true);
+        }, 190 + Math.random() * 150);
       }
     }
 
@@ -1975,10 +2244,13 @@
       snowCtx.shadowBlur = 0;
     }
 
-    const sparkGroups = Array.from({ length: 72 }, () => []);
+    // Mobile uses fewer alpha bands to reduce per-frame canvas work; desktop keeps the finer fade.
+    const sparkGroups = Array.from({ length: 24 * 12 }, () => []);
     function drawSparks(step) {
+      const mobileFX = innerWidth < 600;
+      const alphaBands = mobileFX ? 8 : 12;
       const groups = sparkGroups;
-      for (const group of groups) group.length = 0;
+      for (let g = 0; g < 24 * alphaBands; g++) groups[g].length = 0;
       for (let i = sparks.length - 1; i >= 0; i--) {
         const p = sparks[i];
         if (p.rocket) {
@@ -1994,14 +2266,15 @@
           p.fuse -= step;
           const mobileRocket = innerWidth < 600;
           p.trailPoints.push({ x: p.x, y: p.y });
-          const trailLimit = mobileRocket ? 22 : 34;
+          const trailLimit = mobileRocket ? 12 : 34;
           if (p.trailPoints.length > trailLimit) p.trailPoints.shift();
           fxCtx.save();
           fxCtx.lineCap = "round";
           fxCtx.lineJoin = "round";
           // Long, layered exhaust trail: warm bright core with a colored outer glow.
           fxCtx.shadowColor = "hsl(" + p.hue + ",100%,62%)";
-          fxCtx.shadowBlur = mobileRocket ? 13 : 22;
+          // Large canvas shadows are costly during volleys; keep the rocket trail crisp and light.
+          fxCtx.shadowBlur = mobileRocket ? 0 : 7;
           for (let t = 1; t < p.trailPoints.length; t++) {
             const a = t / (p.trailPoints.length - 1);
             const from = p.trailPoints[t - 1], to = p.trailPoints[t];
@@ -2013,82 +2286,33 @@
             fxCtx.lineTo(to.x, to.y);
             fxCtx.stroke();
           }
-          // Draw a recognizable miniature rocket aligned to its flight direction.
-          const angle = Math.atan2(p.vy, p.vx) + Math.PI / 2;
+          // A bright, slightly irregular comet head instead of a cartoon rocket.
+          fxCtx.save();
+          const speedAngle = Math.atan2(p.vy, p.vx);
           fxCtx.translate(p.x, p.y);
-          fxCtx.rotate(angle);
-          const scale = mobileRocket ? 0.82 : 1;
-          fxCtx.scale(scale, scale);
-
-          // Classic bottle rocket: red paper tube, blue bands, pointed cap and long stick.
-          const flicker = 0.8 + Math.random() * 0.35;
-          // Small launch flame below the wooden guide stick.
-          fxCtx.shadowColor = "#ff9b32";
-          fxCtx.shadowBlur = 7;
-          fxCtx.fillStyle = "#ff9b32";
+          fxCtx.rotate(speedAngle + Math.PI / 2);
+          const flicker = 0.72 + Math.random() * 0.5;
+          const glow = fxCtx.createRadialGradient(0, 0, 0, 0, 0, mobileRocket ? 8 : 12);
+          glow.addColorStop(0, "rgba(255,255,245,.98)");
+          glow.addColorStop(.24, "rgba(255,218,145,.9)");
+          glow.addColorStop(1, "rgba(255,130,45,0)");
+          fxCtx.globalAlpha = .72 + Math.random() * .28;
+          fxCtx.fillStyle = glow;
           fxCtx.beginPath();
-          fxCtx.moveTo(-1.3, 24);
-          fxCtx.quadraticCurveTo(-3.2 * flicker, 30, 0, 35 + flicker * 3);
-          fxCtx.quadraticCurveTo(3.2 * flicker, 30, 1.3, 24);
+          fxCtx.ellipse(0, 0, 4.2 * flicker, mobileRocket ? 8 : 11, 0, 0, Math.PI * 2);
           fxCtx.fill();
-
-          // Thin wooden guide stick extending from the bottom of the rocket.
-          fxCtx.shadowBlur = 0;
-          fxCtx.strokeStyle = "#b98a4b";
-          fxCtx.lineWidth = 1.35;
+          fxCtx.globalAlpha = 1;
+          fxCtx.fillStyle = "#fffdf1";
+          fxCtx.shadowColor = "#ffc16b";
+          fxCtx.shadowBlur = mobileRocket ? 0 : 14;
           fxCtx.beginPath();
-          fxCtx.moveTo(0, 8);
-          fxCtx.lineTo(0, 29);
-          fxCtx.stroke();
-
-          // Tiny side fuse, slightly bent away from the tube.
-          fxCtx.strokeStyle = "#d8c99c";
-          fxCtx.lineWidth = 1.05;
-          fxCtx.beginPath();
-          fxCtx.moveTo(4.1, 3);
-          fxCtx.quadraticCurveTo(7.5, 9, 5.2, 15);
-          fxCtx.stroke();
-          fxCtx.fillStyle = "#ffb34e";
-          fxCtx.beginPath();
-          fxCtx.arc(5.2, 15, 1.05, 0, Math.PI * 2);
+          fxCtx.arc(0, 0, mobileRocket ? 1.8 : 2.4, 0, Math.PI * 2);
           fxCtx.fill();
-
-          // Straight red cylindrical paper body.
-          const body = fxCtx.createLinearGradient(-5, 0, 5, 0);
-          body.addColorStop(0, "#b91f28");
-          body.addColorStop(0.35, "#ff5b55");
-          body.addColorStop(0.72, "#ed3438");
-          body.addColorStop(1, "#a91624");
-          fxCtx.fillStyle = body;
-          fxCtx.shadowColor = "rgba(255,55,55,.55)";
-          fxCtx.shadowBlur = 5;
-          fxCtx.fillRect(-4.4, -8, 8.8, 26);
-          fxCtx.shadowBlur = 0;
-
-          // Two clearly visible blue paper bands around the red tube.
-          fxCtx.fillStyle = "#2459bd";
-          fxCtx.fillRect(-4.55, -1.5, 9.1, 3.2);
-          fxCtx.fillRect(-4.55, 9, 9.1, 3.2);
-
-          // Red conical nose, with a small highlight along its left edge.
-          fxCtx.fillStyle = "#e9363e";
-          fxCtx.beginPath();
-          fxCtx.moveTo(-4.4, -8);
-          fxCtx.lineTo(0, -21);
-          fxCtx.lineTo(4.4, -8);
-          fxCtx.closePath();
-          fxCtx.fill();
-          fxCtx.strokeStyle = "rgba(255,190,175,.55)";
-          fxCtx.lineWidth = 0.9;
-          fxCtx.beginPath();
-          fxCtx.moveTo(-2.2, -9);
-          fxCtx.lineTo(0, -18.5);
-          fxCtx.stroke();
           fxCtx.restore();
           if (p.y <= p.targetY || p.fuse <= 0) {
             const bx = p.x, by = p.y;
             sparks.splice(i, 1);
-            launchFirework(bx, by, false);
+            launchFirework(bx, by, false, p.style || "normal");
           }
           continue;
         }
@@ -2096,6 +2320,17 @@
           p.life -= 0.15 * step;
           if (p.life <= 0) { sparks.splice(i, 1); continue; }
           const radius = 5 + (1 - p.life) * (innerWidth < 600 ? 17 : 30);
+          // A soft expanding shockwave ring adds depth without hiding the particles.
+          fxCtx.save();
+          fxCtx.globalAlpha = p.life * 0.34;
+          fxCtx.strokeStyle = "hsl(" + p.hue + ",100%,82%)";
+          fxCtx.lineWidth = 1.2 + p.life * 1.2;
+          fxCtx.shadowColor = "hsl(" + p.hue + ",100%,70%)";
+          fxCtx.shadowBlur = innerWidth < 600 ? 0 : 10;
+          fxCtx.beginPath();
+          fxCtx.arc(p.x, p.y, radius * 1.45, 0, Math.PI * 2);
+          fxCtx.stroke();
+          fxCtx.restore();
           // A hot white centre with a colored atmospheric halo.
           fxCtx.globalAlpha = p.life * 0.12;
           fxCtx.fillStyle = "hsl(" + p.hue + ",100%,62%)";
@@ -2111,40 +2346,46 @@
         const px = p.x, py = p.y;
         p.x += p.vx * step; p.y += p.vy * step;
         p.vy += p.gravity * step;
-        p.vx += windX * 0.018 * step;
+        // Gentle sideways drift and ambient wind create slightly curved, individual paths.
+        const curve = p.drift || 0;
+        p.vx += (-p.vy * curve + windX * (p.windFactor || 0.018)) * step;
+        p.vy += p.vx * curve * 0.22 * step;
         p.vx *= Math.pow(p.drag, step); p.vy *= Math.pow(p.drag, step);
         p.life -= p.decay * step;
         if (p.life <= 0) { sparks.splice(i, 1); continue; }
         const hueBucket = Math.max(0, Math.min(23, Math.floor(((p.hue % 360) + 360) % 360 / 15)));
-        const lifeBucket = p.life > 0.66 ? 0 : p.life > 0.32 ? 1 : 2;
-        const bucket = groups[hueBucket * 3 + lifeBucket];
-        bucket.push([px - p.vx * p.trail, py - p.vy * p.trail, p.x, p.y, p.width, p.life * p.flicker]);
+        // Ease the fade: particles stay visible at first, then gently disappear near the end.
+        const fade = p.life * p.life * p.flicker;
+        const alphaBucket = Math.max(0, Math.min(alphaBands - 1, Math.floor(fade * alphaBands)));
+        const bucket = groups[hueBucket * alphaBands + alphaBucket];
+        bucket.push([px - p.vx * p.trail, py - p.vy * p.trail, p.x, p.y, p.width]);
       }
       fxCtx.lineCap = "round";
-      fxCtx.shadowBlur = innerWidth < 600 ? 2 : 7;
-      for (let g = 0; g < groups.length; g++) {
+      // Batch particle trails without per-group blur; the glow is retained on the burst flash.
+      fxCtx.shadowBlur = 0;
+      for (let g = 0; g < 24 * alphaBands; g++) {
         const parts = groups[g];
         if (!parts.length) continue;
-        const hue = Math.floor(g / 3) * 15 + 7;
-        const lifeLevel = g % 3;
-        fxCtx.strokeStyle = "hsl(" + hue + ",100%," + (lifeLevel === 0 ? 82 : lifeLevel === 1 ? 72 : 62) + "%)";
+        const hue = Math.floor(g / alphaBands) * 15 + 7;
+        const alphaLevel = g % alphaBands;
+        fxCtx.strokeStyle = "hsl(" + hue + ",100%," + (64 + alphaLevel * 1.6) + "%)";
         fxCtx.shadowColor = fxCtx.strokeStyle;
-        fxCtx.globalAlpha = lifeLevel === 0 ? 0.82 : lifeLevel === 1 ? 0.58 : 0.30;
-        fxCtx.lineWidth = lifeLevel === 0 ? 1.65 : lifeLevel === 1 ? 1.15 : 0.8;
+        fxCtx.globalAlpha = (alphaLevel + 0.5) / alphaBands;
+        fxCtx.lineWidth = 0.8 + (alphaLevel / (alphaBands - 1)) * 0.85;
         fxCtx.beginPath();
         for (const p of parts) { fxCtx.moveTo(p[0], p[1]); fxCtx.lineTo(p[2], p[3]); }
         fxCtx.stroke();
       }
-      // Tiny white-hot glitter at the end of selected trails adds a sparkling finish.
-      fxCtx.shadowBlur = innerWidth < 600 ? 0 : 4;
+      // Draw a lighter sample of glitter as tiny pixels instead of hundreds of separate circles.
+      fxCtx.shadowBlur = 0;
       fxCtx.fillStyle = "#fff8df";
-      fxCtx.globalAlpha = 0.78;
-      for (let i = 0; i < sparks.length; i++) {
+      const glitterStride = innerWidth < 600 ? 4 : 3;
+      for (let i = 0; i < sparks.length; i += glitterStride) {
         const p = sparks[i];
-        if (!p.flash && p.glitter && p.life > 0.18) {
-          fxCtx.beginPath();
-          fxCtx.arc(p.x, p.y, innerWidth < 600 ? 0.65 : 0.9, 0, Math.PI * 2);
-          fxCtx.fill();
+        if (!p.flash && p.glitter && p.life > 0.01) {
+          fxCtx.globalAlpha = 0.78 * p.life * p.life;
+          const dot = innerWidth < 600 ? 1 : 1.4;
+          fxCtx.fillRect(p.x - dot / 2, p.y - dot / 2, dot, dot);
         }
       }
       fxCtx.shadowBlur = 0;
@@ -2153,15 +2394,19 @@
 
     let lastTime = 0;
     let lastFrame = 0;
+    let animationFrameId = 0;
+    let animationRunning = false;
+
     function animate(time) {
-      if (document.hidden) {
-        lastTime = time;
-        requestAnimationFrame(animate);
+      if (!animationRunning || document.hidden) {
+        animationRunning = false;
+        animationFrameId = 0;
         return;
       }
 
-      if (time - lastFrame < 16) {
-        requestAnimationFrame(animate);
+      // Target 60 FPS while keeping frame timing stable.
+      if (time - lastFrame < 16.67) {
+        animationFrameId = requestAnimationFrame(animate);
         return;
       }
       lastFrame = time;
@@ -2177,6 +2422,7 @@
       snowCtx.clearRect(0, 0, width, height);
       if (innerWidth > 600 || sparks.length) fxCtx.clearRect(0, 0, width, height);
 
+      drawClouds(step);
       drawStars(time);
       if (CONFIG.snow && !reduceMotion) drawSnow(time, step);
       if (sparks.length) {
@@ -2184,10 +2430,61 @@
         fxCtx.shadowBlur = 0;
       }
 
-      requestAnimationFrame(animate);
+      animationFrameId = requestAnimationFrame(animate);
     }
-    requestAnimationFrame(animate);
+
+    function startAnimation() {
+      if (animationRunning || document.hidden) return;
+      animationRunning = true;
+      lastTime = 0;
+      lastFrame = 0;
+      animationFrameId = requestAnimationFrame(animate);
+    }
+
+    function stopAnimation() {
+      animationRunning = false;
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      animationFrameId = 0;
+      lastTime = 0;
+      lastFrame = 0;
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      document.documentElement.classList.toggle("page-hidden", document.hidden);
+      if (document.hidden) {
+        stopAnimation();
+        stopFireworks();
+        stopTyping();
+      } else {
+        startAnimation();
+        startFireworks();
+        if (CONFIG.steamId) loadSteam();
+        if (siteEntered) typeNext();
+      }
+    });
+
+    window.addEventListener("pagehide", () => {
+      stopAnimation();
+      stopFireworks();
+    });
+
+    window.addEventListener("pageshow", () => {
+      if (!document.hidden) {
+        startAnimation();
+        startFireworks();
+        if (CONFIG.steamId) loadSteam();
+      }
+    });
+
+    document.documentElement.classList.toggle("page-hidden", document.hidden);
+    startAnimation();
   </script>
+<style>
+html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+</style>
 </body>
 </html>
 
@@ -2251,3 +2548,5 @@
   visibility: visible;
 }
 </style>
+
+[executed on device: skeeTLse (49c84563-dcc4-415c-b66a-6396815a048a)]

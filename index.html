@@ -1454,29 +1454,33 @@
     }
 
     async function fetchSteamJson() {
-      // raw.githubusercontent.com и GitHub Pages могут отдавать разные
-      // закешированные копии. Берём ту, у которой новее updated.
+      // Сначала берём первый успешно ответивший источник, не ждём медленный второй.
+      // У каждого запроса есть тайм-аут; GitHub Pages служит резервом для raw.
       const sources = [
         CONFIG.statusUrl,
         new URL("steam.json", location.href).href
       ];
-      const results = await Promise.all(sources.map(async source => {
+      const requests = sources.map(async source => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 4500);
         try {
-          const separator = source.includes("?") ? "&" : "?";
-          const res = await fetch(source + separator + "_=" + Date.now(), {
-            cache: "no-store",
-            headers: { "Cache-Control": "no-cache" }
+          const res = await fetch(source, {
+            signal: controller.signal,
+            cache: "no-store"
           });
-          if (!res.ok) return null;
+          if (!res.ok) throw new Error("HTTP " + res.status);
           const data = await res.json();
-          return data && typeof data === "object" ? data : null;
-        } catch (e) {
-          return null;
+          if (!data || typeof data !== "object") throw new Error("Invalid JSON");
+          return data;
+        } finally {
+          clearTimeout(timer);
         }
-      }));
-      return results
-        .filter(Boolean)
-        .sort((a, b) => Number(b.updated || 0) - Number(a.updated || 0))[0] || null;
+      });
+      try {
+        return await Promise.any(requests);
+      } catch (e) {
+        return null;
+      }
     }
 
     function lastPathPart(url) {

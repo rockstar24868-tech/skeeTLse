@@ -922,7 +922,153 @@
       #snow { opacity: .55; }
     }
 
-  </style>
+  /* Deep-space winter background */
+    body {
+      background:
+        radial-gradient(ellipse at 18% 18%, rgba(35, 75, 145, .22), transparent 42%),
+        radial-gradient(ellipse at 82% 72%, rgba(76, 48, 145, .20), transparent 45%),
+        radial-gradient(ellipse at 50% 50%, #080d1b 0%, #030611 68%, #01030a 100%);
+      background-attachment: fixed;
+    }
+    .glow { animation: none !important; background: transparent; }
+    .glow i { opacity: 0 !important; }
+    .glow::before {
+      content: "";
+      position: absolute;
+      inset: -48%;
+      pointer-events: none;
+      opacity: .58;
+      filter: blur(64px) saturate(1.18);
+      background:
+        radial-gradient(ellipse at 18% 35%, rgba(30, 115, 255, .30), transparent 34%),
+        radial-gradient(ellipse at 78% 24%, rgba(151, 75, 255, .28), transparent 33%),
+        radial-gradient(ellipse at 62% 78%, rgba(0, 205, 225, .20), transparent 36%),
+        radial-gradient(ellipse at 28% 82%, rgba(90, 75, 230, .24), transparent 32%),
+        conic-gradient(from 35deg at 52% 48%,
+          transparent 0deg, rgba(48, 105, 255, .22) 55deg,
+          transparent 105deg, rgba(174, 75, 255, .24) 180deg,
+          transparent 235deg, rgba(0, 210, 230, .18) 300deg, transparent 360deg);
+      background-size: 145% 145%, 150% 150%, 155% 155%, 145% 145%, 180% 180%;
+      animation: space-nebula 24s ease-in-out infinite alternate;
+      will-change: transform, background-position;
+    }
+    .glow::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .20;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.95) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 34% 72%, rgba(195,220,255,.9) 50%, transparent 100%),
+        radial-gradient(1px 1px at 68% 32%, rgba(255,255,255,.9) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 88% 64%, rgba(180,205,255,.85) 50%, transparent 100%),
+        radial-gradient(1px 1px at 52% 12%, rgba(255,255,255,.8) 50%, transparent 100%);
+      background-size: 310px 270px, 390px 340px, 260px 310px, 430px 370px, 350px 300px;
+      animation: star-drift 90s linear infinite;
+    }
+    @keyframes space-nebula {
+      0% {
+        transform: translate3d(-3%, -2%, 0) scale(1) rotate(-4deg);
+        background-position: 0% 30%, 100% 20%, 30% 100%, 80% 70%, 0% 0%;
+      }
+      50% {
+        transform: translate3d(2%, 2%, 0) scale(1.10) rotate(3deg);
+        background-position: 100% 70%, 0% 80%, 75% 0%, 15% 20%, 100% 50%;
+      }
+      100% {
+        transform: translate3d(-1%, 3%, 0) scale(1.06) rotate(-2deg);
+        background-position: 35% 100%, 70% 0%, 0% 55%, 100% 90%, 35% 100%;
+      }
+    }
+    @keyframes star-drift {
+      from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+      to { background-position: 310px 270px, -390px 340px, 260px -310px, -430px -370px, 350px 300px; }
+    }
+    #snow { opacity: .78; }
+    @media (max-width: 600px) {
+      .glow::before { inset: -28%; opacity: .48; filter: blur(48px) saturate(1.12); animation-duration: 30s; }
+      .glow::after { opacity: .20; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .glow::before, .glow::after { animation: none !important; }
+    }
+
+    /* Refined neon frame + lightweight mobile rendering */
+    .card, .side {
+      border-color: hsl(var(--hue) 92% 76% / .72);
+      box-shadow:
+        0 0 9px hsl(var(--hue) 100% 65% / .34),
+        0 0 24px hsl(calc(var(--hue) + 55) 100% 62% / .22),
+        0 0 48px hsl(var(--hue) 100% 58% / .12),
+        inset 0 0 18px hsl(var(--hue) 100% 65% / .055),
+        0 18px 60px rgba(0,0,0,.34);
+      animation: neon-breathe 8.2s cubic-bezier(.45,0,.55,1) infinite;
+    }
+    .card {
+      outline: 1px solid hsl(var(--hue) 100% 80% / .10);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+      body { background-attachment: scroll; }
+      .stage { animation: none; }
+      .card, .side {
+        animation: none;
+        border-color: hsl(var(--hue) 90% 76% / .62);
+        box-shadow:
+          0 0 7px hsl(var(--hue) 100% 65% / .28),
+          0 0 18px hsl(calc(var(--hue) + 55) 100% 62% / .16),
+          inset 0 0 12px hsl(var(--hue) 100% 65% / .045),
+          0 14px 36px rgba(0,0,0,.34);
+        outline: none;
+        transform: none;
+        will-change: auto;
+      }
+      .now, .player, .link, .game {
+        transform: none;
+        will-change: auto;
+        backface-visibility: visible;
+      }
+      .glow::before { animation-duration: 54s; filter: blur(52px) saturate(1.08); }
+      .glow::after { animation-duration: 150s; }
+      .link, .game, button, a { -webkit-tap-highlight-color: transparent; }
+      .link, .game { min-height: 48px; }
+      .card, .side, .link, .game, .player, .now {
+        scroll-margin-top: 12px;
+      }
+    }
+    @media (max-width: 380px) {
+      main { padding-left: 9px; padding-right: 9px; }
+      .card { padding-top: 42px; }
+      .link { gap: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card, .side { animation: none !important; }
+    }
+
+    /* Extra-smooth neon breathing */
+    @keyframes neon-breathe {
+      0%, 100% {
+        box-shadow:
+          0 0 7px hsl(var(--hue) 100% 65% / .25),
+          0 0 18px hsl(calc(var(--hue) + 55) 100% 62% / .15),
+          0 0 36px hsl(var(--hue) 100% 58% / .08),
+          inset 0 0 14px hsl(var(--hue) 100% 65% / .035),
+          0 18px 60px rgba(0,0,0,.34);
+        border-color: hsl(var(--hue) 92% 76% / .58);
+      }
+      50% {
+        box-shadow:
+          0 0 11px hsl(var(--hue) 100% 68% / .38),
+          0 0 29px hsl(calc(var(--hue) + 55) 100% 64% / .25),
+          0 0 54px hsl(var(--hue) 100% 60% / .14),
+          inset 0 0 20px hsl(var(--hue) 100% 68% / .06),
+          0 18px 60px rgba(0,0,0,.34);
+        border-color: hsl(var(--hue) 96% 80% / .76);
+      }
+    }
+    </style>
 </head>
 
 <body>
@@ -1529,7 +1675,7 @@
     const sparks = [];
     let windX = 0, windTarget = 0, nextWindChange = 0;
 
-    const flakeCount = innerWidth < 600 ? 7 : 88;
+    const flakeCount = innerWidth < 600 ? 24 : 120;
     for (let i = 0; i < flakeCount; i++) {
       const depth = Math.random();
       snowflakes.push({
@@ -1544,7 +1690,7 @@
       });
     }
 
-    for (let i = 0, starCount = innerWidth < 600 ? 4 : 36; i < starCount; i++) {
+    for (let i = 0, starCount = innerWidth < 600 ? 34 : 110; i < starCount; i++) {
       stars.push({
         x: Math.random(),
         y: Math.random() * 0.75,

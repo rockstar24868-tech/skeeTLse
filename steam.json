@@ -1,13 +1,13 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "in-game",
-  "persona": "away",
+  "state": "offline",
+  "persona": "offline",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
-  "lastOnline": 1797008577,
+  "game": "",
+  "gameId": "",
+  "gameIcon": "",
+  "lastOnline": 1797010570,
   "playtime": {
     "10": 2.8,
     "80": 0.0,
@@ -99,6 +99,12 @@
   "hours2w": 93.3,
   "recent": [
     {
+      "id": "4940750",
+      "n": "Vealo - Clean Desktop",
+      "h": 36.9,
+      "total": 36.4
+    },
+    {
       "id": "3527290",
       "n": "PEAK",
       "h": 0.0,
@@ -121,13 +127,7 @@
       "n": "ROB RUN",
       "h": 9.4,
       "total": 106.6
-    },
-    {
-      "id": "1172470",
-      "n": "Apex Legends",
-      "h": 2.7,
-      "total": 2.7
     }
   ],
-  "updated": 1797010461
+  "updated": 1797010586
 }

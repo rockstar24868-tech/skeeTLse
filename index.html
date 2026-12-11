@@ -71,17 +71,17 @@
       inset: 0;
       z-index: 0;
       overflow: hidden;
-      animation: glow-hue 30s linear infinite;
+      animation: none;
     }
     .glow i {
       position: absolute;
       width: 60vmax;
       height: 60vmax;
       border-radius: 50%;
-      filter: blur(80px);
+      filter: blur(48px);
       opacity: .34;
       mix-blend-mode: screen;
-      animation: float 15s ease-in-out infinite alternate;
+      animation: none;
     }
     .glow i:nth-child(1) { background: #c2183e; left: -15vmax;  top: -20vmax; }
     .glow i:nth-child(2) { background: #16a05d; right: -20vmax; top: -10vmax;    animation-duration: 19s; animation-delay: -6s; }
@@ -212,7 +212,7 @@
       transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
       transform-style: preserve-3d;
       transition: transform .22s cubic-bezier(.2,.75,.25,1);
-      will-change: transform;
+      will-change: auto;
     }
 
     .avatar-wrap {
@@ -452,9 +452,30 @@
       transform: translateX(-24px) scale(.97) perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
       transform-style: preserve-3d;
       transition: opacity .4s, transform .22s cubic-bezier(.2,.75,.25,1), visibility .4s;
-      will-change: transform;
+      will-change: auto;
     }
     .stage.open .side { opacity: 1; visibility: visible; transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); }
+
+    .wrapped-arrow { left: -17px; right: auto; }
+    .stage.wrapped-open .wrapped-arrow { transform: translateY(-50%) rotate(180deg); animation: none; }
+    .wrapped-side {
+      position: absolute; top: 0; bottom: 0; right: calc(100% + 30px); width: 290px;
+      display: flex; flex-direction: column; gap: 14px; padding: 20px 16px;
+      border: 1.5px solid var(--neon); border-radius: 24px; background: var(--card);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--neon-glow);
+      opacity: 0; visibility: hidden; transform: translateX(24px) scale(.97);
+      transition: opacity .4s, transform .35s, visibility .4s; overflow: auto;
+    }
+    .stage.wrapped-open .wrapped-side { opacity: 1; visibility: visible; transform: none; }
+    .wrapped-stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+    .wrapped-stat { padding: 12px; border: 1px solid var(--line); border-radius: 13px; display: grid; gap: 4px; }
+    .wrapped-stat strong { font-size: 1.25rem; color: var(--text); }
+    .wrapped-stat small, .wrapped-top small { color: var(--muted); font-size: .72rem; }
+    .wrapped-top { display: grid; gap: 5px; padding: 12px; border: 1px solid var(--line); border-radius: 13px; }
+    .wrapped-recent { display: grid; gap: 7px; }
+    .wrapped-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: .78rem; }
+    .wrapped-row span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .wrapped-row span:last-child { color: var(--muted); white-space: nowrap; }
 
     .side-head {
       display: flex;
@@ -509,7 +530,9 @@
 
     @media (max-width: 1100px) {
       .side { left: 0; right: 0; width: auto; z-index: 4; transform: translateX(24px) scale(.97) perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); }
+      .wrapped-side { left: 0; right: 0; width: auto; z-index: 4; transform: translateX(-24px) scale(.97); }
       .arrow { right: -10px; }
+      .wrapped-arrow { left: -10px; right: auto; }
     }
 
     .card, .side {
@@ -523,7 +546,7 @@
         linear-gradient(180deg, rgba(255,255,255,.055), rgba(8,10,20,.62));
       background-blend-mode: screen, normal;
     }
-    .card, .side { animation: neon-breathe 3.2s ease-in-out infinite; }
+    .card, .side { animation: none; }
 
     .card, .side, .now, .player, .link, .game {
       transform-style: preserve-3d;
@@ -1079,7 +1102,7 @@
     .card, .side {
       background:
         linear-gradient(180deg, rgba(5, 8, 18, .38), rgba(5, 8, 18, .52)),
-        url("https://community.steamstatic.com/economy/image/a0b44yVZG6xneuQqGEgxNyzAxlmouy8Ipo0bUlJjRDfF9dQS1eD3AHU-t8xnioHyGdqSZpgsmMIM6FMBdg2TUKoh7AUx3BdRmH2POc66QvLD_G-s-9UEQ6Pcseb33ZPi-idW2ZRza44aJcut4_1t-MbJTw") center / cover no-repeat;
+        url("assets/warped-souls.jpg") center / cover no-repeat;
       background-blend-mode: normal;
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
@@ -1092,13 +1115,63 @@
     }
     @media (max-width: 600px) {
       .card, .side {
-        /* Override an earlier mobile performance rule that forced an opaque background. */
-        background: linear-gradient(180deg, rgba(5, 8, 18, .12), rgba(5, 8, 18, .24)),
-          url("https://community.steamstatic.com/economy/image/a0b44yVZG6xneuQqGEgxNyzAxlmouy8Ipo0bUlJjRDfF9dQS1eD3AHU-t8xnioHyGdqSZpgsmMIM6FMBdg2TUKoh7AUx3BdRmH2POc66QvLD_G-s-9UEQ6Pcseb33ZPi-idW2ZRza44aJcut4_1t-MbJTw") center / 100% 100% no-repeat !important;
-        background-blend-mode: normal !important;
-        -webkit-backdrop-filter: none !important;
-        backdrop-filter: none !important;
+        background:
+          linear-gradient(180deg, rgba(5, 8, 18, .42), rgba(5, 8, 18, .58)),
+          url("assets/warped-souls.jpg") center / cover no-repeat;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
       }
+    }
+
+    /* Wrapped panel border: subtle cool tint to match the site's cyan/violet palette. */
+    .wrapped-side {
+      border: 1.5px solid var(--neon);
+      box-shadow: var(--neon-glow);
+      animation: neon-breathe 3s ease-in-out infinite;
+      background: linear-gradient(180deg, rgba(5,8,18,.38), rgba(5,8,18,.58)), url("assets/warped-souls.jpg") center / cover no-repeat;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(130, 190, 220, .55) rgba(8, 13, 26, .35);
+    }
+    .wrapped-side::-webkit-scrollbar { width: 7px; }
+    .wrapped-side::-webkit-scrollbar-track { background: rgba(8, 13, 26, .35); border-radius: 8px; }
+    .wrapped-side::-webkit-scrollbar-thumb { background: rgba(130, 190, 220, .55); border-radius: 8px; border: 2px solid rgba(8, 13, 26, .35); }
+    .wrapped-side::-webkit-scrollbar-thumb:hover { background: rgba(0, 229, 255, .72); }
+    @media (max-width: 600px) {
+      .wrapped-side {
+        top: 0; bottom: auto; height: auto; max-height: calc(100svh - 48px);
+        padding: 16px 12px; overflow-y: auto; backdrop-filter: none; -webkit-backdrop-filter: none;
+        background: rgba(8,13,26,.96); border-radius: 22px;
+      }
+      .wrapped-arrow { left: -5px; }
+    }
+
+    /* Keep the Wrapped scrollbar fully inside the rounded left card. */
+    .wrapped-side {
+      overflow-x: hidden;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(130, 190, 220, .48) transparent;
+    }
+    .wrapped-side::-webkit-scrollbar { width: 5px; }
+    /* Hide native end arrows that can protrude beyond the rounded card. */
+    .wrapped-side::-webkit-scrollbar-button,
+    .wrapped-side::-webkit-scrollbar-button:single-button,
+    .wrapped-side::-webkit-scrollbar-button:vertical:start:decrement,
+    .wrapped-side::-webkit-scrollbar-button:vertical:end:increment {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+    .wrapped-side::-webkit-scrollbar-track {
+      margin-block: 10px;
+      background: transparent;
+      border-radius: 999px;
+    }
+    .wrapped-side::-webkit-scrollbar-thumb {
+      background: rgba(130, 190, 220, .48);
+      border: 1px solid transparent;
+      background-clip: padding-box;
+      border-radius: 999px;
     }
 
     </style>
@@ -1230,6 +1303,18 @@
           <input id="volume" type="range" min="0" max=".5" step=".01" value=".12" aria-label="Громкость">
         </div>
       </section>
+
+      <button class="arrow wrapped-arrow" id="wrappedArrow" type="button" aria-label="Итоги года" aria-expanded="false">‹</button>
+      <aside class="wrapped-side" id="wrappedSide" aria-label="Итоги года">
+        <div class="side-head"><h2>Итоги года</h2></div>
+        <div class="wrapped-stats">
+          <div class="wrapped-stat"><strong id="wrappedTotal">—</strong><small>часов всего</small></div>
+          <div class="wrapped-stat"><strong id="wrappedTwoWeeks">—</strong><small>за 2 недели</small></div>
+          <div class="wrapped-stat"><strong id="wrappedGames">—</strong><small>игр в статистике</small></div>
+        </div>
+        <div class="wrapped-top"><small>Больше всего времени</small><strong id="wrappedTop">Загружаем статистику…</strong></div>
+        <div class="wrapped-recent" id="wrappedRecent"></div>
+      </aside>
 
       <button class="arrow" id="arrow" type="button" aria-label="Недавняя активность" aria-expanded="false">›</button>
 
@@ -1439,6 +1524,26 @@
       return hours.toLocaleString("ru-RU", { maximumFractionDigits: 1 }) + " ч";
     }
 
+    function updateWrapped(data) {
+      const playtime = data.playtime && typeof data.playtime === "object" ? data.playtime : {};
+      const entries = Object.entries(playtime).map(([id, hours]) => ({ id, hours: Number(hours) || 0 }));
+      const total = entries.reduce((sum, item) => sum + item.hours, 0);
+      $("wrappedTotal").textContent = formatHours(total);
+      $("wrappedTwoWeeks").textContent = data.hours2w != null ? formatHours(Number(data.hours2w)) : "—";
+      $("wrappedGames").textContent = String(entries.filter(item => item.hours > 0).length);
+      const recent = Array.isArray(data.recent) ? data.recent : [];
+      const top = [...recent].sort((a, b) => Number(b.total || b.h || 0) - Number(a.total || a.h || 0))[0];
+      $("wrappedTop").textContent = top ? top.n + " · " + formatHours(Number(top.total || top.h || 0)) : "Нет данных";
+      const list = $("wrappedRecent");
+      list.textContent = "";
+      [...recent].sort((a, b) => Number(b.h || 0) - Number(a.h || 0)).slice(0, 5).forEach(game => {
+        const row = document.createElement("div"); row.className = "wrapped-row";
+        const name = document.createElement("span"); name.textContent = game.n || "Игра";
+        const hours = document.createElement("span"); hours.textContent = formatHours(Number(game.h || 0));
+        row.append(name, hours); list.appendChild(row);
+      });
+    }
+
     function setHours2w(hours) {
       $("hours2w").textContent = hours != null ? formatHours(+hours) + " за 2 нед." : "";
     }
@@ -1522,6 +1627,10 @@
         pendingRecentGames = null;
       }
     };
+    $("wrappedArrow").onclick = () => {
+      const isOpen = $("stage").classList.toggle("wrapped-open");
+      $("wrappedArrow").setAttribute("aria-expanded", isOpen);
+    };
 
     const STATUS_TEXT = {
       online: "В сети", busy: "Не беспокоить", away: "Отошёл", snooze: "Отошёл",
@@ -1541,8 +1650,10 @@
       const dotColor = ({ online: "var(--online)", busy: "var(--busy)", away: "var(--away)", snooze: "var(--away)", trade: "var(--online)", play: "var(--online)", offline: "var(--offline)" })[presenceKey] || color;
       avatarDot.style.background = dotColor;
       avatarDot.classList.toggle("is-away", presenceKey === "away" || presenceKey === "snooze");
-      const presenceLabel = presenceKey === "away" || presenceKey === "snooze" ? "Отошёл" : presenceKey === "offline" ? "Не в сети" : "В сети";
+      const presenceLabel = STATUS_TEXT[presenceKey] || (text === "Профиль Steam закрыт" ? "Профиль Steam закрыт" : text === "Компьютер выключен или нет связи" ? "Нет связи" : text);
       avatarDot.setAttribute("aria-label", presenceLabel);
+      avatarDot.removeAttribute("title");
+      avatarDot.dataset.status = presenceKey || "unknown";
       $("now").classList.toggle("playing", Boolean(game));
 
       $("nowLabel").hidden = true;
@@ -1556,6 +1667,7 @@
     }
 
     function renderSteam(data) {
+      updateWrapped(data);
       if (Array.isArray(data.recent)) {
         pendingRecentGames = data.recent.slice(0, 5).map(g => ({ name: g.n, appId: g.id, hours2w: g.h, totalHours: g.total }));
         $("arrow").hidden = false;
@@ -1695,7 +1807,7 @@
       width = innerWidth;
       height = innerHeight;
 
-      canvasScale = Math.min(devicePixelRatio || 1, innerWidth < 600 ? 1 : 1.25);
+      canvasScale = Math.min(devicePixelRatio || 1, 1);
       for (const canvas of [snowCanvas, fxCanvas]) {
         canvas.width = Math.round(width * canvasScale);
         canvas.height = Math.round(height * canvasScale);
@@ -1711,7 +1823,7 @@
     const sparks = [];
     let windX = 0, windTarget = 0, nextWindChange = 0;
 
-    const flakeCount = innerWidth < 600 ? 16 : 120;
+    const flakeCount = innerWidth < 600 ? 12 : 65;
     for (let i = 0; i < flakeCount; i++) {
       const depth = Math.random();
       snowflakes.push({
@@ -1726,7 +1838,7 @@
       });
     }
 
-    for (let i = 0, starCount = innerWidth < 600 ? 22 : 110; i < starCount; i++) {
+    for (let i = 0, starCount = innerWidth < 600 ? 14 : 55; i < starCount; i++) {
       stars.push({
         x: Math.random(),
         y: Math.random() * 0.75,
@@ -1756,8 +1868,8 @@
       // Every launch keeps the same red-and-blue bottle rocket, but the burst varies.
       const shellTypes = ["peony", "chrysanthemum", "willow", "ring", "doubleRing", "spiral", "star", "heart"];
       const shellType = secondary ? "peony" : shellTypes[Math.floor(Math.random() * shellTypes.length)];
-      const count = secondary ? (mobile ? 14 : 34) : (mobile ? 48 : 176);
-      const maxSparks = mobile ? 190 : 620;
+      const count = secondary ? (mobile ? 10 : 20) : (mobile ? 32 : 105);
+      const maxSparks = mobile ? 120 : 320;
       if (sparks.length > maxSparks) sparks.splice(0, sparks.length - maxSparks);
       const startAngle = Math.random() * Math.PI * 2;
       for (let i = 0; i < count; i++) {
@@ -2031,7 +2143,7 @@
     }
 
     let lastTime = 0;
-    let lastMobileFrame = 0;
+    let lastFrame = 0;
     function animate(time) {
       if (document.hidden) {
         lastTime = time;
@@ -2039,11 +2151,11 @@
         return;
       }
 
-      if (innerWidth < 600 && time - lastMobileFrame < 33) {
+      if (time - lastFrame < 16) {
         requestAnimationFrame(animate);
         return;
       }
-      lastMobileFrame = time;
+      lastFrame = time;
       const step = Math.min(time - lastTime, 50) / 16.67;
       lastTime = time;
 
@@ -2069,3 +2181,82 @@
   </script>
 </body>
 </html>
+
+<style>
+/* Force-hide the tiny scrollbar arrow buttons in the Wrapped card. */
+.wrapped-side::-webkit-scrollbar-button,
+.wrapped-side::-webkit-scrollbar-button:single-button,
+.wrapped-side::-webkit-scrollbar-button:vertical:start:decrement,
+.wrapped-side::-webkit-scrollbar-button:vertical:end:increment {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+</style>
+
+
+<style>
+/* Hide the entire Wrapped scrollbar, including any browser-native arrow controls. */
+.wrapped-side {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.wrapped-side::-webkit-scrollbar,
+.wrapped-side::-webkit-scrollbar-track,
+.wrapped-side::-webkit-scrollbar-thumb,
+.wrapped-side::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+</style>
+
+
+<style>
+/* Instant status tooltip: no browser title-tooltip delay. */
+.status-dot::after {
+  content: attr(aria-label);
+  position: absolute;
+  right: -5px;
+  bottom: calc(100% + 10px);
+  z-index: 50;
+  padding: 7px 10px;
+  border: 1px solid rgba(120, 210, 255, .45);
+  border-radius: 9px;
+  background: rgba(8, 13, 26, .96);
+  color: #fff;
+  font: 600 12px/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 4px 18px rgba(0,0,0,.4);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+.status-dot:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
+</style>
+
+<style>
+/* Keep the Warped Souls Steam background available on the public site. */
+.card, .side, .wrapped-side {
+  background: linear-gradient(180deg, rgba(5, 8, 18, .38), rgba(5, 8, 18, .52)), url("https://community.steamstatic.com/economy/image/a0b44yVZG6xneuQqGEgxNyzAxlmouy8Ipo0bUlJjRDfF9dQS1eD3AHU-t8xnioHyGdqSZpgsmMIM6FMBdg2TUKoh7AUx3BdRmH2POc66QvLD_G-s-9UEQ6Pcseb33ZPi-idW2ZRza44aJcut4_1t-MbJTw") center / cover no-repeat !important;
+  background-blend-mode: normal !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+@media (max-width: 600px) {
+  .card, .side, .wrapped-side {
+    background: linear-gradient(180deg, rgba(5, 8, 18, .12), rgba(5, 8, 18, .24)), url("https://community.steamstatic.com/economy/image/a0b44yVZG6xneuQqGEgxNyzAxlmouy8Ipo0bUlJjRDfF9dQS1eD3AHU-t8xnioHyGdqSZpgsmMIM6FMBdg2TUKoh7AUx3BdRmH2POc66QvLD_G-s-9UEQ6Pcseb33ZPi-idW2ZRza44aJcut4_1t-MbJTw") center / 100% 100% no-repeat !important;
+    background-blend-mode: normal !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+</style>

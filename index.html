@@ -9,9 +9,6 @@
   <meta property="og:title" content="@skeeTLse">
   <meta property="og:description" content="listening to the quiet ❅">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❅</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 
   <style>
     /* ---------- Базовые настройки ---------- */
@@ -951,6 +948,37 @@
     @media (max-width: 600px), (prefers-reduced-motion: reduce) {
       .card, .side, .link, .game, .player, .now { will-change: auto; }
     }
+  
+    /* Финальный лёгкий режим для смартфонов: меньше GPU-эффектов и сетевых запросов. */
+    @media (max-width: 600px) {
+      .glow, .glow i, .stage, .card, .side, h1, .arrow {
+        animation: none !important;
+      }
+      .glow i { filter: none !important; opacity: .07 !important; }
+      #enter {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(5,9,18,.96) !important;
+        transition: opacity .35s, visibility .35s !important;
+      }
+      .card, .side {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(8,13,26,.96) !important;
+        box-shadow: 0 10px 24px rgba(0,0,0,.22) !important;
+      }
+      .link, .game, .player, .now {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+      .avatar-wrap { filter: none !important; }
+      .avatar { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--cyan) !important; }
+      #snow { opacity: .55; }
+    }
+
   </style>
 </head>
 
@@ -1219,6 +1247,7 @@
     }
 
     const audio = new Audio();
+    audio.preload = "none";
     if (CONFIG.music) {
       audio.src = CONFIG.music;
       audio.loop = true;
@@ -1383,9 +1412,14 @@
     if (CONFIG.favGames.length) buildGames(CONFIG.favGames);
     else $("arrow").hidden = true;
 
+    let pendingRecentGames = null;
     $("arrow").onclick = () => {
       const isOpen = $("stage").classList.toggle("open");
       $("arrow").setAttribute("aria-expanded", isOpen);
+      if (isOpen && pendingRecentGames) {
+        buildGames(pendingRecentGames);
+        pendingRecentGames = null;
+      }
     };
 
 
@@ -1432,9 +1466,8 @@
 
     function renderSteam(data) {
       if (Array.isArray(data.recent)) {
-        const games = data.recent.slice(0, 5).map(g => ({ name: g.n, appId: g.id, hours2w: g.h, totalHours: g.total }));
+        pendingRecentGames = data.recent.slice(0, 5).map(g => ({ name: g.n, appId: g.id, hours2w: g.h, totalHours: g.total }));
         $("arrow").hidden = false;
-        buildGames(games);
       }
       if (data.hours2w != null) setHours2w(data.hours2w);
       if (!CONFIG.avatar && data.avatar) showAvatar(data.avatar);
@@ -1457,12 +1490,12 @@
       // Сначала берём первый успешно ответивший источник, не ждём медленный второй.
       // У каждого запроса есть тайм-аут; GitHub Pages служит резервом для raw.
       const sources = [
-        CONFIG.statusUrl,
-        new URL("steam.json", location.href).href
+        new URL("steam.json", location.href).href,
+        CONFIG.statusUrl
       ];
       const requests = sources.map(async source => {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 4500);
+        const timer = setTimeout(() => controller.abort(), 2200);
         try {
           const res = await fetch(source, {
             signal: controller.signal,
@@ -1562,7 +1595,7 @@
 
     if (CONFIG.steamId) {
       loadSteam();
-      setInterval(loadSteam, innerWidth < 600 ? 15000 : 5000);
+      setInterval(loadSteam, innerWidth < 600 ? 30000 : 10000);
     }
 
 
@@ -1595,7 +1628,7 @@
     // След курсора отключён: не создаём и не обрабатываем его точки.
 
     // depth: 0 — далёкие мелкие снежинки, 1 — близкие крупные
-    const flakeCount = innerWidth < 600 ? 12 : 88;
+    const flakeCount = innerWidth < 600 ? 7 : 88;
     for (let i = 0; i < flakeCount; i++) {
       const depth = Math.random();
       snowflakes.push({
@@ -1610,7 +1643,7 @@
       });
     }
 
-    for (let i = 0, starCount = innerWidth < 600 ? 8 : 36; i < starCount; i++) {
+    for (let i = 0, starCount = innerWidth < 600 ? 4 : 36; i < starCount; i++) {
       stars.push({
         x: Math.random(),
         y: Math.random() * 0.75,

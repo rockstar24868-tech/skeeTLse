@@ -1517,6 +1517,7 @@
       avatarDot.classList.toggle("is-away", presenceKey === "away" || presenceKey === "snooze");
       const presenceLabel = presenceKey === "away" || presenceKey === "snooze" ? "Отошёл" : presenceKey === "offline" ? "Не в сети" : "В сети";
       avatarDot.setAttribute("aria-label", presenceLabel);
+      avatarDot.title = presenceLabel;
       $("now").classList.toggle("playing", Boolean(game));
 
       $("nowLabel").hidden = true;

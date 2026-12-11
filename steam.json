@@ -7,7 +7,7 @@
   "game": "Counter-Strike:Global Offensive",
   "gameId": "4465480",
   "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4465480/capsule_184x69.jpg",
-  "lastOnline": 1797002940,
+  "lastOnline": 1797008577,
   "playtime": {
     "10": 2.8,
     "80": 0.0,
@@ -96,12 +96,12 @@
     "4233550": 0.5,
     "4704690": 16.7
   },
-  "hours2w": 93.3,
+  "hours2w": 93.8,
   "recent": [
     {
       "id": "4940750",
       "n": "Vealo - Clean Desktop",
-      "h": 36.4,
+      "h": 36.8,
       "total": 36.4
     },
     {
@@ -129,5 +129,5 @@
       "total": 2.7
     }
   ],
-  "updated": 1797008557
+  "updated": 1797008621
 }

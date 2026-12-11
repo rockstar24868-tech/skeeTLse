@@ -2,7 +2,7 @@
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
   "state": "in-game",
-  "persona": "online",
+  "persona": "away",
   "privacy": "public",
   "game": "Euro Truck Simulator 2",
   "gameId": "227300",
@@ -129,5 +129,5 @@
       "total": 2.7
     }
   ],
-  "updated": 1796996580
+  "updated": 1796996650
 }

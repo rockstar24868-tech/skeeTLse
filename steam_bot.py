@@ -63,12 +63,8 @@ def steam_data(api_key):
         "lastOnline": p.get("lastlogoff"),
         "playtime": {str(g["appid"]): round(g.get("playtime_forever", 0) / 60, 1) for g in owned_games},
         "hours2w": round(sum(g.get("playtime_2weeks", 0) for g in recent_games) / 60, 1),
-        "recent": [
-            {"id": str(g.get("appid", "")), "n": g.get("name", ""),
-             "h": round(g.get("playtime_2weeks", 0) / 60, 1),
-             "total": round(g.get("playtime_forever", 0) / 60, 1)}
-            for g in recent_games[:5]
-        ],
+        "_recentApi": recent_games,
+        "recent": [],
         "updated": int(time.time()),
     }
 
@@ -116,6 +112,99 @@ def signature(data):
     stable = {key: value for key, value in data.items() if key != "updated"}
     return json.dumps(stable, ensure_ascii=False, sort_keys=True)
 
+def update_launch_history(data):
+    """Move a game into recent activity only after it stops being the current game."""
+    history_path = os.path.join(ROOT, "steam_history.json")
+    active_path = os.path.join(ROOT, "steam_active_game.json")
+
+    try:
+        with open(history_path, encoding="utf-8") as f:
+            history = json.load(f)
+        if not isinstance(history, list):
+            history = []
+    except (OSError, ValueError):
+        history = []
+
+    try:
+        with open(active_path, encoding="utf-8") as f:
+            active = json.load(f)
+        if not isinstance(active, dict):
+            active = {}
+    except (OSError, ValueError):
+        active = {}
+
+    game = str(data.get("game") or "").strip()
+    appid = str(data.get("gameId") or "").strip()
+    now = int(time.time())
+
+    def finish_active(item):
+        old_id = str(item.get("id") or "").strip()
+        if not old_id:
+            return
+        finished = {
+            "id": old_id,
+            "n": str(item.get("n") or "Игра"),
+            "seen": int(item.get("seen") or now),
+            "ended": now,
+        }
+        nonlocal history
+        history = [entry for entry in history if str(entry.get("id")) != old_id]
+        history.insert(0, finished)
+
+    # A new current game means the previous one has ended.
+    if appid:
+        if str(active.get("id") or "") != appid:
+            finish_active(active)
+            active = {"id": appid, "n": game or "Игра", "started": now, "seen": now}
+        else:
+            active["n"] = game or active.get("n") or "Игра"
+            active["seen"] = now
+    elif active.get("id"):
+        # No game is currently reported: move the last active title to history.
+        finish_active(active)
+        active = {}
+
+    # Remove the currently running game from old history left by the previous
+    # version, so it only appears in the main profile status until it ends.
+    if appid:
+        history = [entry for entry in history if str(entry.get("id")) != appid]
+
+    history = history[:10]
+    with open(history_path, "w", encoding="utf-8") as f:
+        json.dump(history, f, ensure_ascii=False, indent=2)
+    with open(active_path, "w", encoding="utf-8") as f:
+        json.dump(active, f, ensure_ascii=False, indent=2)
+
+    recent_api = {str(g.get("appid")): g for g in data.get("_recentApi", [])}
+    ordered_ids = []
+    for item in history:
+        saved_id = str(item.get("id", ""))
+        if saved_id and saved_id not in ordered_ids:
+            ordered_ids.append(saved_id)
+
+    # Fill remaining slots from Steam's two-week list, excluding the current game.
+    for recent_id in sorted(
+        recent_api,
+        key=lambda key: recent_api[key].get("playtime_2weeks", 0),
+        reverse=True,
+    ):
+        if recent_id != appid and recent_id not in ordered_ids:
+            ordered_ids.append(recent_id)
+
+    history_by_id = {str(item.get("id", "")): item for item in history}
+    recent = []
+    for recent_id in ordered_ids[:5]:
+        api_game = recent_api.get(recent_id, {})
+        saved = history_by_id.get(recent_id, {})
+        recent.append({
+            "id": recent_id,
+            "n": saved.get("n") or api_game.get("name") or "Игра",
+            "h": round(api_game.get("playtime_2weeks", 0) / 60, 1),
+            "total": round(api_game.get("playtime_forever", 0) / 60, 1),
+        })
+    data["recent"] = recent
+    data.pop("_recentApi", None)
+
 def main():
     steam_key = read_secret("steam_key.txt", "STEAM_API_KEY")
     github_token = read_secret("github_token.txt", "GITHUB_TOKEN")
@@ -138,19 +227,7 @@ def main():
     while True:
         try:
             data = steam_data(steam_key)
-            cs2_running = cs2_is_running()
-            if cs2_running:
-                data.update({
-                    "game": "Counter-Strike 2", "gameId": "730",
-                    "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/capsule_184x69.jpg",
-                    "state": "in-game", "persona": "in-game",
-                })
-            elif str(data.get("gameId", "")) == "730":
-
-                data.update({
-                    "game": "", "gameId": "", "gameIcon": "",
-                    "state": data.get("persona", "online"),
-                })
+            update_launch_history(data)
 
             with open("steam.json", "w", encoding="utf-8") as f:
                 json.dump(data, f, ensure_ascii=False, indent=2)

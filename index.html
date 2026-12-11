@@ -1478,7 +1478,7 @@
       }
 
       if (data.game) {
-        showStatus(data.game, "var(--online)", { appId: data.gameId, icon: data.gameIcon }, data.persona || data.state);
+        showStatus("Играет в " + data.game, "var(--online)", { appId: data.gameId, icon: data.gameIcon }, data.persona || data.state);
         return;
       }
 

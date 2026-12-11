@@ -1047,6 +1047,13 @@
       .card, .side { animation: none !important; }
     }
 
+    /* Mobile fireworks: compact particles and low-cost static background */
+    @media (max-width: 600px) {
+      #fx { display: block !important; opacity: .88; }
+      .glow::before { animation: none !important; filter: blur(30px) saturate(1.05); opacity: .32; }
+      .glow::after { animation: none !important; opacity: .12; }
+    }
+
     /* Extra-smooth neon breathing */
     @keyframes neon-breathe {
       0%, 100% {
@@ -1348,15 +1355,18 @@
         audio.play().then(() => { $("playBtn").textContent = "❚❚"; }).catch(() => {});
       }
 
-      if (!reduceMotion && innerWidth > 600) {
-        launchFirework(innerWidth / 2, innerHeight / 2);
-        setInterval(() => {
+      if (!reduceMotion) {
+        const mobile = innerWidth <= 600;
+        const launchRandomShell = () => {
           if (document.hidden) return;
-          launchFirework(
-            innerWidth * (0.1 + Math.random() * 0.8),
-            70 + Math.random() * innerHeight * 0.4
-          );
-        }, 5200);
+          // Spread launches across the whole width and vary burst altitude.
+          const x = innerWidth * (0.06 + Math.random() * 0.88);
+          const targetY = innerHeight * (0.12 + Math.random() * 0.58);
+          launchShell(x, targetY);
+        };
+        launchRandomShell();
+        // One deliberate, colorful firework launch every five seconds on all devices.
+        setInterval(launchRandomShell, 5000);
       }
     }
     $("enter").addEventListener("click", enterSite);
@@ -1675,7 +1685,7 @@
     const sparks = [];
     let windX = 0, windTarget = 0, nextWindChange = 0;
 
-    const flakeCount = innerWidth < 600 ? 24 : 120;
+    const flakeCount = innerWidth < 600 ? 16 : 120;
     for (let i = 0; i < flakeCount; i++) {
       const depth = Math.random();
       snowflakes.push({
@@ -1690,7 +1700,7 @@
       });
     }
 
-    for (let i = 0, starCount = innerWidth < 600 ? 34 : 110; i < starCount; i++) {
+    for (let i = 0, starCount = innerWidth < 600 ? 22 : 110; i < starCount; i++) {
       stars.push({
         x: Math.random(),
         y: Math.random() * 0.75,
@@ -1700,32 +1710,76 @@
       });
     }
 
+    function launchShell(x, targetY) {
+      const mobile = innerWidth < 600;
+      // Launch from close to the bottom edge so the full rocket ascent is visible.
+      const startY = height - (mobile ? 8 : 12);
+      sparks.push({
+        rocket: true, x, y: startY,
+        vx: (Math.random() - 0.5) * (mobile ? 1.0 : 1.8),
+        vy: -(mobile ? 5.4 : 6.4 + Math.random() * 1.8),
+        targetY, fuse: 220, trailPoints: [{ x, y: startY }],
+        hue: [42, 52, 188, 212, 278, 328][Math.floor(Math.random() * 6)]
+      });
+    }
+
     function launchFirework(x, y, secondary = false) {
-      const palette = [8, 38, 48, 190, 218, 278, 330];
+      const palette = [8, 28, 42, 52, 112, 158, 188, 202, 220, 252, 278, 302, 328];
       const baseHue = secondary ? 42 : palette[Math.floor(Math.random() * palette.length)];
-      const count = secondary ? 26 : 148;
+      const mobile = innerWidth < 600;
+      // Every launch keeps the same red-and-blue bottle rocket, but the burst varies.
+      const shellTypes = ["peony", "chrysanthemum", "willow", "ring", "doubleRing", "spiral", "star", "heart"];
+      const shellType = secondary ? "peony" : shellTypes[Math.floor(Math.random() * shellTypes.length)];
+      const count = secondary ? (mobile ? 14 : 34) : (mobile ? 48 : 176);
+      const maxSparks = mobile ? 190 : 620;
+      if (sparks.length > maxSparks) sparks.splice(0, sparks.length - maxSparks);
       const startAngle = Math.random() * Math.PI * 2;
       for (let i = 0; i < count; i++) {
-        const angle = startAngle + (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.09;
-        const speed = secondary ? 1.1 + Math.random() * 3.2 : 2.4 + Math.random() * 6.1;
+        const t = i / count;
+        let angle = startAngle + t * Math.PI * 2;
+        let speed;
+        if (shellType === "heart") {
+          // Parametric heart outline, normalized to a compact burst.
+          const a = t * Math.PI * 2;
+          const hx = 16 * Math.pow(Math.sin(a), 3);
+          const hy = 13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a);
+          const mag = Math.hypot(hx, hy) || 1;
+          const scale = mobile ? 2.0 : 3.2;
+          const vx = hx / mag * scale * (0.72 + mag / 22 * 0.28);
+          const vy = -hy / mag * scale * (0.72 + mag / 22 * 0.28);
+          angle = Math.atan2(vy, vx);
+          speed = Math.hypot(vx, vy);
+        } else {
+          if (shellType === "spiral") angle += t * Math.PI * 3.2;
+          if (shellType === "star") angle += (i % 2 ? 0.10 : -0.10);
+          const ringSpeed = shellType === "ring" ? (mobile ? 2.5 : 4.3) + Math.random() * 0.9 :
+            shellType === "doubleRing" ? ((i % 2 ? 1.75 : 3.65) * (mobile ? 0.78 : 1)) + Math.random() * 0.35 :
+            shellType === "willow" ? (mobile ? 1.35 : 2.15) + Math.random() * (mobile ? 1.7 : 2.7) :
+            shellType === "star" ? (i % 2 ? 2.0 : 4.8) + Math.random() * 0.55 :
+            (mobile ? 1.7 : 2.7) + Math.random() * (mobile ? 3.3 : 6.3);
+          speed = shellType === "spiral" ? ringSpeed * (0.72 + t * 0.42) : ringSpeed;
+          angle += (Math.random() - 0.5) * (shellType === "ring" || shellType === "doubleRing" ? 0.025 : 0.09);
+        }
+        const hue = baseHue + (Math.random() - 0.5) * (shellType === "ring" || shellType === "doubleRing" ? 9 : 24);
         sparks.push({
           x, y,
           vx: Math.cos(angle) * speed * (0.78 + Math.random() * 0.44),
           vy: Math.sin(angle) * speed * (0.78 + Math.random() * 0.44),
-          gravity: 0.035 + Math.random() * 0.025,
-          drag: 0.982 + Math.random() * 0.01,
-          decay: 0.0038 + Math.random() * 0.0025,
-          width: 0.55 + Math.random() * 0.9,
-          trail: 1.5 + Math.random() * 2.4,
-          life: 1, hue: baseHue + (Math.random() - 0.5) * 17,
-          flicker: 0.72 + Math.random() * 0.28
+          gravity: shellType === "willow" ? 0.052 + Math.random() * 0.025 : shellType === "heart" ? 0.018 + Math.random() * 0.012 : 0.025 + Math.random() * 0.026,
+          drag: shellType === "willow" ? 0.974 + Math.random() * 0.012 : shellType === "spiral" ? 0.988 : 0.982 + Math.random() * 0.01,
+          decay: shellType === "willow" ? 0.0019 + Math.random() * 0.0012 : shellType === "heart" ? 0.0035 + Math.random() * 0.0015 : 0.0028 + Math.random() * 0.0024,
+          width: 0.65 + Math.random() * 1.15,
+          trail: shellType === "willow" ? 3.0 + Math.random() * 3.8 : 1.8 + Math.random() * 3.0,
+          life: 1, hue,
+          flicker: 0.78 + Math.random() * 0.22,
+          glitter: Math.random() < (mobile ? 0.16 : 0.28)
         });
       }
       if (!secondary) {
         sparks.push({ x, y, life: 1, flash: true, hue: baseHue });
-        if (sparks.length < 330) {
+        if (sparks.length < (innerWidth < 600 ? 125 : 330)) {
           setTimeout(() => {
-            if (!document.hidden && sparks.length < 330) launchFirework(x + (Math.random() - 0.5) * 26, y + (Math.random() - 0.5) * 26, true);
+            if (!document.hidden && sparks.length < (innerWidth < 600 ? 125 : 330)) launchFirework(x + (Math.random() - 0.5) * 26, y + (Math.random() - 0.5) * 26, true);
           }, 190 + Math.random() * 150);
         }
       }
@@ -1774,20 +1828,137 @@
       snowCtx.shadowBlur = 0;
     }
 
+    const sparkGroups = Array.from({ length: 72 }, () => []);
     function drawSparks(step) {
-
-      const groups = Array.from({ length: 24 }, () => []);
+      const groups = sparkGroups;
+      for (const group of groups) group.length = 0;
       for (let i = sparks.length - 1; i >= 0; i--) {
         const p = sparks[i];
+        if (p.rocket) {
+          const oldX = p.x, oldY = p.y;
+          p.x += p.vx * step;
+          p.y += p.vy * step;
+          // A real launch profile: strong initial thrust, then a gradual coast.
+          p.thrust = Math.max(0, (p.thrust || 1) - 0.0065 * step);
+          p.vy -= 0.035 * p.thrust * step;
+          p.vy = Math.max(p.vy, -10.5);
+          p.vx += windX * 0.012 * step;
+          p.vx *= Math.pow(0.994, step);
+          p.fuse -= step;
+          const mobileRocket = innerWidth < 600;
+          p.trailPoints.push({ x: p.x, y: p.y });
+          const trailLimit = mobileRocket ? 22 : 34;
+          if (p.trailPoints.length > trailLimit) p.trailPoints.shift();
+          fxCtx.save();
+          fxCtx.lineCap = "round";
+          fxCtx.lineJoin = "round";
+          // Long, layered exhaust trail: warm bright core with a colored outer glow.
+          fxCtx.shadowColor = "hsl(" + p.hue + ",100%,62%)";
+          fxCtx.shadowBlur = mobileRocket ? 13 : 22;
+          for (let t = 1; t < p.trailPoints.length; t++) {
+            const a = t / (p.trailPoints.length - 1);
+            const from = p.trailPoints[t - 1], to = p.trailPoints[t];
+            fxCtx.globalAlpha = 0.08 + a * 0.82;
+            fxCtx.strokeStyle = t > p.trailPoints.length - 5 ? "#fff8df" : "hsl(" + p.hue + ",100%," + (58 + a * 28) + "%)";
+            fxCtx.lineWidth = (mobileRocket ? 1.0 : 1.5) + a * (mobileRocket ? 1.5 : 2.1);
+            fxCtx.beginPath();
+            fxCtx.moveTo(from.x, from.y);
+            fxCtx.lineTo(to.x, to.y);
+            fxCtx.stroke();
+          }
+          // Draw a recognizable miniature rocket aligned to its flight direction.
+          const angle = Math.atan2(p.vy, p.vx) + Math.PI / 2;
+          fxCtx.translate(p.x, p.y);
+          fxCtx.rotate(angle);
+          const scale = mobileRocket ? 0.82 : 1;
+          fxCtx.scale(scale, scale);
+
+          // Classic bottle rocket: red paper tube, blue bands, pointed cap and long stick.
+          const flicker = 0.8 + Math.random() * 0.35;
+          // Small launch flame below the wooden guide stick.
+          fxCtx.shadowColor = "#ff9b32";
+          fxCtx.shadowBlur = 7;
+          fxCtx.fillStyle = "#ff9b32";
+          fxCtx.beginPath();
+          fxCtx.moveTo(-1.3, 24);
+          fxCtx.quadraticCurveTo(-3.2 * flicker, 30, 0, 35 + flicker * 3);
+          fxCtx.quadraticCurveTo(3.2 * flicker, 30, 1.3, 24);
+          fxCtx.fill();
+
+          // Thin wooden guide stick extending from the bottom of the rocket.
+          fxCtx.shadowBlur = 0;
+          fxCtx.strokeStyle = "#b98a4b";
+          fxCtx.lineWidth = 1.35;
+          fxCtx.beginPath();
+          fxCtx.moveTo(0, 8);
+          fxCtx.lineTo(0, 29);
+          fxCtx.stroke();
+
+          // Tiny side fuse, slightly bent away from the tube.
+          fxCtx.strokeStyle = "#d8c99c";
+          fxCtx.lineWidth = 1.05;
+          fxCtx.beginPath();
+          fxCtx.moveTo(4.1, 3);
+          fxCtx.quadraticCurveTo(7.5, 9, 5.2, 15);
+          fxCtx.stroke();
+          fxCtx.fillStyle = "#ffb34e";
+          fxCtx.beginPath();
+          fxCtx.arc(5.2, 15, 1.05, 0, Math.PI * 2);
+          fxCtx.fill();
+
+          // Straight red cylindrical paper body.
+          const body = fxCtx.createLinearGradient(-5, 0, 5, 0);
+          body.addColorStop(0, "#b91f28");
+          body.addColorStop(0.35, "#ff5b55");
+          body.addColorStop(0.72, "#ed3438");
+          body.addColorStop(1, "#a91624");
+          fxCtx.fillStyle = body;
+          fxCtx.shadowColor = "rgba(255,55,55,.55)";
+          fxCtx.shadowBlur = 5;
+          fxCtx.fillRect(-4.4, -8, 8.8, 26);
+          fxCtx.shadowBlur = 0;
+
+          // Two clearly visible blue paper bands around the red tube.
+          fxCtx.fillStyle = "#2459bd";
+          fxCtx.fillRect(-4.55, -1.5, 9.1, 3.2);
+          fxCtx.fillRect(-4.55, 9, 9.1, 3.2);
+
+          // Red conical nose, with a small highlight along its left edge.
+          fxCtx.fillStyle = "#e9363e";
+          fxCtx.beginPath();
+          fxCtx.moveTo(-4.4, -8);
+          fxCtx.lineTo(0, -21);
+          fxCtx.lineTo(4.4, -8);
+          fxCtx.closePath();
+          fxCtx.fill();
+          fxCtx.strokeStyle = "rgba(255,190,175,.55)";
+          fxCtx.lineWidth = 0.9;
+          fxCtx.beginPath();
+          fxCtx.moveTo(-2.2, -9);
+          fxCtx.lineTo(0, -18.5);
+          fxCtx.stroke();
+          fxCtx.restore();
+          if (p.y <= p.targetY || p.fuse <= 0) {
+            const bx = p.x, by = p.y;
+            sparks.splice(i, 1);
+            launchFirework(bx, by, false);
+          }
+          continue;
+        }
         if (p.flash) {
           p.life -= 0.15 * step;
           if (p.life <= 0) { sparks.splice(i, 1); continue; }
-          const radius = 4 + (1 - p.life) * 25;
-          fxCtx.globalAlpha = p.life * 0.65;
-          fxCtx.fillStyle = "#fff";
-          fxCtx.beginPath(); fxCtx.arc(p.x, p.y, radius * 0.32, 0, Math.PI * 2); fxCtx.fill();
+          const radius = 5 + (1 - p.life) * (innerWidth < 600 ? 17 : 30);
+          // A hot white centre with a colored atmospheric halo.
+          fxCtx.globalAlpha = p.life * 0.12;
+          fxCtx.fillStyle = "hsl(" + p.hue + ",100%,62%)";
+          fxCtx.beginPath(); fxCtx.arc(p.x, p.y, radius * 1.65, 0, Math.PI * 2); fxCtx.fill();
           fxCtx.globalAlpha = p.life * 0.22;
-          fxCtx.beginPath(); fxCtx.arc(p.x, p.y, radius, 0, Math.PI * 2); fxCtx.fill();
+          fxCtx.fillStyle = "hsl(" + p.hue + ",100%,76%)";
+          fxCtx.beginPath(); fxCtx.arc(p.x, p.y, radius * 0.82, 0, Math.PI * 2); fxCtx.fill();
+          fxCtx.globalAlpha = p.life * 0.32;
+          fxCtx.fillStyle = "#fffdf2";
+          fxCtx.beginPath(); fxCtx.arc(p.x, p.y, radius * 0.22, 0, Math.PI * 2); fxCtx.fill();
           continue;
         }
         const px = p.x, py = p.y;
@@ -1797,25 +1968,39 @@
         p.vx *= Math.pow(p.drag, step); p.vy *= Math.pow(p.drag, step);
         p.life -= p.decay * step;
         if (p.life <= 0) { sparks.splice(i, 1); continue; }
-        const hueBucket = Math.max(0, Math.min(7, Math.floor(((p.hue % 360) + 360) % 360 / 45)));
+        const hueBucket = Math.max(0, Math.min(23, Math.floor(((p.hue % 360) + 360) % 360 / 15)));
         const lifeBucket = p.life > 0.66 ? 0 : p.life > 0.32 ? 1 : 2;
         const bucket = groups[hueBucket * 3 + lifeBucket];
         bucket.push([px - p.vx * p.trail, py - p.vy * p.trail, p.x, p.y, p.width, p.life * p.flicker]);
       }
       fxCtx.lineCap = "round";
-      fxCtx.shadowBlur = 0;
+      fxCtx.shadowBlur = innerWidth < 600 ? 2 : 7;
       for (let g = 0; g < groups.length; g++) {
         const parts = groups[g];
         if (!parts.length) continue;
-        const hue = Math.floor(g / 3) * 45 + 12;
+        const hue = Math.floor(g / 3) * 15 + 7;
         const lifeLevel = g % 3;
-        fxCtx.strokeStyle = "hsl(" + hue + ",100%," + (lifeLevel === 0 ? 72 : lifeLevel === 1 ? 64 : 55) + "%)";
-        fxCtx.globalAlpha = lifeLevel === 0 ? 0.92 : lifeLevel === 1 ? 0.66 : 0.34;
-        fxCtx.lineWidth = lifeLevel === 0 ? 1.25 : lifeLevel === 1 ? 0.95 : 0.65;
+        fxCtx.strokeStyle = "hsl(" + hue + ",100%," + (lifeLevel === 0 ? 82 : lifeLevel === 1 ? 72 : 62) + "%)";
+        fxCtx.shadowColor = fxCtx.strokeStyle;
+        fxCtx.globalAlpha = lifeLevel === 0 ? 0.82 : lifeLevel === 1 ? 0.58 : 0.30;
+        fxCtx.lineWidth = lifeLevel === 0 ? 1.65 : lifeLevel === 1 ? 1.15 : 0.8;
         fxCtx.beginPath();
         for (const p of parts) { fxCtx.moveTo(p[0], p[1]); fxCtx.lineTo(p[2], p[3]); }
         fxCtx.stroke();
       }
+      // Tiny white-hot glitter at the end of selected trails adds a sparkling finish.
+      fxCtx.shadowBlur = innerWidth < 600 ? 0 : 4;
+      fxCtx.fillStyle = "#fff8df";
+      fxCtx.globalAlpha = 0.78;
+      for (let i = 0; i < sparks.length; i++) {
+        const p = sparks[i];
+        if (!p.flash && p.glitter && p.life > 0.18) {
+          fxCtx.beginPath();
+          fxCtx.arc(p.x, p.y, innerWidth < 600 ? 0.65 : 0.9, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+      }
+      fxCtx.shadowBlur = 0;
       fxCtx.globalAlpha = 1;
     }
 
@@ -1843,11 +2028,11 @@
       windX += (windTarget - windX) * Math.min(1, 0.025 * step);
 
       snowCtx.clearRect(0, 0, width, height);
-      if (innerWidth > 600) fxCtx.clearRect(0, 0, width, height);
+      if (innerWidth > 600 || sparks.length) fxCtx.clearRect(0, 0, width, height);
 
       drawStars(time);
       if (CONFIG.snow && !reduceMotion) drawSnow(time, step);
-      if (innerWidth > 600) {
+      if (sparks.length) {
         drawSparks(step);
         fxCtx.shadowBlur = 0;
       }
@@ -1858,3 +2043,5 @@
   </script>
 </body>
 </html>
+
+[executed on device: skeeTLse (49c84563-dcc4-415c-b66a-6396815a048a)]

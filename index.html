@@ -486,6 +486,11 @@
       padding: 0 2px;
     }
     .side-head h2 { font-size: .9rem; white-space: nowrap; text-shadow: 0 0 12px hsl(var(--hue) 100% 60% / .7); }
+    .wrapped-heading { text-align: center; padding: 2px 0 5px; }
+    .wrapped-heading h2 { display: inline-block; font-size: 1.28rem; font-weight: 800; letter-spacing: .045em; color: transparent; background: linear-gradient(90deg, #fff, #9cecff 45%, #c4a8ff 78%, #fff); background-clip: text; -webkit-background-clip: text; filter: drop-shadow(0 0 10px rgba(130,205,255,.42)); }
+    .wrapped-countdown-wrap { display: grid; justify-items: center; gap: 6px; margin: -5px 0 3px; padding: 11px 8px 12px; border: 1px solid rgba(140,220,255,.22); border-radius: 14px; background: linear-gradient(135deg, rgba(0,229,255,.075), rgba(179,136,255,.09)); }
+    .wrapped-countdown-label { color: var(--muted); font-size: .68rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .wrapped-countdown { color: var(--cyan); font-size: 1.18rem; line-height: 1.25; font-weight: 800; letter-spacing: .035em; white-space: nowrap; text-align: center; text-shadow: 0 0 10px rgba(140,236,255,.4), 0 0 22px rgba(140,236,255,.18); font-variant-numeric: tabular-nums; }
     #hours2w { font-size: .74rem; color: var(--muted); text-align: right; white-space: nowrap; }
 
     .games { display: grid; align-content: start; gap: 9px; overflow-y: auto; scrollbar-width: none; }
@@ -1316,7 +1321,8 @@
 
       <button class="arrow wrapped-arrow" id="wrappedArrow" type="button" aria-label="Итоги года" aria-expanded="false">‹</button>
       <aside class="wrapped-side" id="wrappedSide" aria-label="Итоги года">
-        <div class="side-head"><h2>Итоги года</h2></div>
+        <div class="wrapped-heading"><h2>Итоги года</h2></div>
+        <div class="wrapped-countdown-wrap"><span class="wrapped-countdown-label">До Нового года</span><span class="wrapped-countdown" id="newYearCountdown" aria-label="Обратный отсчёт до Нового года"></span></div>
         <div class="wrapped-stats">
           <div class="wrapped-stat"><strong id="wrappedTotal">—</strong><small>часов всего</small></div>
           <div class="wrapped-stat"><strong id="wrappedTwoWeeks">—</strong><small>за 2 недели</small></div>
@@ -1613,6 +1619,18 @@
       return hours.toLocaleString("ru-RU", { maximumFractionDigits: 1 }) + " ч";
     }
 
+    function updateNewYearCountdown() {
+      const now = new Date();
+      const newYear = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0, 0);
+      let seconds = Math.max(0, Math.floor((newYear.getTime() - now.getTime()) / 1000));
+      const days = Math.floor(seconds / 86400); seconds %= 86400;
+      const hours = Math.floor(seconds / 3600); seconds %= 3600;
+      const minutes = Math.floor(seconds / 60); seconds %= 60;
+      $("newYearCountdown").textContent = days + "д " + String(hours).padStart(2, "0") + ":" + String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+    }
+    updateNewYearCountdown();
+    setInterval(updateNewYearCountdown, 1000);
+
     function updateWrapped(data) {
       const playtime = data.playtime && typeof data.playtime === "object" ? data.playtime : {};
       const entries = Object.entries(playtime).map(([id, hours]) => ({ id, hours: Number(hours) || 0 }));
@@ -1625,10 +1643,10 @@
       $("wrappedTop").textContent = top ? top.n + " · " + formatHours(Number(top.total || top.h || 0)) : "Нет данных";
       const list = $("wrappedRecent");
       list.textContent = "";
-      [...recent].sort((a, b) => Number(b.h || 0) - Number(a.h || 0)).slice(0, 5).forEach(game => {
+      [...recent].sort((a, b) => Number(playtime[b.id] ?? b.total ?? b.h ?? 0) - Number(playtime[a.id] ?? a.total ?? a.h ?? 0)).slice(0, 5).forEach(game => {
         const row = document.createElement("div"); row.className = "wrapped-row";
         const name = document.createElement("span"); name.textContent = game.n || "Игра";
-        const hours = document.createElement("span"); hours.textContent = formatHours(Number(game.h || 0));
+        const hours = document.createElement("span"); hours.textContent = formatHours(Number(playtime[game.id] ?? game.total ?? game.h ?? 0));
         row.append(name, hours); list.appendChild(row);
       });
     }

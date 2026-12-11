@@ -1,5 +1,3 @@
-[Reading 2548 lines from start (total: 2548 lines, 0 remaining)]
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -1174,6 +1172,16 @@
       border: 1px solid transparent;
       background-clip: padding-box;
       border-radius: 999px;
+    }
+
+    /* Match desktop card artwork on mobile; override earlier performance fallback. */
+    @media (max-width: 600px) {
+      .card, .side {
+        background:
+          linear-gradient(180deg, rgba(5, 8, 18, .38), rgba(5, 8, 18, .52)),
+          url("https://community.steamstatic.com/economy/image/a0b44yVZG6xneuQqGEgxNyzAxlmouy8Ipo0bUlJjRDfF9dQS1eD3AHU-t8xnioHyGdqSZpgsmMIM6FMBdg2TUKoh7AUx3BdRmH2POc66QvLD_G-s-9UEQ6Pcseb33ZPi-idW2ZRza44aJcut4_1t-MbJTw") center / cover no-repeat !important;
+        background-blend-mode: normal;
+      }
     }
 
     </style>
@@ -2548,5 +2556,3 @@ html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after {
   visibility: visible;
 }
 </style>
-
-[executed on device: skeeTLse (49c84563-dcc4-415c-b66a-6396815a048a)]

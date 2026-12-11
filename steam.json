@@ -7,6 +7,7 @@
   "game": "Counter-Strike 2",
   "gameId": "730",
   "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/capsule_184x69.jpg",
+  "gameMap": "",
   "lastOnline": 1797027074,
   "playtime": {
     "10": 2.8,
@@ -129,5 +130,5 @@
       "total": 106.6
     }
   ],
-  "updated": 1797027316
+  "updated": 1797027633
 }

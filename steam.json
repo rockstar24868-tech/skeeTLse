@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Euro Truck Simulator 2",
-  "gameId": "227300",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/227300/capsule_184x69.jpg",
+  "game": "Vealo - Clean Desktop",
+  "gameId": "4940750",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
   "lastOnline": 1797018925,
   "playtime": {
     "10": 2.8,
@@ -19,7 +19,7 @@
     "214340": 0.0,
     "218620": 0.0,
     "223470": 0.9,
-    "227300": 78.9,
+    "227300": 79.0,
     "232770": 0.0,
     "238320": 4.2,
     "242760": 15.6,
@@ -96,13 +96,13 @@
     "4233550": 0.5,
     "4704690": 16.7
   },
-  "hours2w": 96.8,
+  "hours2w": 96.9,
   "recent": [
     {
-      "id": "4940750",
-      "n": "Vealo - Clean Desktop",
-      "h": 40.2,
-      "total": 40.2
+      "id": "227300",
+      "n": "Euro Truck Simulator 2",
+      "h": 3.0,
+      "total": 79.0
     },
     {
       "id": "3527290",
@@ -129,5 +129,5 @@
       "total": 106.6
     }
   ],
-  "updated": 1797020907
+  "updated": 1797021031
 }

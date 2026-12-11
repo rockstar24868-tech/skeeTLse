@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
+  "game": "Counter-Strike:Global Offensive",
+  "gameId": "4465480",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4465480/capsule_184x69.jpg",
   "lastOnline": 1797002940,
   "playtime": {
     "10": 2.8,
@@ -129,5 +129,5 @@
       "total": 2.7
     }
   ],
-  "updated": 1797008240
+  "updated": 1797008428
 }

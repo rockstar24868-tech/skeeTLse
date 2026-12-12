@@ -192,15 +192,21 @@ def update_launch_history(data):
             ordered_ids.append(recent_id)
 
     history_by_id = {str(item.get("id", "")): item for item in history}
+    owned_by_id = {str(item.get("appid", "")): item for item in data.get("playtime", {})}
     recent = []
     for recent_id in ordered_ids[:5]:
         api_game = recent_api.get(recent_id, {})
         saved = history_by_id.get(recent_id, {})
+        # RecentlyPlayedGames may omit or return zero for playtime_forever.
+        # Use the owned-games playtime map as the authoritative total.
+        total_hours = data.get("playtime", {}).get(recent_id)
+        if total_hours is None:
+            total_hours = api_game.get("playtime_forever", 0) / 60
         recent.append({
             "id": recent_id,
             "n": saved.get("n") or api_game.get("name") or "Игра",
             "h": round(api_game.get("playtime_2weeks", 0) / 60, 1),
-            "total": round(api_game.get("playtime_forever", 0) / 60, 1),
+            "total": round(float(total_hours or 0), 1),
         })
     data["recent"] = recent
     data.pop("_recentApi", None)

@@ -1327,7 +1327,16 @@
     @media (max-width: 600px) {
       .moon-orb { width: 76px; top: 8vh; right: 7vw; opacity: .62; }
     }
-    @media (prefers-reduced-motion: reduce) { .moon-orb { animation: none; } }</style>
+    @media (prefers-reduced-motion: reduce) { .moon-orb { animation: none; } }
+/* realistic moon texture override */
+.moon-orb {
+  background: url("https://svs.gsfc.nasa.gov/vis/a000000/a005000/a005048/phase_full.1571_print.jpg") center / 120% no-repeat !important;
+  mix-blend-mode: screen;
+  box-shadow: 0 0 24px rgba(190,220,255,.22), 0 0 64px rgba(125,170,255,.14) !important;
+}
+.moon-orb::after { display: none !important; }
+
+</style>
 </head>
 
 <body>

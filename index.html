@@ -1747,11 +1747,15 @@
 
           const cover = document.createElement("img");
           cover.alt = game.name + " — обложка";
-          cover.loading = "lazy";
+          // Five covers only: eager loading avoids lazy-load stalls in collapsed panels.
+          cover.loading = "eager";
           cover.decoding = "async";
+          cover.referrerPolicy = "no-referrer";
           const imageUrls = [
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/" + game.appId + "/header.jpg",
+            "https://cdn.akamai.steamstatic.com/steam/apps/" + game.appId + "/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/" + game.appId + "/capsule_616x353.jpg",
             "https://cdn.akamai.steamstatic.com/steam/apps/" + game.appId + "/capsule_184x69.jpg",
-            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/" + game.appId + "/capsule_184x69.jpg",
             "https://cdn.cloudflare.steamstatic.com/steam/apps/" + game.appId + "/capsule_184x69.jpg"
           ];
           let imageIndex = 0;
@@ -2839,6 +2843,8 @@ html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after {
     }
     @media (prefers-reduced-motion: reduce) { .moon-orb { animation: none; } }
 </style>
+
+[executed on device: skeeTLse (49c84563-dcc4-415c-b66a-6396815a048a)]
 
 [executed on device: skeeTLse (49c84563-dcc4-415c-b66a-6396815a048a)]
 

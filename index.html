@@ -1892,7 +1892,8 @@
         recent: played.slice(0, 3).map(g => ({
           id: lastPathPart(text(g, "gameLink")),
           n: text(g, "gameName"),
-          h: number(text(g, "hoursOnRecord"))
+          h: number(text(g, "hoursPlayed")),
+          total: number(text(g, "hoursOnRecord"))
         })),
         updated: now
       };

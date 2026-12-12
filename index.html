@@ -1231,6 +1231,19 @@
       .moon-orb { width: 76px; top: 8vh; right: 7vw; opacity: .62; }
     }
     @media (prefers-reduced-motion: reduce) { .moon-orb { animation: none; } }
+
+/* REAL PHOTOGRAPHIC MOON TEXTURE */
+.moon-orb {
+  background: transparent url("moon-texture.jpg") center center / contain no-repeat !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  mix-blend-mode: screen;
+  box-shadow: none !important;
+  filter: drop-shadow(0 0 15px rgba(205,225,255,.28)) drop-shadow(0 0 38px rgba(130,170,225,.2));
+  animation: moon-breathe 8s ease-in-out infinite;
+}
+.moon-orb::before, .moon-orb::after { display:none !important; content:none !important; }
+
 </style>
 </head>
 

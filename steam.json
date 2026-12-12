@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "away",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
+  "game": "Rust",
+  "gameId": "252490",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1797076922,
   "playtime": {
@@ -100,16 +100,16 @@
   "hours2w": 117.0,
   "recent": [
     {
+      "id": "4940750",
+      "n": "Vealo - Clean Desktop",
+      "h": 50.0,
+      "total": 50.0
+    },
+    {
       "id": "730",
       "n": "Counter-Strike 2",
       "h": 28.8,
       "total": 753.1
-    },
-    {
-      "id": "252490",
-      "n": "Rust",
-      "h": 2.3,
-      "total": 68.5
     },
     {
       "id": "227300",
@@ -130,5 +130,5 @@
       "total": 10.6
     }
   ],
-  "updated": 1797087000
+  "updated": 1797087064
 }

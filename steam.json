@@ -2,7 +2,7 @@
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
   "state": "in-game",
-  "persona": "online",
+  "persona": "away",
   "privacy": "public",
   "game": "Rust",
   "gameId": "252490",
@@ -108,7 +108,7 @@
     {
       "id": "730",
       "n": "Counter-Strike 2",
-      "h": 32.2,
+      "h": 32.1,
       "total": 753.1
     },
     {
@@ -130,5 +130,5 @@
       "total": 10.6
     }
   ],
-  "updated": 1797074388
+  "updated": 1797074759
 }

@@ -1822,12 +1822,9 @@
         new URL(CONFIG.statusUrl),
         new URL("steam.json", location.href)
       ];
-      let staleData = null;
-      const visited = new Set();
-
-      for (const source of sources) {
-        if (visited.has(source.origin + source.pathname)) continue;
-        visited.add(source.origin + source.pathname);
+      const unique = [...new Map(sources.map(url => [url.origin + url.pathname, url])).values()];
+      const now = Date.now() / 1000;
+      const attempts = await Promise.all(unique.map(async source => {
         source.searchParams.set("_", String(Date.now()));
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 2500);
@@ -1839,25 +1836,34 @@
           if (!res.ok) throw new Error("HTTP " + res.status);
           const data = await res.json();
           if (!data || typeof data !== "object") throw new Error("Invalid JSON");
-          const updatedAt = Number(data.updated || 0);
-          if (!updatedAt || Date.now() / 1000 - updatedAt <= 660) return data;
-          if (!staleData) staleData = data;
+          return data;
         } catch (error) {
-          // Continue to the next available source.
+          return null;
         } finally {
           clearTimeout(timer);
         }
+      }));
+
+      // Both mirrors are checked in parallel; use the newest timestamp, not
+      // whichever CDN happens to answer first.
+      const valid = attempts.filter(data => data && Number(data.updated) > 0);
+      const fresh = valid.filter(data => now - Number(data.updated) <= 660);
+      if (fresh.length) {
+        return fresh.reduce((best, data) =>
+          Number(data.updated) > Number(best.updated) ? data : best
+        );
       }
 
-      // GitHub Pages may contain an old snapshot while the local bot stays private.
-      // Try Steam's public profile XML for current presence before using stale data.
+      // If both mirrors are stale/unavailable, try Steam's public profile XML.
       try {
         const liveData = await fetchSteamLive();
         if (liveData) return liveData;
       } catch (error) {
-        // Keep the last snapshot so the activity panel can still be displayed.
+        // Fall back to the newest saved snapshot.
       }
-      return staleData;
+      return valid.reduce((best, data) =>
+        !best || Number(data.updated) > Number(best.updated) ? data : best
+      , null);
     }
 
     function lastPathPart(url) {

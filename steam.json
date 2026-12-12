@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Bodycam",
-  "gameId": "2406770",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/2406770/capsule_184x69.jpg",
+  "game": "Vealo - Clean Desktop",
+  "gameId": "4940750",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1797106226,
   "playtime": {
@@ -78,7 +78,7 @@
     "1986840": 0.0,
     "2176790": 0.5,
     "2218460": 1.0,
-    "2406770": 21.9,
+    "2406770": 22.1,
     "2475460": 0.1,
     "2595860": 0.7,
     "2707940": 22.1,
@@ -97,13 +97,13 @@
     "4233550": 0.5,
     "4704690": 16.7
   },
-  "hours2w": 118.0,
+  "hours2w": 118.3,
   "recent": [
     {
-      "id": "4940750",
-      "n": "Vealo - Clean Desktop",
-      "h": 55.7,
-      "total": 55.7
+      "id": "2406770",
+      "n": "Bodycam",
+      "h": 0.3,
+      "total": 22.1
     },
     {
       "id": "730",
@@ -130,5 +130,5 @@
       "total": 31.5
     }
   ],
-  "updated": 1797107741
+  "updated": 1797107849
 }

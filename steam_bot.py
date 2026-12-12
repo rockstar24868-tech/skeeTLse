@@ -37,7 +37,7 @@ def steam_data(api_key):
         raise RuntimeError("Steam не вернул профиль")
     p = players[0]
 
-    recent_url = f"{base}IPlayerService/GetRecentlyPlayedGames/v1/?key={api_key}&steamid={STEAM_ID}&count=5"
+    recent_url = f"{base}IPlayerService/GetRecentlyPlayedGames/v1/?key={api_key}&steamid={STEAM_ID}&count=100"
     recent_games = get_json(recent_url).get("response", {}).get("games", []) or []
 
     owned_url = f"{base}IPlayerService/GetOwnedGames/v1/?key={api_key}&steamid={STEAM_ID}&include_appinfo=1"

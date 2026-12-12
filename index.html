@@ -1775,6 +1775,11 @@
 
     function renderSteam(data) {
       updateWrapped(data);
+      const updatedAt = Number(data.updated || 0);
+      if (updatedAt && Date.now() / 1000 - updatedAt > 150) {
+        showStatus("Не в сети", "var(--offline)", null, "offline");
+        return;
+      }
       if (Array.isArray(data.recent)) {
         const latestRecentGames = data.recent.slice(0, 5).map(g => ({
           name: g.n, appId: g.id, hours2w: g.h, totalHours: g.total
@@ -1809,10 +1814,10 @@
         new URL("steam.json", location.href),
         new URL(CONFIG.statusUrl)
       ];
-      const requests = sources.map(async source => {
+      for (const source of sources) {
         source.searchParams.set("_", String(Date.now()));
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 5000);
+        const timer = setTimeout(() => controller.abort(), 3000);
         try {
           const res = await fetch(source.href, {
             signal: controller.signal,
@@ -1822,16 +1827,13 @@
           const data = await res.json();
           if (!data || typeof data !== "object") throw new Error("Invalid JSON");
           return data;
+        } catch (error) {
+          // Try the fallback source if the same-origin file is unavailable.
         } finally {
           clearTimeout(timer);
         }
-      });
-      const results = await Promise.allSettled(requests);
-      const fresh = results
-        .filter(result => result.status === "fulfilled")
-        .map(result => result.value)
-        .sort((a, b) => Number(b.updated || 0) - Number(a.updated || 0));
-      return fresh[0] || null;
+      }
+      return null;
     }
 
     function lastPathPart(url) {
@@ -1910,7 +1912,7 @@
 
     if (CONFIG.steamId) {
       loadSteam();
-      setInterval(loadSteam, innerWidth < 600 ? 30000 : 30000);
+      setInterval(loadSteam, 10000);
     }
 
     const snowCanvas = $("snow");

@@ -1778,7 +1778,7 @@
     function renderSteam(data) {
       updateWrapped(data);
       const updatedAt = Number(data.updated || 0);
-      const isStale = updatedAt > 0 && Date.now() / 1000 - updatedAt > 150;
+      const isStale = updatedAt > 0 && Date.now() / 1000 - updatedAt > 660;
       if (Array.isArray(data.recent)) {
         const latestRecentGames = data.recent.slice(0, 5).map(g => ({
           name: g.n, appId: g.id, hours2w: g.h, totalHours: g.total
@@ -1821,8 +1821,8 @@
 
     async function fetchSteamJson() {
       const sources = [
-        new URL("steam.json", location.href),
-        new URL(CONFIG.statusUrl)
+        new URL(CONFIG.statusUrl),
+        new URL("steam.json", location.href)
       ];
       let staleData = null;
       const visited = new Set();

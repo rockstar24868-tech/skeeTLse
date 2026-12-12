@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Rust",
-  "gameId": "252490",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/capsule_184x69.jpg",
+  "game": "Vealo - Clean Desktop",
+  "gameId": "4940750",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1797065545,
   "playtime": {
@@ -24,7 +24,7 @@
     "232770": 0.0,
     "238320": 4.2,
     "242760": 15.6,
-    "252490": 66.3,
+    "252490": 66.5,
     "272060": 0.0,
     "286690": 0.2,
     "287390": 24.8,
@@ -100,10 +100,10 @@
   "hours2w": 101.4,
   "recent": [
     {
-      "id": "4940750",
-      "n": "Vealo - Clean Desktop",
-      "h": 44.4,
-      "total": 43.9
+      "id": "252490",
+      "n": "Rust",
+      "h": 0.0,
+      "total": 0.0
     },
     {
       "id": "730",
@@ -130,5 +130,5 @@
       "total": 10.6
     }
   ],
-  "updated": 1797066595
+  "updated": 1797066658
 }

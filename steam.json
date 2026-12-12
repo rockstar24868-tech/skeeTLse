@@ -8,7 +8,7 @@
   "gameId": "252490",
   "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/capsule_184x69.jpg",
   "gameMap": "",
-  "lastOnline": 1797065545,
+  "lastOnline": 1797068089,
   "playtime": {
     "10": 2.8,
     "80": 0.0,
@@ -97,12 +97,12 @@
     "4233550": 0.5,
     "4704690": 16.7
   },
-  "hours2w": 101.9,
+  "hours2w": 102.0,
   "recent": [
     {
       "id": "4940750",
       "n": "Vealo - Clean Desktop",
-      "h": 44.9,
+      "h": 45.1,
       "total": 44.9
     },
     {
@@ -130,5 +130,5 @@
       "total": 10.6
     }
   ],
-  "updated": 1797067841
+  "updated": 1797068117
 }

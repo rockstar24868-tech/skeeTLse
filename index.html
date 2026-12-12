@@ -1,3 +1,5 @@
+[Reading 2612 lines from start (total: 2612 lines, 0 remaining)]
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -1804,6 +1806,12 @@
 
       if (data.game) {
         showStatus("Играет в " + data.game, "var(--online)", { appId: data.gameId, icon: data.gameIcon }, data.persona || data.state);
+        if (String(data.gameId || "") === "730" && data.gameMap) {
+          const mapName = String(data.gameMap).trim();
+          const isWorkshop = mapName.toLowerCase().includes("workshop");
+          $("nowLabel").textContent = (isWorkshop ? "Пользовательская карта из Мастерской: " : "Карта: ") + mapName;
+          $("nowLabel").hidden = false;
+        }
         return;
       }
 
@@ -1824,7 +1832,7 @@
         visited.add(source.origin + source.pathname);
         source.searchParams.set("_", String(Date.now()));
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 5000);
+        const timer = setTimeout(() => controller.abort(), 2500);
         try {
           const res = await fetch(source.href, {
             signal: controller.signal,
@@ -1834,7 +1842,7 @@
           const data = await res.json();
           if (!data || typeof data !== "object") throw new Error("Invalid JSON");
           const updatedAt = Number(data.updated || 0);
-          if (!updatedAt || Date.now() / 1000 - updatedAt <= 150) return data;
+          if (!updatedAt || Date.now() / 1000 - updatedAt <= 660) return data;
           if (!staleData) staleData = data;
         } catch (error) {
           // Continue to the next available source.
@@ -1888,24 +1896,34 @@
 
     async function fetchSteamLive() {
       const source = "https://steamcommunity.com/profiles/" + CONFIG.steamId + "/?xml=1";
+      const nonce = Date.now();
       const proxies = [
-        url => "https://api.allorigins.win/raw?url=" + encodeURIComponent(url),
-        url => "https://corsproxy.io/?" + encodeURIComponent(url),
-        url => "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(url)
+        "https://api.allorigins.win/raw?url=" + encodeURIComponent(source + "&_=" + nonce),
+        "https://corsproxy.io/?" + encodeURIComponent(source + "&_=" + nonce),
+        "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(source + "&_=" + nonce)
       ];
 
-      for (const makeUrl of proxies) {
+      // Try providers simultaneously: a slow proxy must not block the others.
+      const attempts = proxies.map(async url => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 4500);
         try {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 8000);
-          const res = await fetch(makeUrl(source + "&_=" + Date.now()), { signal: controller.signal, cache: "no-store" });
+          const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const body = await res.text();
+          const xml = new DOMParser().parseFromString(body, "text/xml");
+          if (!xml.querySelector("steamID") || xml.querySelector("parsererror")) throw new Error("Invalid Steam XML");
+          return parseSteamXml(xml);
+        } finally {
           clearTimeout(timer);
+        }
+      });
 
-          const xml = new DOMParser().parseFromString(await res.text(), "text/xml");
-          if (xml.querySelector("steamID")) return parseSteamXml(xml);
-        } catch (e) {  }
+      try {
+        return await Promise.any(attempts);
+      } catch (e) {
+        return null;
       }
-      return null;
     }
 
     let liveRetryAt = 0;
@@ -2594,3 +2612,5 @@ html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after {
   visibility: visible;
 }
 </style>
+
+[executed on device: skeeTLse (49c84563-dcc4-415c-b66a-6396815a048a)]

@@ -192,7 +192,6 @@ def update_launch_history(data):
             ordered_ids.append(recent_id)
 
     history_by_id = {str(item.get("id", "")): item for item in history}
-    owned_by_id = {str(item.get("appid", "")): item for item in data.get("playtime", {})}
     recent = []
     for recent_id in ordered_ids[:5]:
         api_game = recent_api.get(recent_id, {})

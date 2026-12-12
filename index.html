@@ -653,6 +653,10 @@
       transition: opacity .55s ease, transform .55s cubic-bezier(.2,.8,.2,1);
     }
     .reveal-item.revealed { opacity: 1; transform: translateY(0) scale(1); }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .card, .side { transition: transform .42s cubic-bezier(.2,.8,.2,1), box-shadow .42s ease, border-color .42s ease, opacity .42s ease, visibility .42s ease; }
+      .card:hover, .side:hover { box-shadow: 0 28px 90px rgba(0,0,0,.48), 0 0 48px rgba(120,175,255,.16), inset 0 1px 0 rgba(255,255,255,.2); }
+    }
 
     .toast {
       position: fixed;
@@ -947,7 +951,7 @@
       }
       .avatar-wrap { filter: none !important; }
       .avatar { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--cyan) !important; }
-      #snow { opacity: .55; }
+      #snow { opacity: .72; }
     }
 
   /* Deep-space winter background */
@@ -1013,7 +1017,7 @@
       from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
       to { background-position: 310px 270px, -390px 340px, 260px -310px, -430px -370px, 350px 300px; }
     }
-    #snow { opacity: .78; }
+    #snow { opacity: .9; }
     @media (max-width: 600px) {
       .glow::before { inset: -28%; opacity: .48; filter: blur(48px) saturate(1.12); animation-duration: 30s; }
       .glow::after { opacity: .20; }
@@ -1363,6 +1367,8 @@
           observer.unobserve(entry.target);
         });
       }, { root, threshold: 0.08, rootMargin: "0px 0px -12px 0px" });
+      const siblingIndex = Array.from(element.parentElement?.children || []).indexOf(element);
+            element.style.transitionDelay = Math.max(0, Math.min(siblingIndex, 4)) * 65 + "ms";
       observer.observe(element);
     }
 
@@ -1776,7 +1782,7 @@
     function renderSteam(data) {
       updateWrapped(data);
       const updatedAt = Number(data.updated || 0);
-      const isStale = updatedAt > 0 && Date.now() / 1000 - updatedAt > 660;
+      const isStale = updatedAt > 0 && Date.now() / 1000 - updatedAt > 150;
       if (Array.isArray(data.recent)) {
         const latestRecentGames = data.recent.slice(0, 5).map(g => ({
           name: g.n, appId: g.id, hours2w: g.h, totalHours: g.total
@@ -1819,12 +1825,15 @@
 
     async function fetchSteamJson() {
       const sources = [
-        new URL(CONFIG.statusUrl),
-        new URL("steam.json", location.href)
+        new URL("steam.json", location.href),
+        new URL(CONFIG.statusUrl)
       ];
-      const unique = [...new Map(sources.map(url => [url.origin + url.pathname, url])).values()];
-      const now = Date.now() / 1000;
-      const attempts = await Promise.all(unique.map(async source => {
+      let staleData = null;
+      const visited = new Set();
+
+      for (const source of sources) {
+        if (visited.has(source.origin + source.pathname)) continue;
+        visited.add(source.origin + source.pathname);
         source.searchParams.set("_", String(Date.now()));
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 2500);
@@ -1836,34 +1845,25 @@
           if (!res.ok) throw new Error("HTTP " + res.status);
           const data = await res.json();
           if (!data || typeof data !== "object") throw new Error("Invalid JSON");
-          return data;
+          const updatedAt = Number(data.updated || 0);
+          if (!updatedAt || Date.now() / 1000 - updatedAt <= 660) return data;
+          if (!staleData) staleData = data;
         } catch (error) {
-          return null;
+          // Continue to the next available source.
         } finally {
           clearTimeout(timer);
         }
-      }));
-
-      // Both mirrors are checked in parallel; use the newest timestamp, not
-      // whichever CDN happens to answer first.
-      const valid = attempts.filter(data => data && Number(data.updated) > 0);
-      const fresh = valid.filter(data => now - Number(data.updated) <= 660);
-      if (fresh.length) {
-        return fresh.reduce((best, data) =>
-          Number(data.updated) > Number(best.updated) ? data : best
-        );
       }
 
-      // If both mirrors are stale/unavailable, try Steam's public profile XML.
+      // GitHub Pages may contain an old snapshot while the local bot stays private.
+      // Try Steam's public profile XML for current presence before using stale data.
       try {
         const liveData = await fetchSteamLive();
         if (liveData) return liveData;
       } catch (error) {
-        // Fall back to the newest saved snapshot.
+        // Keep the last snapshot so the activity panel can still be displayed.
       }
-      return valid.reduce((best, data) =>
-        !best || Number(data.updated) > Number(best.updated) ? data : best
-      , null);
+      return staleData;
     }
 
     function lastPathPart(url) {
@@ -2129,19 +2129,30 @@
     }
 
     let windX = 0, windTarget = 0, nextWindChange = 0;
+    let snowPointerX = 0, snowPointerY = 0;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.addEventListener("pointermove", event => {
+        snowPointerX = (event.clientX / Math.max(1, innerWidth) - 0.5) * 2;
+        snowPointerY = (event.clientY / Math.max(1, innerHeight) - 0.5) * 2;
+      }, { passive: true });
+      window.addEventListener("pointerleave", () => { snowPointerX = 0; snowPointerY = 0; }, { passive: true });
+    }
 
-    const flakeCount = innerWidth < 600 ? 12 : 65;
+    const flakeCount = innerWidth < 600 ? 95 : 390;
     for (let i = 0; i < flakeCount; i++) {
       const depth = Math.random();
       snowflakes.push({
         x: Math.random() * width,
         y: Math.random() * height,
         depth: depth,
-        radius: depth * 2.8 + 0.7,
-        speed: depth * 4.1 + 1.8,
-        drift: (Math.random() - 0.5) * 0.5,
+        radius: 0.3 + depth * 1.15,
+        speed: 0.65 + depth * 5.2,
+        drift: (Math.random() - 0.5) * 0.72,
+        vx: (Math.random() - 0.5) * 0.25,
         phase: Math.random() * Math.PI * 2,
-        isGlyph: Math.random() < 0.12
+        wobble: 0.35 + Math.random() * 1.15,
+        sparkle: Math.random() * 0.45,
+        isGlyph: false
       });
     }
 
@@ -2151,6 +2162,8 @@
         y: Math.random() * 0.75,
         size: Math.random() * 1.6 + 0.4,
         phase: Math.random() * Math.PI * 2,
+        wobble: 0.35 + Math.random() * 1.15,
+        sparkle: Math.random() * 0.45,
         speed: Math.random() * 2 + 0.5
       });
     }
@@ -2279,40 +2292,38 @@
     }
 
     function drawSnow(time, step) {
-      snowCtx.fillStyle = "#e8f6ff";
       snowflakes.forEach(f => {
-        f.phase += 0.018 * step;
-        const gust = windX * (0.85 + f.depth * 1.15) + f.drift + Math.sin(f.phase) * 0.15;
-        const fallSpeed = f.speed * (0.88 + 0.22 * Math.sin(f.phase * 0.7));
+        f.phase += (0.012 + f.depth * 0.018) * step;
+        // Each flake has inertia: wind changes its velocity gradually, not its position instantly.
+        const sway = Math.sin(f.phase * f.wobble) * (0.16 + f.depth * 0.42);
+        const broadGust = Math.sin(time * 0.00034 + f.y * 0.0022) * (0.35 + f.depth * 0.85);
+        const fineTurbulence = Math.sin(time * 0.0011 + f.x * 0.012 + f.y * 0.006) * (0.12 + f.depth * 0.24);
+        const targetVx = windX * (0.42 + f.depth * 1.05) + f.drift * 0.22 + sway + broadGust + fineTurbulence;
+        f.vx = (f.vx || 0) + (targetVx - (f.vx || 0)) * Math.min(1, (0.035 + f.depth * 0.035) * step);
+        const fallSpeed = f.speed * (0.78 + 0.22 * Math.sin(f.phase * 0.65 + f.sparkle));
         f.y += fallSpeed * step;
-        f.x += gust * step;
+        f.x += f.vx * step;
 
-        if (f.y > height + 14) {
-          f.y = -12 - Math.random() * 30;
+        if (f.y > height + 18) {
+          f.y = -12 - Math.random() * 36;
           f.x = Math.random() * width;
-          f.drift = (Math.random() - 0.5) * 0.5;
+          f.drift = (Math.random() - 0.5) * 0.65;
         }
-        if (f.x > width + 14) f.x = -12;
-        if (f.x < -14) f.x = width + 12;
+        if (f.x > width + 18) f.x = -14;
+        if (f.x < -18) f.x = width + 14;
 
-        snowCtx.globalAlpha = 0.28 + f.depth * 0.62;
-        snowCtx.fillStyle = f.depth > 0.7 ? "#f5fcff" : "#d9efff";
-        if (f.isGlyph && f.depth > 0.58) {
-          snowCtx.font = f.radius * 4.5 + "px sans-serif";
-          snowCtx.shadowBlur = f.depth > 0.8 ? 5 : 0;
-          snowCtx.shadowColor = "#bceaff";
-          snowCtx.fillText("❄", f.x, f.y);
-        } else {
-
-          snowCtx.shadowBlur = f.depth > 0.82 ? 4 : 0;
-          snowCtx.beginPath();
-          snowCtx.arc(f.x, f.y, f.radius * 0.72, 0, Math.PI * 2);
-          snowCtx.fill();
-        }
-      });
+        const size = f.radius * (0.62 + f.depth * 0.18);
+        snowCtx.globalAlpha = 0.28 + f.depth * 0.55;
+        snowCtx.fillStyle = f.depth > 0.55 ? "#ffffff" : "#dceeff";
+        snowCtx.shadowBlur = f.depth > 0.62 ? 3.2 : 1.2;
+        snowCtx.shadowColor = "rgba(220,242,255,.72)";
+        snowCtx.beginPath();
+        const parallax = 1.2 + f.depth * 5.2;
+        snowCtx.arc(f.x + snowPointerX * parallax, f.y + snowPointerY * parallax * 0.55, size, 0, Math.PI * 2);
+        snowCtx.fill();      });
       snowCtx.shadowBlur = 0;
+      snowCtx.globalAlpha = 1;
     }
-
     // Mobile uses fewer alpha bands to reduce per-frame canvas work; desktop keeps the finer fade.
     const sparkGroups = Array.from({ length: 24 * 12 }, () => []);
     function drawSparks(step) {
@@ -2483,10 +2494,13 @@
       lastTime = time;
 
       if (time >= nextWindChange) {
-        windTarget = (Math.random() - 0.5) * 6.8;
-        nextWindChange = time + 2600 + Math.random() * 4300;
+        // Slowly moving weather fronts with smoothly blended gusts.
+        windTarget = (Math.random() - 0.5) * 4.8;
+        nextWindChange = time + 4200 + Math.random() * 6200;
       }
-      windX += (windTarget - windX) * Math.min(1, 0.025 * step);
+      const gustEnvelope = Math.sin(time * 0.00019) * 0.7 + Math.sin(time * 0.00047 + 1.7) * 0.3;
+      const desiredWind = windTarget + gustEnvelope * 1.15;
+      windX += (desiredWind - windX) * Math.min(1, 0.012 * step);
 
       snowCtx.clearRect(0, 0, width, height);
       if (innerWidth > 600 || sparks.length) fxCtx.clearRect(0, 0, width, height);

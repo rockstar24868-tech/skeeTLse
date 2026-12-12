@@ -1513,6 +1513,55 @@ h1:hover {
 }
 
 </style>
+
+/* MOONLIT WINTER — complete visual redesign */
+:root {
+  --bg:#050b18; --card:rgba(7,15,31,.64); --line:rgba(205,226,255,.22);
+  --text:#edf5ff; --muted:#a9bad1; --violet:#a9c8ee; --cyan:#b8dcff;
+  --pink:#a9c8ee; --green:#b8dcff; --gold:#e4edf9;
+  --online:#a8e8d0; --offline:#8b9bb1; --away:#d8c99a; --busy:#d99b9b;
+}
+html,body { background:#050b18; }
+body {
+  background-image:linear-gradient(180deg,rgba(3,8,18,.08) 0%,rgba(3,8,18,.16) 52%,rgba(2,7,16,.48) 100%),url('https://images.unsplash.com/photo-1702277854840-404ff44de972?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2600');
+  background-position:center center; background-size:cover; background-repeat:no-repeat; background-attachment:fixed;
+  font-family:Georgia,'Times New Roman',serif;
+}
+.glow,.moon-orb { display:none !important; }
+body::before { background:linear-gradient(180deg,rgba(3,8,18,.05),rgba(3,8,18,.20) 55%,rgba(2,7,16,.58)); }
+#bgVideo { display:none !important; }
+#snow { z-index:1; opacity:.72; }
+.stage { --neon:#b9d9ff; --neon-glow:0 0 18px rgba(170,207,255,.18),0 0 48px rgba(120,165,220,.12),inset 0 0 22px rgba(170,207,255,.035); animation:none; }
+.card,.side,.wrapped-side {
+  background:linear-gradient(145deg,rgba(18,34,58,.78),rgba(5,13,28,.76) 58%,rgba(15,29,49,.74));
+  border:1px solid rgba(208,229,255,.30); border-radius:22px;
+  -webkit-backdrop-filter:blur(22px) saturate(1.18); backdrop-filter:blur(22px) saturate(1.18);
+  box-shadow:0 22px 70px rgba(0,0,0,.42),inset 0 1px 0 rgba(238,247,255,.17),inset 0 0 32px rgba(150,190,235,.045);
+}
+.card::after,.side::after,.wrapped-side::after { background:linear-gradient(125deg,rgba(220,238,255,.11),transparent 30%,transparent 72%,rgba(170,205,245,.045)); opacity:.8; }
+.avatar { box-shadow:0 0 0 3px rgba(5,12,25,.9),0 0 0 5px rgba(188,218,250,.72),0 0 32px rgba(160,198,240,.3); }
+h1 { color:#f1f7ff; text-shadow:0 0 14px rgba(178,213,255,.32); animation:none; }
+h1:hover { color:#fff; background:none; filter:drop-shadow(0 0 12px rgba(178,213,255,.4)); letter-spacing:.04em; }
+.typed { color:#c6ddf7; text-shadow:0 0 12px rgba(173,209,249,.25); }
+.now,.player,.link,.wrapped-stat,.wrapped-top,.wrapped-row { border-color:rgba(205,226,255,.18); }
+.now.playing { border-color:rgba(192,220,250,.42); box-shadow:0 0 22px rgba(160,199,240,.12),inset 0 0 14px rgba(160,199,240,.06); }
+.link { background:rgba(178,207,240,.045); border-radius:13px; }
+.link:hover { border-color:rgba(207,230,255,.62); background:rgba(185,215,250,.12); box-shadow:0 8px 24px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.1); }
+.icon { color:#d5e8ff; background:rgba(174,207,245,.13); }
+.arrow { color:#edf5ff; border-color:rgba(205,229,255,.44); background:rgba(8,19,37,.8); box-shadow:0 0 18px rgba(156,194,239,.18); }
+.arrow:hover { background:rgba(115,155,205,.24); }
+.status-dot { border-color:#101d31; }
+.wrapped-heading h2 { background:linear-gradient(90deg,#fff,#c8e0ff 48%,#e6efff); background-clip:text; -webkit-background-clip:text; filter:drop-shadow(0 0 10px rgba(170,210,255,.22)); }
+.wrapped-countdown-wrap { border-color:rgba(180,215,255,.22); background:linear-gradient(135deg,rgba(150,190,235,.08),rgba(205,225,250,.035)); }
+.wrapped-countdown { color:#d4e8ff; text-shadow:0 0 12px rgba(175,211,255,.25); }
+#enter { background:rgba(3,9,20,.78); -webkit-backdrop-filter:blur(15px); backdrop-filter:blur(15px); }
+#enter .welcome { background:linear-gradient(100deg,#fff,#c5dcf8 50%,#edf5ff); background-clip:text; -webkit-background-clip:text; filter:drop-shadow(0 0 18px rgba(164,205,255,.32)); }
+#enter .enter-prompt { color:rgba(221,237,255,.86); text-shadow:0 0 14px rgba(165,204,248,.28); }
+@media (max-width:900px) {
+  body { background-attachment:scroll; background-position:58% center; }
+  .card,.side,.wrapped-side { -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
+}
+@media (prefers-reduced-motion:reduce) { .stage { animation:none; } }
 </head>
 
 <body>
@@ -2951,5 +3000,7 @@ html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after {
   visibility: visible;
 }
 </style>
+
+[executed on device: skeeTLse (49c84563-dcc4-415c-b66a-6396815a048a)]
 
 [executed on device: skeeTLse (49c84563-dcc4-415c-b66a-6396815a048a)]

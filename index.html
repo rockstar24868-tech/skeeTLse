@@ -1835,7 +1835,7 @@
     function renderSteam(data) {
       updateWrapped(data);
       const updatedAt = Number(data.updated || 0);
-      const isStale = updatedAt > 0 && Date.now() / 1000 - updatedAt > 150;
+      const isStale = updatedAt > 0 && Date.now() / 1000 - updatedAt > 660;
       if (Array.isArray(data.recent)) {
         const latestRecentGames = data.recent.slice(0, 5).map(g => ({
           name: g.n, appId: g.id, hours2w: g.h, totalHours: g.total
@@ -1881,42 +1881,38 @@
         new URL("steam.json", location.href),
         new URL(CONFIG.statusUrl)
       ];
-      let staleData = null;
-      const visited = new Set();
-
-      for (const source of sources) {
-        if (visited.has(source.origin + source.pathname)) continue;
-        visited.add(source.origin + source.pathname);
+      const unique = [...new Map(sources.map(source => [source.origin + source.pathname, source])).values()];
+      const attempts = unique.map(async source => {
         source.searchParams.set("_", String(Date.now()));
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 2500);
+        const timer = setTimeout(() => controller.abort(), 3500);
         try {
-          const res = await fetch(source.href, {
-            signal: controller.signal,
-            cache: "no-store"
-          });
+          const res = await fetch(source.href, { signal: controller.signal, cache: "no-store" });
           if (!res.ok) throw new Error("HTTP " + res.status);
           const data = await res.json();
           if (!data || typeof data !== "object") throw new Error("Invalid JSON");
           const updatedAt = Number(data.updated || 0);
-          if (!updatedAt || Date.now() / 1000 - updatedAt <= 660) return data;
-          if (!staleData) staleData = data;
-        } catch (error) {
-          // Continue to the next available source.
+          if (!updatedAt) throw new Error("Missing update timestamp");
+          return data;
         } finally {
           clearTimeout(timer);
         }
-      }
+      });
+      const results = (await Promise.allSettled(attempts))
+        .filter(result => result.status === "fulfilled")
+        .map(result => result.value)
+        .sort((a, b) => Number(b.updated || 0) - Number(a.updated || 0));
+      const newest = results[0] || null;
+      if (newest && Date.now() / 1000 - Number(newest.updated) <= 660) return newest;
 
-      // GitHub Pages may contain an old snapshot while the local bot stays private.
-      // Try Steam's public profile XML for current presence before using stale data.
+      // If both snapshots are old, ask Steam's public profile before falling back.
       try {
         const liveData = await fetchSteamLive();
         if (liveData) return liveData;
       } catch (error) {
-        // Keep the last snapshot so the activity panel can still be displayed.
+        // Keep the newest stored snapshot for activity history.
       }
-      return staleData;
+      return newest;
     }
 
     function lastPathPart(url) {
@@ -2843,6 +2839,8 @@ html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after {
     }
     @media (prefers-reduced-motion: reduce) { .moon-orb { animation: none; } }
 </style>
+
+[executed on device: skeeTLse (49c84563-dcc4-415c-b66a-6396815a048a)]
 
 [executed on device: skeeTLse (49c84563-dcc4-415c-b66a-6396815a048a)]
 

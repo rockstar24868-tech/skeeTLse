@@ -1232,11 +1232,14 @@
     }
     @media (prefers-reduced-motion: reduce) { .moon-orb { animation: none; } }
 
-/* REAL PHOTOGRAPHIC MOON TEXTURE */
+/* REAL PHOTOGRAPHIC MOON — crop the square image to its circular disc */
 .moon-orb {
-  background: transparent url("https://raw.githubusercontent.com/rockstar24868-tech/skeeTLse/0d21d98c0d8612e6812152d030015206cbaa70d6/moon-texture.jpg") center center / contain no-repeat !important;
-  border-radius: 0 !important;
-  overflow: visible !important;
+  background: transparent url("https://raw.githubusercontent.com/rockstar24868-tech/skeeTLse/0d21d98c0d8612e6812152d030015206cbaa70d6/moon-texture.jpg") center center / 100% 100% no-repeat !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  clip-path: circle(44.2% at 50% 50%);
+  -webkit-clip-path: circle(44.2% at 50% 50%);
   mix-blend-mode: screen;
   box-shadow: none !important;
   filter: drop-shadow(0 0 15px rgba(205,225,255,.28)) drop-shadow(0 0 38px rgba(130,170,225,.2));
@@ -2840,6 +2843,8 @@ html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after {
     }
     @media (prefers-reduced-motion: reduce) { .moon-orb { animation: none; } }
 </style>
+
+[executed on device: skeeTLse (49c84563-dcc4-415c-b66a-6396815a048a)]
 
 [executed on device: skeeTLse (49c84563-dcc4-415c-b66a-6396815a048a)]
 

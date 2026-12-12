@@ -2,7 +2,7 @@
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
   "state": "in-game",
-  "persona": "away",
+  "persona": "online",
   "privacy": "public",
   "game": "Rust",
   "gameId": "252490",
@@ -97,7 +97,7 @@
     "4233550": 0.5,
     "4704690": 16.7
   },
-  "hours2w": 101.8,
+  "hours2w": 101.7,
   "recent": [
     {
       "id": "4940750",
@@ -130,5 +130,5 @@
       "total": 10.6
     }
   ],
-  "updated": 1797074759
+  "updated": 1797074823
 }

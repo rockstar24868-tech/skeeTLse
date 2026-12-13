@@ -2,11 +2,11 @@
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
   "state": "in-game",
-  "persona": "away",
+  "persona": "online",
   "privacy": "public",
-  "game": "Rust",
-  "gameId": "252490",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/capsule_184x69.jpg",
+  "game": "Vealo - Clean Desktop",
+  "gameId": "4940750",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1797167791,
   "playtime": {
@@ -24,7 +24,7 @@
     "232770": 0.0,
     "238320": 4.2,
     "242760": 15.6,
-    "252490": 69.1,
+    "252490": 69.5,
     "272060": 0.0,
     "286690": 0.2,
     "287390": 24.8,
@@ -97,13 +97,13 @@
     "4233550": 0.5,
     "4704690": 16.7
   },
-  "hours2w": 117.9,
+  "hours2w": 118.3,
   "recent": [
     {
-      "id": "4940750",
-      "n": "Vealo - Clean Desktop",
-      "h": 58.9,
-      "total": 58.6
+      "id": "252490",
+      "n": "Rust",
+      "h": 3.3,
+      "total": 69.5
     },
     {
       "id": "730",
@@ -130,5 +130,5 @@
       "total": 79.0
     }
   ],
-  "updated": 1797169154
+  "updated": 1797169217
 }

@@ -1,12 +1,12 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "in-game",
+  "state": "online",
   "persona": "online",
   "privacy": "public",
-  "game": "Counter-Strike 2",
-  "gameId": "730",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/capsule_184x69.jpg",
+  "game": "",
+  "gameId": "",
+  "gameIcon": "",
   "gameMap": "",
   "lastOnline": 1797183247,
   "playtime": {
@@ -14,7 +14,7 @@
     "80": 0.0,
     "100": 0.0,
     "240": 2.9,
-    "730": 753.7,
+    "730": 753.9,
     "8650": 0.0,
     "204450": 0.0,
     "214340": 0.0,
@@ -97,13 +97,19 @@
     "4233550": 0.5,
     "4704690": 16.7
   },
-  "hours2w": 122.2,
+  "hours2w": 122.5,
   "recent": [
+    {
+      "id": "730",
+      "n": "Counter-Strike 2",
+      "h": 27.5,
+      "total": 753.9
+    },
     {
       "id": "4940750",
       "n": "Vealo - Clean Desktop",
-      "h": 63.2,
-      "total": 62.8
+      "h": 63.4,
+      "total": 63.4
     },
     {
       "id": "252490",
@@ -122,13 +128,7 @@
       "n": "Bodycam",
       "h": 0.3,
       "total": 22.1
-    },
-    {
-      "id": "227300",
-      "n": "Euro Truck Simulator 2",
-      "h": 3.0,
-      "total": 79.0
     }
   ],
-  "updated": 1797184013
+  "updated": 1797184139
 }

@@ -1,12 +1,12 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "in-game",
-  "persona": "online",
+  "state": "offline",
+  "persona": "offline",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
+  "game": "",
+  "gameId": "",
+  "gameIcon": "",
   "gameMap": "",
   "lastOnline": 1797187508,
   "playtime": {
@@ -100,6 +100,12 @@
   "hours2w": 123.8,
   "recent": [
     {
+      "id": "4940750",
+      "n": "Vealo - Clean Desktop",
+      "h": 64.3,
+      "total": 63.9
+    },
+    {
       "id": "730",
       "n": "Counter-Strike 2",
       "h": 27.9,
@@ -122,13 +128,7 @@
       "n": "Bodycam",
       "h": 0.3,
       "total": 22.1
-    },
-    {
-      "id": "227300",
-      "n": "Euro Truck Simulator 2",
-      "h": 3.0,
-      "total": 79.0
     }
   ],
-  "updated": 1797188185
+  "updated": 1797188315
 }

@@ -1,14 +1,14 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "offline",
-  "persona": "offline",
+  "state": "online",
+  "persona": "online",
   "privacy": "public",
   "game": "",
   "gameId": "",
   "gameIcon": "",
   "gameMap": "",
-  "lastOnline": 1797153812,
+  "lastOnline": 1797158228,
   "playtime": {
     "10": 2.8,
     "80": 0.0,
@@ -130,5 +130,5 @@
       "total": 79.0
     }
   ],
-  "updated": 1797158167
+  "updated": 1797158230
 }

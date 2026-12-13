@@ -1,12 +1,12 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "away",
+  "state": "in-game",
   "persona": "away",
   "privacy": "public",
-  "game": "",
-  "gameId": "",
-  "gameIcon": "",
+  "game": "Vealo - Clean Desktop",
+  "gameId": "4940750",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1797153812,
   "playtime": {
@@ -100,12 +100,6 @@
   "hours2w": 116.9,
   "recent": [
     {
-      "id": "4940750",
-      "n": "Vealo - Clean Desktop",
-      "h": 56.2,
-      "total": 56.2
-    },
-    {
       "id": "2406770",
       "n": "Bodycam",
       "h": 0.3,
@@ -128,7 +122,13 @@
       "n": "Euro Truck Simulator 2",
       "h": 3.0,
       "total": 79.0
+    },
+    {
+      "id": "3527290",
+      "n": "PEAK",
+      "h": 1.9,
+      "total": 31.5
     }
   ],
-  "updated": 1797153852
+  "updated": 1797153978
 }

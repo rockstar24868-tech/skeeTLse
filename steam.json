@@ -1,12 +1,12 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "online",
+  "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "",
-  "gameId": "",
-  "gameIcon": "",
+  "game": "Counter-Strike 2",
+  "gameId": "730",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1797241775,
   "playtime": {
@@ -106,12 +106,6 @@
       "total": 73.2
     },
     {
-      "id": "730",
-      "n": "Counter-Strike 2",
-      "h": 31.5,
-      "total": 758.5
-    },
-    {
       "id": "252490",
       "n": "Rust",
       "h": 5.2,
@@ -128,7 +122,13 @@
       "n": "Bodycam",
       "h": 0.3,
       "total": 22.1
+    },
+    {
+      "id": "227300",
+      "n": "Euro Truck Simulator 2",
+      "h": 3.0,
+      "total": 79.0
     }
   ],
-  "updated": 1797247316
+  "updated": 1797247380
 }

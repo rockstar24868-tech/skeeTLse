@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Blender",
-  "gameId": "365670",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/365670/capsule_184x69.jpg",
+  "game": "Counter-Strike 2",
+  "gameId": "730",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1797253666,
   "playtime": {
@@ -97,7 +97,7 @@
     "4233550": 0.5,
     "4704690": 16.7
   },
-  "hours2w": 139.2,
+  "hours2w": 139.7,
   "recent": [
     {
       "id": "4940750",
@@ -106,10 +106,10 @@
       "total": 78.4
     },
     {
-      "id": "730",
-      "n": "Counter-Strike 2",
-      "h": 31.5,
-      "total": 759.4
+      "id": "365670",
+      "n": "Blender",
+      "h": 2.9,
+      "total": 2.9
     },
     {
       "id": "252490",
@@ -130,5 +130,5 @@
       "total": 79.0
     }
   ],
-  "updated": 1797266435
+  "updated": 1797266610
 }

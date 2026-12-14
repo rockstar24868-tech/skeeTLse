@@ -2,7 +2,7 @@
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
   "state": "in-game",
-  "persona": "online",
+  "persona": "away",
   "privacy": "public",
   "game": "Counter-Strike 2",
   "gameId": "730",
@@ -130,5 +130,5 @@
       "total": 79.0
     }
   ],
-  "updated": 1797238127
+  "updated": 1797238442
 }

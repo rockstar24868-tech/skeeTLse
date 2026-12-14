@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Counter-Strike 2",
-  "gameId": "730",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/capsule_184x69.jpg",
+  "game": "Rust",
+  "gameId": "252490",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1797213995,
   "playtime": {
@@ -14,7 +14,7 @@
     "80": 0.0,
     "100": 0.0,
     "240": 2.9,
-    "730": 755.6,
+    "730": 756.1,
     "8650": 0.0,
     "204450": 0.0,
     "214340": 0.0,
@@ -97,19 +97,19 @@
     "4233550": 0.5,
     "4704690": 16.7
   },
-  "hours2w": 127.7,
+  "hours2w": 128.1,
   "recent": [
+    {
+      "id": "730",
+      "n": "Counter-Strike 2",
+      "h": 29.3,
+      "total": 756.1
+    },
     {
       "id": "4940750",
       "n": "Vealo - Clean Desktop",
       "h": 67.2,
       "total": 67.2
-    },
-    {
-      "id": "252490",
-      "n": "Rust",
-      "h": 4.6,
-      "total": 70.8
     },
     {
       "id": "365670",
@@ -130,5 +130,5 @@
       "total": 79.0
     }
   ],
-  "updated": 1797221254
+  "updated": 1797221379
 }

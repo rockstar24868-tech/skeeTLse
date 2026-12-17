@@ -2,7 +2,7 @@
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
   "state": "in-game",
-  "persona": "online",
+  "persona": "away",
   "privacy": "public",
   "game": "Vealo - Clean Desktop",
   "gameId": "4940750",
@@ -97,7 +97,7 @@
     "4233550": 0.5,
     "4704690": 16.7
   },
-  "hours2w": 163.3,
+  "hours2w": 163.2,
   "recent": [
     {
       "id": "365670",
@@ -130,5 +130,5 @@
       "total": 22.1
     }
   ],
-  "updated": 1797510320
+  "updated": 1797510385
 }

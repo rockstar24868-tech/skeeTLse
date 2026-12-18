@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
+  "game": "Dota 2",
+  "gameId": "570",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/570/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1797611739,
   "playtime": {
@@ -100,16 +100,16 @@
   "hours2w": 170.3,
   "recent": [
     {
+      "id": "4940750",
+      "n": "Vealo - Clean Desktop",
+      "h": 126.8,
+      "total": 126.6
+    },
+    {
       "id": "365670",
       "n": "Blender",
       "h": 5.4,
       "total": 5.4
-    },
-    {
-      "id": "570",
-      "n": "Dota 2",
-      "h": 4.7,
-      "total": 114.3
     },
     {
       "id": "730",
@@ -130,5 +130,5 @@
       "total": 22.1
     }
   ],
-  "updated": 1797611946
+  "updated": 1797612009
 }

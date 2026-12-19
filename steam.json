@@ -2,7 +2,7 @@
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
   "state": "in-game",
-  "persona": "away",
+  "persona": "online",
   "privacy": "public",
   "game": "Godot Engine",
   "gameId": "404790",
@@ -115,7 +115,7 @@
     {
       "id": "570",
       "n": "Dota 2",
-      "h": 5.3,
+      "h": 5.2,
       "total": 114.9
     },
     {
@@ -131,5 +131,5 @@
       "total": 71.4
     }
   ],
-  "updated": 1797684995
+  "updated": 1797685059
 }

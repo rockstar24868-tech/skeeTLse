@@ -1,14 +1,14 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "in-game",
-  "persona": "online",
+  "state": "offline",
+  "persona": "offline",
   "privacy": "public",
-  "game": "Counter-Strike 2",
-  "gameId": "730",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/capsule_184x69.jpg",
+  "game": "",
+  "gameId": "",
+  "gameIcon": "",
   "gameMap": "",
-  "lastOnline": 1797699054,
+  "lastOnline": 1797708750,
   "playtime": {
     "10": 2.8,
     "80": 0.0,
@@ -101,6 +101,12 @@
   "hours2w": 194.5,
   "recent": [
     {
+      "id": "730",
+      "n": "Counter-Strike 2",
+      "h": 19.0,
+      "total": 768.4
+    },
+    {
       "id": "404790",
       "n": "Godot Engine",
       "h": 6.1,
@@ -123,13 +129,7 @@
       "n": "Dota 2",
       "h": 3.8,
       "total": 114.9
-    },
-    {
-      "id": "252490",
-      "n": "Rust",
-      "h": 5.2,
-      "total": 71.4
     }
   ],
-  "updated": 1797708693
+  "updated": 1797708756
 }

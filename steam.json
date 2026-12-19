@@ -8,7 +8,7 @@
   "gameId": "4940750",
   "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
   "gameMap": "",
-  "lastOnline": 1797679540,
+  "lastOnline": 1797687604,
   "playtime": {
     "10": 2.8,
     "80": 0.0,
@@ -98,7 +98,7 @@
     "4704690": 16.7,
     "5711280": 0.0
   },
-  "hours2w": 183.9,
+  "hours2w": 184.2,
   "recent": [
     {
       "id": "404790",
@@ -109,7 +109,7 @@
     {
       "id": "730",
       "n": "Counter-Strike 2",
-      "h": 18.8,
+      "h": 18.7,
       "total": 766.1
     },
     {
@@ -131,5 +131,5 @@
       "total": 71.4
     }
   ],
-  "updated": 1797687507
+  "updated": 1797687631
 }

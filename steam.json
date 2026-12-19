@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "away",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
+  "game": "Counter-Strike 2",
+  "gameId": "730",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1797625751,
   "playtime": {
@@ -101,10 +101,10 @@
   "hours2w": 180.3,
   "recent": [
     {
-      "id": "730",
-      "n": "Counter-Strike 2",
-      "h": 20.3,
-      "total": 765.5
+      "id": "4940750",
+      "n": "Vealo - Clean Desktop",
+      "h": 133.3,
+      "total": 133.3
     },
     {
       "id": "570",
@@ -131,5 +131,5 @@
       "total": 22.1
     }
   ],
-  "updated": 1797663706
+  "updated": 1797664080
 }

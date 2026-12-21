@@ -998,3 +998,2507 @@
       will-change: transform;
     }
     @keyframes space-nebula {
+      0% {
+        transform: translate3d(-3%, -2%, 0) scale(1) rotate(-4deg);
+      }
+      50% {
+        transform: translate3d(2%, 2%, 0) scale(1.10) rotate(3deg);
+      }
+      100% {
+        transform: translate3d(-1%, 3%, 0) scale(1.06) rotate(-2deg);
+      }
+    }
+    @keyframes star-drift {
+      from { transform: translate3d(-90px, -70px, 0); }
+      to { transform: translate3d(90px, 70px, 0); }
+    }
+    #snow { opacity: .9; }
+    @media (max-width: 600px) {
+      .glow::before { inset: -28%; opacity: .48; animation-duration: 30s; }
+      .glow::after { opacity: .20; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .glow::before, .glow::after { animation: none !important; }
+    }
+
+    /* Refined neon frame + lightweight mobile rendering */
+    .card, .side {
+      border-color: hsl(var(--hue) 92% 76% / .72);
+      box-shadow:
+        0 0 9px hsl(var(--hue) 100% 65% / .34),
+        0 0 24px hsl(calc(var(--hue) + 55) 100% 62% / .22),
+        0 0 48px hsl(var(--hue) 100% 58% / .12),
+        inset 0 0 18px hsl(var(--hue) 100% 65% / .055),
+        0 18px 60px rgba(0,0,0,.34);
+      animation: neon-breathe 8.2s steps(36) infinite;
+    }
+    .card {
+      outline: 1px solid hsl(var(--hue) 100% 80% / .10);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+      body { background-attachment: scroll; }
+      .stage { animation: none; }
+      .card, .side {
+        animation: none;
+        border-color: hsl(var(--hue) 90% 76% / .62);
+        box-shadow:
+          0 0 7px hsl(var(--hue) 100% 65% / .28),
+          0 0 18px hsl(calc(var(--hue) + 55) 100% 62% / .16),
+          inset 0 0 12px hsl(var(--hue) 100% 65% / .045),
+          0 14px 36px rgba(0,0,0,.34);
+        outline: none;
+        transform: none;
+        will-change: auto;
+      }
+      .now, .player, .link, .game {
+        transform: none;
+        will-change: auto;
+        backface-visibility: visible;
+      }
+      .glow::before { animation-duration: 54s; }
+      .glow::after { animation-duration: 150s; }
+      .link, .game, button, a { -webkit-tap-highlight-color: transparent; }
+      .link, .game { min-height: 48px; }
+      .card, .side, .link, .game, .player, .now {
+        scroll-margin-top: 12px;
+      }
+    }
+    @media (max-width: 380px) {
+      main { padding-left: 9px; padding-right: 9px; }
+      .card { padding-top: 42px; }
+      .link { gap: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card, .side { animation: none !important; }
+    }
+
+    /* Mobile fireworks: compact particles and low-cost static background */
+    @media (max-width: 600px) {
+      #fx { display: block !important; opacity: .88; }
+      .glow::before { animation: none !important; opacity: .32; }
+      .glow::after { animation: none !important; opacity: .12; }
+    }
+
+    /* Extra-smooth neon breathing */
+    @keyframes neon-breathe {
+      0%, 100% {
+        box-shadow:
+          0 0 7px hsl(var(--hue) 100% 65% / .25),
+          0 0 18px hsl(calc(var(--hue) + 55) 100% 62% / .15),
+          0 0 36px hsl(var(--hue) 100% 58% / .08),
+          inset 0 0 14px hsl(var(--hue) 100% 65% / .035),
+          0 18px 60px rgba(0,0,0,.34);
+        border-color: hsl(var(--hue) 92% 76% / .58);
+      }
+      50% {
+        box-shadow:
+          0 0 11px hsl(var(--hue) 100% 68% / .38),
+          0 0 29px hsl(calc(var(--hue) + 55) 100% 64% / .25),
+          0 0 54px hsl(var(--hue) 100% 60% / .14),
+          inset 0 0 20px hsl(var(--hue) 100% 68% / .06),
+          0 18px 60px rgba(0,0,0,.34);
+        border-color: hsl(var(--hue) 96% 80% / .76);
+      }
+    }
+    /* Local Steam background: Phasmophobia — Warped Souls */
+    .card, .side {
+      background:
+        linear-gradient(180deg, rgba(5, 8, 18, .38), rgba(5, 8, 18, .52)),
+        url("https://community.steamstatic.com/economy/image/a0b44yVZG6xneuQqGEgxNyzAxlmouy8Ipo0bUlJjRDfF9dQS1eD3AHU-t8xnioHyGdqSZpgsmMIM6FMBdg2TUKoh7AUx3BdRmH2POc66QvLD_G-s-9UEQ6Pcseb33ZPi-idW2ZRza44aJcut4_1t-MbJTw") center / cover no-repeat;
+      background-blend-mode: normal;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .card {
+      background-position: center center;
+    }
+    .side {
+      background-position: center center;
+    }
+    @media (max-width: 600px) {
+      .card, .side {
+        background:
+          linear-gradient(180deg, rgba(5, 8, 18, .42), rgba(5, 8, 18, .58)),
+          url("https://community.steamstatic.com/economy/image/a0b44yVZG6xneuQqGEgxNyzAxlmouy8Ipo0bUlJjRDfF9dQS1eD3AHU-t8xnioHyGdqSZpgsmMIM6FMBdg2TUKoh7AUx3BdRmH2POc66QvLD_G-s-9UEQ6Pcseb33ZPi-idW2ZRza44aJcut4_1t-MbJTw") center / cover no-repeat;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
+
+    /* Wrapped panel border: subtle cool tint to match the site's cyan/violet palette. */
+    .wrapped-side {
+      border: 1.5px solid var(--neon);
+      box-shadow: var(--neon-glow);
+      animation: neon-breathe 3s steps(14) infinite;
+      background: linear-gradient(180deg, rgba(5,8,18,.38), rgba(5,8,18,.58)), url("https://community.steamstatic.com/economy/image/a0b44yVZG6xneuQqGEgxNyzAxlmouy8Ipo0bUlJjRDfF9dQS1eD3AHU-t8xnioHyGdqSZpgsmMIM6FMBdg2TUKoh7AUx3BdRmH2POc66QvLD_G-s-9UEQ6Pcseb33ZPi-idW2ZRza44aJcut4_1t-MbJTw") center / cover no-repeat;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(130, 190, 220, .55) rgba(8, 13, 26, .35);
+    }
+    .wrapped-side::-webkit-scrollbar { width: 7px; }
+    .wrapped-side::-webkit-scrollbar-track { background: rgba(8, 13, 26, .35); border-radius: 8px; }
+    .wrapped-side::-webkit-scrollbar-thumb { background: rgba(130, 190, 220, .55); border-radius: 8px; border: 2px solid rgba(8, 13, 26, .35); }
+    .wrapped-side::-webkit-scrollbar-thumb:hover { background: rgba(0, 229, 255, .72); }
+    @media (max-width: 600px) {
+      .wrapped-side {
+        top: 0; bottom: auto; height: auto; max-height: calc(100svh - 48px);
+        padding: 16px 12px; overflow-y: auto; backdrop-filter: none; -webkit-backdrop-filter: none;
+        background: rgba(8,13,26,.96); border-radius: 22px;
+      }
+      .wrapped-arrow { left: -5px; }
+    }
+
+    /* Keep the Wrapped scrollbar fully inside the rounded left card. */
+    .wrapped-side {
+      overflow-x: hidden;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(130, 190, 220, .48) transparent;
+    }
+    .wrapped-side::-webkit-scrollbar { width: 5px; }
+    /* Hide native end arrows that can protrude beyond the rounded card. */
+    .wrapped-side::-webkit-scrollbar-button,
+    .wrapped-side::-webkit-scrollbar-button:single-button,
+    .wrapped-side::-webkit-scrollbar-button:vertical:start:decrement,
+    .wrapped-side::-webkit-scrollbar-button:vertical:end:increment {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+    .wrapped-side::-webkit-scrollbar-track {
+      margin-block: 10px;
+      background: transparent;
+      border-radius: 999px;
+    }
+    .wrapped-side::-webkit-scrollbar-thumb {
+      background: rgba(130, 190, 220, .48);
+      border: 1px solid transparent;
+      background-clip: padding-box;
+      border-radius: 999px;
+    }
+
+    /* Match desktop card artwork on mobile; override earlier performance fallback. */
+    @media (max-width: 600px) {
+      .card, .side {
+        background:
+          linear-gradient(180deg, rgba(5, 8, 18, .38), rgba(5, 8, 18, .52)),
+          url("https://community.steamstatic.com/economy/image/a0b44yVZG6xneuQqGEgxNyzAxlmouy8Ipo0bUlJjRDfF9dQS1eD3AHU-t8xnioHyGdqSZpgsmMIM6FMBdg2TUKoh7AUx3BdRmH2POc66QvLD_G-s-9UEQ6Pcseb33ZPi-idW2ZRza44aJcut4_1t-MbJTw") center / cover no-repeat !important;
+        background-blend-mode: normal;
+      }
+    }
+
+/* Premium social link cards */
+.links { gap: 11px; margin-top: 2px; }
+.link {
+  position: relative; isolation: isolate; min-height: 62px; gap: 15px;
+  padding: 11px 16px; overflow: hidden;
+  border: 1px solid rgba(177,205,255,.19); border-radius: 17px;
+  background: linear-gradient(110deg,rgba(255,255,255,.085),rgba(255,255,255,.025) 58%,rgba(120,155,255,.045));
+  box-shadow: 0 8px 22px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.09);
+  font-size: .98rem; font-weight: 600; letter-spacing: .015em;
+  text-shadow: 0 1px 10px rgba(0,0,0,.22);
+}
+.link::before { content:""; position:absolute; inset:0; z-index:-1; opacity:0; background:linear-gradient(105deg,var(--brand-glow),transparent 68%); transition:opacity .25s ease; }
+.link:nth-child(1) { --brand:#dce8f7; --brand-glow:rgba(190,210,240,.15); }
+.link:nth-child(2) { --brand:#8d9dff; --brand-glow:rgba(88,101,242,.20); }
+.link:nth-child(3) { --brand:#ff765e; --brand-glow:rgba(255,90,65,.19); }
+.link .icon {
+  position:relative; width:39px; height:39px;
+  border:1px solid color-mix(in srgb,var(--brand) 35%,transparent); border-radius:12px;
+  color:var(--brand);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--brand) 19%,transparent),rgba(255,255,255,.045));
+  box-shadow:0 4px 15px color-mix(in srgb,var(--brand) 13%,transparent),inset 0 1px 0 rgba(255,255,255,.12);
+  transition:transform .28s ease,box-shadow .28s ease,background .28s ease;
+}
+.link .icon::before { width:21px; height:21px; }
+.link:hover {
+  transform:translateY(-2px);
+  border-color:color-mix(in srgb,var(--brand) 48%,rgba(255,255,255,.2));
+  box-shadow:0 12px 28px rgba(0,0,0,.25),0 0 22px color-mix(in srgb,var(--brand) 13%,transparent),inset 0 1px 0 rgba(255,255,255,.13);
+}
+.link:hover::before { opacity:1; }
+.link:hover .icon { transform:scale(1.07) rotate(-3deg); box-shadow:0 5px 20px color-mix(in srgb,var(--brand) 25%,transparent),inset 0 1px 0 rgba(255,255,255,.18); }
+.link:focus-visible { outline:2px solid color-mix(in srgb,var(--brand) 75%,white); outline-offset:3px; }
+@media (max-width:600px) {
+  .links { gap:10px; }
+  .link { min-height:60px; padding:10px 13px; border-radius:15px; }
+  .link .icon { width:38px; height:38px; }
+}
+@media (prefers-reduced-motion:reduce) { .link,.link .icon,.link::before { transition:none !important; } }
+
+/* Moon: локальная фотография, анимируется только transform (композитор), без filter и перерисовки */
+@keyframes moon-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.moon-orb {
+  position: fixed; z-index: 1; pointer-events: none;
+  width: clamp(100px, 13vw, 170px); aspect-ratio: 1;
+  top: 8vh; right: 10vw; opacity: .9;
+  background: transparent url("moon-texture.jpg") center center / 100% 100% no-repeat;
+  clip-path: circle(44.2% at 50% 50%);
+  -webkit-clip-path: circle(44.2% at 50% 50%);
+  mix-blend-mode: screen;
+  will-change: transform;
+  animation: moon-float 8s ease-in-out infinite;
+}
+@media (max-width: 600px) { .moon-orb { width: 76px; top: 8vh; right: 7vw; opacity: .62; } }
+@media (prefers-reduced-motion: reduce) { .moon-orb { animation: none; } }
+
+/* Пока вкладка скрыта, все CSS-анимации на паузе */
+html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+
+/* Wrapped: скрыть полосу прокрутки целиком */
+.wrapped-side { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+.wrapped-side::-webkit-scrollbar, .wrapped-side::-webkit-scrollbar-track,
+.wrapped-side::-webkit-scrollbar-thumb, .wrapped-side::-webkit-scrollbar-button {
+  display: none !important; width: 0 !important; height: 0 !important; background: transparent !important; border: 0 !important;
+}
+
+/* Мгновенная подсказка статуса без задержки браузерного tooltip */
+.status-dot::after {
+  content: attr(aria-label);
+  position: absolute; right: -5px; bottom: calc(100% + 10px); z-index: 50;
+  padding: 7px 10px; border: 1px solid rgba(120, 210, 255, .45); border-radius: 9px;
+  background: rgba(8, 13, 26, .96); color: #fff; font: 600 12px/1.2 system-ui, sans-serif;
+  white-space: nowrap; box-shadow: 0 4px 18px rgba(0,0,0,.4);
+  pointer-events: none; opacity: 0; visibility: hidden;
+}
+.status-dot:hover::after { opacity: 1; visibility: visible; }
+</style>
+</head>
+
+<body>
+  
+  <script>
+    const CONFIG = {
+      name: "skeeTLse ♛",
+      avatar: "",             
+      steamId: "76561198777050284",
+      statusUrl: "https://raw.githubusercontent.com/rockstar24868-tech/skeeTLse/main/steam.json",
+      bgVideo: "",            
+      music: "mp3/jingle-bells-piano.mp3",
+      musicTitle: "♪ Jingle Bells · piano",
+      snow: true,
+      fireworksSound: true,   // звук салюта (громкость общая с ползунком музыки); false — без звука
+
+      lines: [
+        "listening to the quiet ❅",
+        "offline, but never gone",
+        "just another snowflake",
+        "с наступающим 🎄✦",
+        "chasing the winter glow ✧",
+        "пусть зима будет волшебной ❄",
+        "somewhere between dreams and stars",
+        "ловлю моменты, а не время",
+        "made of stardust and snow",
+        "там, где спокойно на душе",
+        "a little lost in the magic",
+        "в каждом дне есть своё чудо",
+        "winter feels like a dream",
+        "сохраняю тепло внутри",
+        "let the quiet speak",
+        "пусть всё будет не зря",
+        "under the same December sky",
+        "время для маленьких чудес ✦",
+        " collecting memories, not things",
+        "пусть снег укроет все тревоги",
+        "soft lights, quiet nights",
+        "между снегом и мечтами",
+        "somewhere, the stars are waiting",
+        "всё хорошее ещё впереди",
+        "just vibing through the snowfall",
+        "пусть этот вечер будет добрым",
+        "lost in a winter wonderland",
+        "немного магии в обычном дне",
+        "stay warm, stay wonderstruck",
+        "свет внутри важнее огней",
+        "moonlight looks good on everything",
+        "там, где начинается волшебство",
+        "quiet mind, endless sky",
+        "пусть мечты находят дорогу",
+        "a new chapter under the stars",
+        "снежинки падают — мысли летят",
+        "finding beauty in little things",
+        "пусть впереди ждёт что-то светлое",
+        "cold air, warm heart",
+        "в душе всегда найдётся место лету",
+        "dream a little, shine a little",
+        "ещё одна глава моей истории",
+        "the night is young and full of stars",
+        "собираю моменты по крупицам",
+        "somewhere between hello and goodbye",
+        "пусть всё сложится красиво",
+        "glowing softly, growing quietly",
+        "даже тихие дни особенные",
+        "stars above, peace within",
+        "время загадать желание ✨",
+        "the best is yet to come",
+        "и пусть впереди будет свет",
+        "a little wonder never hurts",
+        "снежный вечер и свои мысли",
+        "keep a little magic with you",
+        "всё начинается с маленького шага",
+        "floating through a December night",
+        "пусть этот год запомнится добром",
+        "quiet moments, bright memories",
+        "здесь и сейчас — уже прекрасно"
+      ],
+
+      hours2w: null,
+      favGames: [],
+
+      links: [
+        { icon: "steam",   title: "Steam", url: "https://steamcommunity.com/profiles/76561198777050284/" },
+        { icon: "discord", title: "Discord", copy: "skeetlse" },
+        { icon: "faceit",  title: "FACEIT", url: "https://www.faceit.com/ru/players/skeeTLsee" }
+      ]
+    };
+  </script>
+
+  <div id="enter" role="button" aria-label="WELCOME — нажмите, чтобы войти"><span class="welcome">WELCOME</span><span class="enter-prompt">enter ?</span></div>
+
+  <div class="glow"></div>
+  <div class="moon-orb" aria-hidden="true"></div>
+  <video id="bgVideo" muted loop playsinline hidden></video>
+  <canvas id="snow"></canvas>
+  <canvas id="fx"></canvas>
+
+  <main id="main">
+    <div class="stage" id="stage">
+      <section class="card" id="card">
+        <div class="avatar-wrap">
+          <img class="avatar" id="avatar" alt="" hidden>
+          <div class="avatar" id="letter"></div>
+          <span class="status-dot" id="statusDot"></span>
+          <svg class="hat" viewBox="0 0 80 64" aria-hidden="true">
+            <path d="M6 52C14 14 40 2 66 20C58 24 54 34 56 52Z" fill="#e5253a"/>
+            <rect x="2" y="47" width="64" height="15" rx="7.5" fill="#fff"/>
+            <circle cx="68" cy="20" r="8" fill="#fff"/>
+          </svg>
+        </div>
+
+        <h1 id="name"></h1>
+        <div class="now" id="now" hidden>
+          <img class="now-cover" id="nowCover" alt="" hidden>
+          <span class="now-dot" id="nowDot"></span>
+          <span class="now-body">
+            <small id="nowLabel" hidden></small>
+            <span id="nowText"></span>
+          </span>
+        </div>
+        <div class="typed" id="typed"></div>
+
+        <div class="links" id="links"></div>
+
+        <div class="player" id="player">
+          <button id="playBtn" type="button">▶</button>
+          <span id="trackName"></span>
+          <input id="volume" type="range" min="0" max=".5" step=".01" value=".12" aria-label="Громкость">
+        </div>
+      </section>
+
+      <button class="arrow wrapped-arrow" id="wrappedArrow" type="button" aria-label="Итоги года" aria-expanded="false">‹</button>
+      <aside class="wrapped-side" id="wrappedSide" aria-label="Итоги года">
+        <div class="wrapped-heading"><h2>Итоги года</h2></div>
+        <div class="wrapped-countdown-wrap"><span class="wrapped-countdown-label">До Нового года</span><span class="wrapped-countdown" id="newYearCountdown" aria-label="Обратный отсчёт до Нового года"></span></div>
+        <div class="wrapped-stats">
+          <div class="wrapped-stat"><strong id="wrappedTotal">—</strong><small>часов всего</small></div>
+          <div class="wrapped-stat"><strong id="wrappedTwoWeeks">—</strong><small>за 2 недели</small></div>
+          <div class="wrapped-stat"><strong id="wrappedGames">—</strong><small>игр в статистике</small></div>
+        </div>
+        <div class="wrapped-top"><small>Больше всего времени</small><strong id="wrappedTop">Загружаем статистику…</strong></div>
+        <div class="wrapped-recent" id="wrappedRecent"></div>
+      </aside>
+
+      <button class="arrow" id="arrow" type="button" aria-label="Недавняя активность" aria-expanded="false">›</button>
+
+      <aside class="side">
+        <div class="side-head">
+          <h2>Недавняя активность</h2>
+          <span id="hours2w"></span>
+        </div>
+        <div class="games" id="games"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function revealOnScroll(element, root) {
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        element.classList.add("revealed");
+        return;
+      }
+      element.classList.add("reveal-item");
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("revealed");
+          observer.unobserve(entry.target);
+        });
+      }, { root, threshold: 0.08, rootMargin: "0px 0px -12px 0px" });
+      observer.observe(element);
+    }
+
+    const plainName = CONFIG.name.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+    document.title = "@" + plainName;
+    $("name").textContent = CONFIG.name;
+    $("letter").textContent = (CONFIG.name.match(/\p{L}/u) || ["S"])[0].toUpperCase();
+
+    function showAvatar(url) {
+      const img = $("avatar");
+      img.src = url;
+      img.onload = () => {
+        img.hidden = false;
+        $("letter").hidden = true;
+      };
+    }
+    if (CONFIG.avatar) showAvatar(CONFIG.avatar);
+
+    let toastTimer;
+    function showToast(text) {
+      const toast = $("toast");
+      toast.textContent = text;
+      toast.classList.add("on");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("on"), 1800);
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(
+        () => showToast("Скопировано: " + text),
+        () => showToast(text)
+      );
+    }
+
+    CONFIG.links.forEach(link => {
+      const el = document.createElement(link.url ? "a" : "button");
+      el.className = "link";
+
+      if (link.url) {
+        el.href = link.url;
+        el.target = "_blank";
+        el.rel = "noopener noreferrer";
+      } else {
+        el.type = "button";
+        el.onclick = () => copyText(link.copy);
+      }
+
+      const icon = document.createElement("span");
+      icon.className = "icon";
+      icon.style.setProperty("--icon", "url(https://cdn.simpleicons.org/" + link.icon + ")");
+
+      const title = document.createElement("span");
+      title.textContent = link.title;
+      el.append(icon, title);
+      $("links").appendChild(el);
+      revealOnScroll(el, $("card"));
+    });
+
+    let lineIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    let typingTimer = 0;
+
+    function scheduleTypeNext(delay) {
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(() => {
+        typingTimer = 0;
+        typeNext();
+      }, delay);
+    }
+
+    function stopTyping() {
+      clearTimeout(typingTimer);
+      typingTimer = 0;
+    }
+
+    function typeNext() {
+      if (document.hidden) return;
+      const line = CONFIG.lines[lineIndex];
+      $("typed").textContent = line.slice(0, charIndex);
+
+      if (!deleting && charIndex < line.length) {
+        charIndex++;
+        scheduleTypeNext(90);
+      } else if (!deleting) {
+        deleting = true;
+        scheduleTypeNext(1600);
+      } else if (charIndex > 0) {
+        charIndex--;
+        scheduleTypeNext(40);
+      } else {
+        deleting = false;
+        lineIndex = (lineIndex + 1) % CONFIG.lines.length;
+        scheduleTypeNext(300);
+      }
+    }
+
+    if (CONFIG.bgVideo) {
+      const video = $("bgVideo");
+      video.src = CONFIG.bgVideo;
+      video.hidden = false;
+      video.play().catch(() => {});
+    }
+
+    const audio = new Audio();
+    audio.preload = "none";
+    if (CONFIG.music) {
+      audio.src = CONFIG.music;
+      audio.loop = true;
+      $("player").classList.add("on");
+      $("trackName").textContent = CONFIG.musicTitle;
+
+      $("playBtn").onclick = () => {
+        if (audio.paused) {
+          audio.play();
+          $("playBtn").textContent = "❚❚";
+        } else {
+          audio.pause();
+          $("playBtn").textContent = "▶";
+        }
+      };
+      $("volume").oninput = e => { audio.volume = +e.target.value; };
+    }
+
+    let siteEntered = false;
+    let fireworksActive = false;
+    let fireworksGeneration = 0;
+    const fireworksTimers = new Set();
+    const SPECIAL_SHAPES = ["heart", "star", "ring", "spiral", "snowflake", "tree", "flower", "butterfly", "saturn"];
+    const randomSpecial = () => SPECIAL_SHAPES[Math.floor(Math.random() * SPECIAL_SHAPES.length)];
+    const fwDemo = new URLSearchParams(location.search).get("fw");   // ?fw=salvo | finale | peony | willow ... — быстрый просмотр салюта
+
+    function clearFireworksTimers() {
+      for (const timer of fireworksTimers) clearTimeout(timer);
+      fireworksTimers.clear();
+    }
+
+    function stopFireworks() {
+      fireworksActive = false;
+      fireworksGeneration++;
+      clearFireworksTimers();
+      fwReset();
+    }
+
+    // Отложенный запуск: отменяется, если салют остановили (вкладка скрыта, выход со страницы).
+    function fwLater(callback, delay) {
+      const generation = fireworksGeneration;
+      const timer = setTimeout(() => {
+        fireworksTimers.delete(timer);
+        if (!fireworksActive || document.hidden || generation !== fireworksGeneration) return;
+        callback();
+      }, delay);
+      fireworksTimers.add(timer);
+    }
+
+    function randomShell(style) {
+      if (document.hidden) return;
+      launchShell(innerWidth * (0.08 + Math.random() * 0.84), innerHeight * (0.14 + Math.random() * 0.54), style);
+    }
+
+    // Наземные эффекты: ряд фонтанов у нижнего края и колесо в воздухе.
+    function groundShow() {
+      const n = innerWidth < 600 ? 3 : 5;
+      for (let i = 0; i < n; i++) fwLater(() => launchShell(innerWidth * (0.1 + 0.8 * (i + Math.random() * 0.5) / n), 0, "fountain"), i * 240);
+      if (Math.random() < 0.75) fwLater(() => launchShell(innerWidth * (0.15 + Math.random() * 0.7), innerHeight * (0.3 + Math.random() * 0.25), "wheel"), 1400);
+    }
+
+    // Залп: серия снарядов подряд, среди них один фигурный.
+    function fireworksSalvo() {
+      const mobile = innerWidth < 600;
+      const count = mobile ? 7 : 10;
+      const specialSlot = Math.floor(Math.random() * count);
+      for (let i = 0; i < count; i++) {
+        fwLater(() => {
+          const x = innerWidth * (0.06 + Math.random() * 0.88);
+          const y = innerHeight * (0.12 + Math.random() * 0.52);
+          launchShell(x, y, i === specialSlot ? randomSpecial() : "normal");
+        }, i * (mobile ? 520 : 430) + Math.random() * 180);
+      }
+    }
+
+    // Финал: частота растёт к концу, как в настоящем шоу.
+    function fireworksFinale(seconds = 40) {
+      const total = Math.round(seconds * (innerWidth < 600 ? 1.6 : 2.4));
+      for (let i = 0; i < total; i++) {
+        const t = i / total;
+        fwLater(() => {
+          const x = innerWidth * (0.06 + Math.random() * 0.88);
+          const y = innerHeight * (0.1 + Math.random() * 0.5);
+          launchShell(x, y, Math.random() < 0.2 ? randomSpecial() : "normal");
+        }, (seconds * 1000 * (t - 0.35 * t * t) / 0.65) + Math.random() * 220);
+      }
+    }
+
+    function startFireworks() {
+      if (!siteEntered || reduceMotion || document.hidden || fireworksActive) return;
+      fireworksActive = true;
+      ++fireworksGeneration;
+
+      const scheduleNormal = () => fwLater(() => { randomShell("normal"); scheduleNormal(); }, 5000);
+      let specialIndex = 0;
+      const scheduleSpecial = () => fwLater(() => { randomShell(SPECIAL_SHAPES[specialIndex++ % SPECIAL_SHAPES.length]); scheduleSpecial(); }, 7000);
+      const scheduleSalvo = () => fwLater(() => { fireworksSalvo(); scheduleSalvo(); }, 60000);
+      const scheduleGround = () => fwLater(() => { groundShow(); scheduleGround(); }, 38000);
+
+      if (fwDemo) {
+        if (fwDemo === "salvo") fwLater(fireworksSalvo, 600);
+        else if (fwDemo === "finale") fwLater(() => { groundShow(); fireworksFinale(30); }, 600);
+        else if (fwDemo === "ground") { const loop = () => fwLater(() => { groundShow(); loop(); }, 7000); fwLater(groundShow, 400); loop(); }
+        else if (fwDemo === "all") {      // по очереди все виды — удобно смотреть
+          const names = Object.keys(SHELL_DEFS).concat(["fountain", "wheel"]);
+          let k = 0;
+          const loop = () => fwLater(() => { randomShell(names[k++ % names.length]); loop(); }, 2600);
+          fwLater(() => randomShell(names[k++]), 400);
+          loop();
+        }
+        else {
+          const loop = () => fwLater(() => { randomShell(fwDemo); loop(); }, 3200);
+          fwLater(() => randomShell(fwDemo), 600);
+          loop();
+        }
+        return;
+      }
+
+      fwLater(() => {
+        randomShell("normal");
+        scheduleNormal();
+        scheduleSalvo();
+        fwLater(() => { groundShow(); scheduleGround(); }, 9000);
+        fwLater(() => {
+          randomShell("heart");
+          specialIndex = 1;
+          scheduleSpecial();
+        }, 2500);
+      }, 1200);
+    }
+
+    function enterSite() {
+      $("enter").classList.add("gone");
+      $("main").classList.add("show");
+      siteEntered = true;
+      FWAudio.init();
+      FWAudio.resume();
+      typeNext();
+      startFireworks();
+      setTimeout(() => { $("enter").hidden = true; }, 900);   // после перехода убираем слой совсем: его анимация больше не нужна
+
+      if (CONFIG.music) {
+        audio.volume = +$("volume").value;
+        audio.play().then(() => { $("playBtn").textContent = "❚❚"; }).catch(() => {});
+      }
+
+    }
+    $("enter").addEventListener("click", enterSite);
+
+    if (!reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const tiltSelector = ".card, .side, .now, .player, .link, .game";
+      let tiltedElement = null;
+
+      function resetTilt(el) {
+        if (!el) return;
+        el.style.setProperty("--tilt-x", "0deg");
+        el.style.setProperty("--tilt-y", "0deg");
+        el.style.setProperty("--shine-x", "50%");
+        el.style.setProperty("--shine-y", "50%");
+      }
+
+      let tiltEvent = null;
+      $("stage").addEventListener("pointermove", event => {
+        const first = !tiltEvent;
+        tiltEvent = event;
+        if (first) requestAnimationFrame(() => { const e = tiltEvent; tiltEvent = null; applyTilt(e); });
+      });
+      function applyTilt(event) {
+        const target = event.target.closest(tiltSelector);
+        if (!target || ! $("stage").contains(target)) {
+          if (tiltedElement) resetTilt(tiltedElement);
+          tiltedElement = null;
+          return;
+        }
+        if (tiltedElement && tiltedElement !== target) resetTilt(tiltedElement);
+        tiltedElement = target;
+
+        const rect = target.getBoundingClientRect();
+        const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+        const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+        const strength = target.matches(".card, .side") ? 7 : 10;
+        target.style.setProperty("--tilt-x", ((.5 - y) * strength).toFixed(2) + "deg");
+        target.style.setProperty("--tilt-y", ((x - .5) * strength).toFixed(2) + "deg");
+        target.style.setProperty("--shine-x", (x * 100).toFixed(1) + "%");
+        target.style.setProperty("--shine-y", (y * 100).toFixed(1) + "%");
+      }
+
+      $("stage").addEventListener("pointerleave", () => {
+        resetTilt(tiltedElement);
+        tiltedElement = null;
+      });
+    }
+
+    function formatHours(hours) {
+      return hours.toLocaleString("ru-RU", { maximumFractionDigits: 1 }) + " ч";
+    }
+
+    function updateNewYearCountdown() {
+      const now = new Date();
+      const newYear = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0, 0);
+      let seconds = Math.max(0, Math.floor((newYear.getTime() - now.getTime()) / 1000));
+      const days = Math.floor(seconds / 86400); seconds %= 86400;
+      const hours = Math.floor(seconds / 3600); seconds %= 3600;
+      const minutes = Math.floor(seconds / 60); seconds %= 60;
+      if (days === 0 && hours === 0 && minutes === 0 && seconds === 0 && siteEntered && !window.__finaleShown) {
+        window.__finaleShown = true;
+        fireworksFinale(45);
+      }
+      $("newYearCountdown").textContent = days + "д " + String(hours).padStart(2, "0") + ":" + String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+    }
+    updateNewYearCountdown();
+    setInterval(updateNewYearCountdown, 1000);
+
+    function updateWrapped(data) {
+      const playtime = data.playtime && typeof data.playtime === "object" ? data.playtime : {};
+      const entries = Object.entries(playtime).map(([id, hours]) => ({ id, hours: Number(hours) || 0 }));
+      const total = entries.reduce((sum, item) => sum + item.hours, 0);
+      $("wrappedTotal").textContent = formatHours(total);
+      $("wrappedTwoWeeks").textContent = data.hours2w != null ? formatHours(Number(data.hours2w)) : "—";
+      $("wrappedGames").textContent = String(entries.filter(item => item.hours > 0).length);
+      const recent = Array.isArray(data.recent) ? data.recent : [];
+      const top = [...recent].sort((a, b) => Number(b.total || b.h || 0) - Number(a.total || a.h || 0))[0];
+      $("wrappedTop").textContent = top ? top.n + " · " + formatHours(Number(top.total || top.h || 0)) : "Нет данных";
+      const list = $("wrappedRecent");
+      list.textContent = "";
+      [...recent].sort((a, b) => Number(playtime[b.id] ?? b.total ?? b.h ?? 0) - Number(playtime[a.id] ?? a.total ?? a.h ?? 0)).slice(0, 5).forEach(game => {
+        const row = document.createElement("div"); row.className = "wrapped-row";
+        const name = document.createElement("span"); name.textContent = game.n || "Игра";
+        const hours = document.createElement("span"); hours.textContent = formatHours(Number(playtime[game.id] ?? game.total ?? game.h ?? 0));
+        row.append(name, hours); list.appendChild(row);
+      });
+    }
+
+    function setHours2w(hours) {
+      $("hours2w").textContent = hours != null ? formatHours(+hours) + " за 2 нед." : "";
+    }
+
+    let renderedGamesKey = null;
+    function buildGames(games) {
+      const key = JSON.stringify(games);
+      if (key === renderedGamesKey) return;
+      renderedGamesKey = key;
+
+      const box = $("games");
+      box.textContent = "";
+      if (!games.length) {
+        const empty = document.createElement("div");
+        empty.className = "activity-empty";
+        empty.textContent = "За последние 2 недели игр нет";
+        box.appendChild(empty);
+        return;
+      }
+
+      games.forEach(game => {
+        const item = document.createElement(game.appId ? "a" : "div");
+        item.className = "game";
+
+        const placeholder = () => {
+          const stub = document.createElement("div");
+          stub.className = "placeholder";
+          return stub;
+        };
+
+        if (game.appId) {
+          item.href = "https://store.steampowered.com/app/" + game.appId;
+          item.target = "_blank";
+          item.rel = "noopener noreferrer";
+
+          const cover = document.createElement("img");
+          cover.alt = game.name + " — обложка";
+          // Five covers only: eager loading avoids lazy-load stalls in collapsed panels.
+          cover.loading = "eager";
+          cover.decoding = "async";
+          cover.referrerPolicy = "no-referrer";
+          const imageUrls = [
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/" + game.appId + "/header.jpg",
+            "https://cdn.akamai.steamstatic.com/steam/apps/" + game.appId + "/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/" + game.appId + "/capsule_616x353.jpg",
+            "https://cdn.akamai.steamstatic.com/steam/apps/" + game.appId + "/capsule_184x69.jpg",
+            "https://cdn.cloudflare.steamstatic.com/steam/apps/" + game.appId + "/capsule_184x69.jpg"
+          ];
+          let imageIndex = 0;
+          cover.onerror = () => {
+            imageIndex++;
+            if (imageIndex < imageUrls.length) cover.src = imageUrls[imageIndex];
+            else cover.replaceWith(placeholder());
+          };
+          cover.src = imageUrls[imageIndex];
+          item.appendChild(cover);
+        } else {
+          item.appendChild(placeholder());
+        }
+
+        const info = document.createElement("div");
+        info.className = "info";
+        const name = document.createElement("span");
+        name.textContent = game.name;
+        const hours = document.createElement("small");
+        hours.textContent = game.hours2w != null ? formatHours(+game.hours2w) + " за 2 нед. · " + formatHours(+(game.totalHours || 0)) + " всего" : (game.totalHours != null ? formatHours(+game.totalHours) + " всего" : "");
+        info.append(name, hours);
+
+        item.appendChild(info);
+        box.appendChild(item);
+        revealOnScroll(item, box);
+      });
+    }
+
+    setHours2w(CONFIG.hours2w);
+    if (CONFIG.favGames.length) buildGames(CONFIG.favGames);
+    else $("arrow").hidden = true;
+
+    let pendingRecentGames = null;
+    $("arrow").onclick = () => {
+      const isOpen = $("stage").classList.toggle("open");
+      $("arrow").setAttribute("aria-expanded", isOpen);
+      if (isOpen && pendingRecentGames) {
+        buildGames(pendingRecentGames);
+        pendingRecentGames = null;
+      }
+    };
+    $("wrappedArrow").onclick = () => {
+      const isOpen = $("stage").classList.toggle("wrapped-open");
+      $("wrappedArrow").setAttribute("aria-expanded", isOpen);
+    };
+
+    const STATUS_TEXT = {
+      online: "В сети", busy: "Не беспокоить", away: "Отошёл", snooze: "Отошёл",
+      trade: "Ищет обмен", play: "Хочет играть", "looking to trade": "Ищет обмен",
+      "looking to play": "Хочет играть", "in-game": "В игре", offline: "Не в сети"
+    };
+    const STATUS_COLOR = {
+      online: "var(--online)", busy: "var(--busy)", away: "var(--away)", snooze: "var(--away)",
+      trade: "var(--online)", play: "var(--online)", offline: "var(--offline)"
+    };
+
+    function showStatus(text, color, game, presence) {
+      $("nowText").textContent = text;
+      $("nowDot").style.background = color;
+      const avatarDot = $("statusDot");
+      const presenceKey = String(presence || "").trim().toLowerCase();
+      const dotColor = ({ online: "var(--online)", busy: "var(--busy)", away: "var(--away)", snooze: "var(--away)", trade: "var(--online)", play: "var(--online)", offline: "var(--offline)" })[presenceKey] || color;
+      avatarDot.style.background = dotColor;
+      avatarDot.classList.toggle("is-away", presenceKey === "away" || presenceKey === "snooze");
+      const presenceLabel = STATUS_TEXT[presenceKey] || (text === "Профиль Steam закрыт" ? "Профиль Steam закрыт" : text === "Компьютер выключен или нет связи" ? "Нет связи" : text);
+      avatarDot.setAttribute("aria-label", presenceLabel);
+      avatarDot.removeAttribute("title");
+      avatarDot.dataset.status = presenceKey || "unknown";
+      $("now").classList.toggle("playing", Boolean(game));
+
+      $("nowLabel").hidden = true;
+      $("nowLabel").textContent = "";
+
+      const cover = $("nowCover");
+      cover.hidden = true;
+      cover.removeAttribute("src");
+      $("nowDot").hidden = true;
+      $("now").hidden = !game;      
+    }
+
+    function renderSteam(data) {
+      updateWrapped(data);
+      const updatedAt = Number(data.updated || 0);
+      const isStale = updatedAt > 0 && Date.now() / 1000 - updatedAt > 660;
+      if (Array.isArray(data.recent)) {
+        const latestRecentGames = data.recent.slice(0, 5).map(g => ({
+          name: g.n, appId: g.id, hours2w: g.h, totalHours: g.total
+        }));
+        $("arrow").hidden = false;
+        if ($("stage").classList.contains("open")) {
+          buildGames(latestRecentGames);
+          pendingRecentGames = null;
+        } else {
+          pendingRecentGames = latestRecentGames;
+        }
+      }
+      if (data.hours2w != null) setHours2w(data.hours2w);
+      if (!CONFIG.avatar && data.avatar) showAvatar(data.avatar);
+
+      if (isStale) {
+        showStatus("Не в сети", "var(--offline)", null, "offline");
+        return;
+      }
+
+      if (data.privacy && data.privacy !== "public") {
+        showStatus("Профиль Steam закрыт", "var(--offline)");
+        return;
+      }
+
+      if (data.game) {
+        showStatus("Играет в " + data.game, "var(--online)", { appId: data.gameId, icon: data.gameIcon }, data.persona || data.state);
+        if (String(data.gameId || "") === "730" && data.gameMap) {
+          const mapName = String(data.gameMap).trim();
+          const isWorkshop = mapName.toLowerCase().includes("workshop");
+          $("nowLabel").textContent = (isWorkshop ? "Пользовательская карта из Мастерской: " : "Карта: ") + mapName;
+          $("nowLabel").hidden = false;
+        }
+        return;
+      }
+
+      const persona = String(data.persona || data.state || "offline").trim().toLowerCase();
+      showStatus(STATUS_TEXT[persona] || "В сети", STATUS_COLOR[persona] || "var(--online)", null, persona);
+    }
+
+    async function fetchSteamJson() {
+      const sources = [
+        new URL("steam.json", location.href),
+        new URL(CONFIG.statusUrl)
+      ];
+      const unique = [...new Map(sources.map(source => [source.origin + source.pathname, source])).values()];
+      const attempts = unique.map(async source => {
+        source.searchParams.set("_", String(Date.now()));
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3500);
+        try {
+          const res = await fetch(source.href, { signal: controller.signal, cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          if (!data || typeof data !== "object") throw new Error("Invalid JSON");
+          const updatedAt = Number(data.updated || 0);
+          if (!updatedAt) throw new Error("Missing update timestamp");
+          return data;
+        } finally {
+          clearTimeout(timer);
+        }
+      });
+      const results = (await Promise.allSettled(attempts))
+        .filter(result => result.status === "fulfilled")
+        .map(result => result.value)
+        .sort((a, b) => Number(b.updated || 0) - Number(a.updated || 0));
+      const newest = results[0] || null;
+      if (newest && Date.now() / 1000 - Number(newest.updated) <= 660) return newest;
+
+      // Если оба снимка устарели, спрашиваем публичный профиль Steam, но не чаще раза в 2 минуты.
+      if (Date.now() >= liveRetryAt) {
+        liveRetryAt = Date.now() + 120000;
+        try {
+          const liveData = await fetchSteamLive();
+          if (liveData) return liveData;
+        } catch (error) {
+          // Keep the newest stored snapshot for activity history.
+        }
+      }
+      return newest;
+    }
+
+    function lastPathPart(url) {
+      return url.replace(/\/$/, "").split("/").pop();
+    }
+
+    function parseSteamXml(xml) {
+      const text = (parent, selector) => {
+        const el = parent.querySelector(selector);
+        return el ? el.textContent.trim() : "";
+      };
+      const number = value => parseFloat(value.replace(/,/g, "")) || 0;
+
+      const now = Date.now() / 1000;
+      const played = [...xml.querySelectorAll("mostPlayedGame")];
+      const game = text(xml, "inGameInfo gameName");
+
+      return {
+        avatar: text(xml, "avatarFull"),
+        persona: game ? "in-game" : text(xml, "onlineState"),
+        privacy: text(xml, "privacyState") || "public",
+        game: game,
+        gameId: game ? lastPathPart(text(xml, "inGameInfo gameLink")) : "",
+        playtime: Object.fromEntries(played.map(g => [lastPathPart(text(g, "gameLink")), number(text(g, "hoursOnRecord"))])),
+        hours2w: Math.round(played.reduce((sum, g) => sum + number(text(g, "hoursPlayed")), 0) * 10) / 10,
+        recent: played.slice(0, 3).map(g => ({
+          id: lastPathPart(text(g, "gameLink")),
+          n: text(g, "gameName"),
+          h: number(text(g, "hoursPlayed")),
+          total: number(text(g, "hoursOnRecord"))
+        })),
+        updated: now
+      };
+    }
+
+    async function fetchSteamLive() {
+      const source = "https://steamcommunity.com/profiles/" + CONFIG.steamId + "/?xml=1";
+      const nonce = Date.now();
+      const proxies = [
+        "https://api.allorigins.win/raw?url=" + encodeURIComponent(source + "&_=" + nonce),
+        "https://corsproxy.io/?" + encodeURIComponent(source + "&_=" + nonce),
+        "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(source + "&_=" + nonce)
+      ];
+
+      // Try providers simultaneously: a slow proxy must not block the others.
+      const attempts = proxies.map(async url => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 4500);
+        try {
+          const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const body = await res.text();
+          const xml = new DOMParser().parseFromString(body, "text/xml");
+          if (!xml.querySelector("steamID") || xml.querySelector("parsererror")) throw new Error("Invalid Steam XML");
+          return parseSteamXml(xml);
+        } finally {
+          clearTimeout(timer);
+        }
+      });
+
+      try {
+        return await Promise.any(attempts);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    let liveRetryAt = 0;
+    let steamLoadInProgress = false;
+    let steamFailures = 0;
+    async function loadSteam() {
+      if (document.hidden || steamLoadInProgress) return;
+      steamLoadInProgress = true;
+
+      try {
+        const data = await fetchSteamJson();
+
+        if (data) {
+          renderSteam(data);
+          steamFailures = 0;
+        } else {
+          steamFailures = Math.min(steamFailures + 1, 3);
+          showStatus("Компьютер выключен или нет связи", "var(--offline)");
+        }
+      } finally {
+        steamLoadInProgress = false;
+      }
+    }
+
+    // Опрос каждые 30 секунд (бот публикует раз в минуту, чаще смысла нет); при ошибках интервал растёт до 2 минут.
+    function scheduleSteam() {
+      setTimeout(async () => {
+        await loadSteam();
+        scheduleSteam();
+      }, Math.min(120000, 30000 * (1 + steamFailures)));
+    }
+    if (CONFIG.steamId) {
+      loadSteam();
+      scheduleSteam();
+    }
+
+    // ====================== Холсты: снег, облака, звёзды, салют ======================
+    const snowCanvas = $("snow");
+    const fxCanvas = $("fx");
+    const snowCtx = snowCanvas.getContext("2d", { alpha: true });
+    const fxCtx = fxCanvas.getContext("2d", { alpha: true });
+
+    const qualityParam = new URLSearchParams(location.search).get("q");   // ?q=0|1|2 — зафиксировать качество (для проверки)
+    let quality = qualityParam !== null ? Math.max(0, Math.min(2, +qualityParam || 0)) : 2;   // 2 — полное, 1 — среднее, 0 — экономное; понижается само при низком FPS
+    let width = innerWidth, height = innerHeight, fxScale = 1, pxPerM = 5;
+
+    function applyCanvasSize() {
+      width = innerWidth;
+      height = innerHeight;
+      const dpr = devicePixelRatio || 1;
+      fxScale = Math.min(dpr, quality >= 2 ? 1.75 : 1);
+      snowCanvas.width = width;                 // фон мягкий, ему не нужна retina-плотность
+      snowCanvas.height = height;
+      fxCanvas.width = Math.round(width * fxScale);
+      fxCanvas.height = Math.round(height * fxScale);
+      fxCtx.setTransform(fxScale, 0, 0, fxScale, 0, 0);
+      pxPerM = Math.max(2.2, Math.min(height / 150, width / 105));   // сколько пикселей в «метре» неба для салюта
+    }
+    let resizeTimer = 0;
+    addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(applyCanvasSize, 120);
+    });
+    applyCanvasSize();
+
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+
+    let windX = 0, windTarget = 0, nextWindChange = 0;
+
+    // ---------- снег: спрайты вместо shadowBlur на каждой снежинке ----------
+    const snowflakes = [];
+    const stars = [];
+    const FLAKE_BUCKETS = 8;
+    const flakeBuckets = Array.from({ length: FLAKE_BUCKETS }, () => []);
+    const flakeSprites = [];
+
+    function makeFlakeSprite(depth) {
+      const radius = (0.3 + depth * 1.15) * (0.62 + depth * 0.18);
+      const glow = depth > 0.62 ? 3.2 : 1.2;
+      const half = Math.ceil(radius + glow * 1.4) + 1;
+      const S = 2;
+      const c = document.createElement("canvas");
+      c.width = c.height = half * 2 * S;
+      const x = c.getContext("2d");
+      x.scale(S, S);
+      const core = depth > 0.55 ? "255,255,255" : "220,238,255";
+      const edge = Math.min(0.97, radius / half);
+      const g = x.createRadialGradient(half, half, 0, half, half, half);
+      g.addColorStop(0, "rgba(" + core + ",1)");
+      g.addColorStop(edge, "rgba(" + core + ",1)");
+      g.addColorStop(edge + (1 - edge) * 0.18, "rgba(220,242,255," + (depth > 0.62 ? ".2" : ".12") + ")");
+      g.addColorStop(1, "rgba(220,242,255,0)");
+      x.fillStyle = g;
+      x.fillRect(0, 0, half * 2, half * 2);
+      return { canvas: c, size: half * 2, half };
+    }
+    for (let b = 0; b < FLAKE_BUCKETS; b++) flakeSprites.push(makeFlakeSprite((b + 0.5) / FLAKE_BUCKETS));
+
+    const flakeCount = innerWidth < 600 ? 95 : 390;
+    for (let i = 0; i < flakeCount; i++) {
+      const depth = Math.random();
+      snowflakes.push({
+        n: i,
+        bucket: Math.min(FLAKE_BUCKETS - 1, Math.floor(depth * FLAKE_BUCKETS)),
+        x: Math.random() * width,
+        y: Math.random() * height,
+        depth,
+        speed: 0.65 + depth * 5.2,
+        drift: (Math.random() - 0.5) * 0.72,
+        vx: (Math.random() - 0.5) * 0.25,
+        phase: Math.random() * Math.PI * 2,
+        wobble: 0.35 + Math.random() * 1.15,
+        sparkle: Math.random() * 0.45
+      });
+    }
+
+    for (let i = 0, starCount = innerWidth < 600 ? 14 : 55; i < starCount; i++) {
+      stars.push({
+        x: Math.random(),
+        y: Math.random() * 0.75,
+        size: Math.random() * 1.6 + 0.4,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 2 + 0.5
+      });
+    }
+
+    function drawStars(time) {
+      snowCtx.fillStyle = "#fff";
+      const limit = quality >= 2 ? stars.length : Math.ceil(stars.length * 0.6);
+      for (let i = 0; i < limit; i++) {
+        const star = stars[i];
+        snowCtx.globalAlpha = 0.25 + 0.5 * Math.abs(Math.sin(time * 0.001 * star.speed + star.phase));
+        snowCtx.fillRect(star.x * width, star.y * height, star.size, star.size);
+      }
+      snowCtx.globalAlpha = 1;
+    }
+
+    function drawSnow(time, step) {
+      const limit = Math.ceil(snowflakes.length * (quality >= 2 ? 1 : quality === 1 ? 0.6 : 0.3));
+      for (let b = 0; b < FLAKE_BUCKETS; b++) flakeBuckets[b].length = 0;
+      for (let i = 0; i < limit; i++) {
+        const f = snowflakes[i];
+        f.phase += (0.012 + f.depth * 0.018) * step;
+        // У каждой снежинки есть инерция: ветер меняет её скорость постепенно, а не позицию мгновенно.
+        const sway = Math.sin(f.phase * f.wobble) * (0.16 + f.depth * 0.42);
+        const broadGust = Math.sin(time * 0.00034 + f.y * 0.0022) * (0.35 + f.depth * 0.85);
+        const fineTurbulence = Math.sin(time * 0.0011 + f.x * 0.012 + f.y * 0.006) * (0.12 + f.depth * 0.24);
+        const targetVx = windX * (0.42 + f.depth * 1.05) + f.drift * 0.22 + sway + broadGust + fineTurbulence;
+        f.vx += (targetVx - f.vx) * Math.min(1, (0.035 + f.depth * 0.035) * step);
+        const fallSpeed = f.speed * (0.78 + 0.22 * Math.sin(f.phase * 0.65 + f.sparkle));
+        f.y += fallSpeed * step;
+        f.x += f.vx * step;
+        if (f.y > height + 18) {
+          f.y = -12 - Math.random() * 36;
+          f.x = Math.random() * width;
+          f.drift = (Math.random() - 0.5) * 0.65;
+        }
+        if (f.x > width + 18) f.x = -14;
+        if (f.x < -18) f.x = width + 14;
+        flakeBuckets[f.bucket].push(f);
+      }
+      for (let b = 0; b < FLAKE_BUCKETS; b++) {
+        const list = flakeBuckets[b];
+        if (!list.length) continue;
+        const spr = flakeSprites[b];
+        snowCtx.globalAlpha = 0.28 + (b + 0.5) / FLAKE_BUCKETS * 0.55;
+        for (let i = 0; i < list.length; i++) {
+          snowCtx.drawImage(spr.canvas, list[i].x - spr.half, list[i].y - spr.half, spr.size, spr.size);
+        }
+      }
+      snowCtx.globalAlpha = 1;
+    }
+
+    // ---------- облака: текстуры считаются порциями, страница не замирает при загрузке ----------
+    // Форма: «кучевые» купола + искажение координат (пышные, неровные края). Свет: считается по перепаду плотности,
+    // поэтому края, обращённые к луне, серебристые, а толстая середина и низ тёмные. Облака лежат в три слоя
+    // (далёкие мелкие и медленные, ближние крупные), плюс одно тонкое перистое. Вспышки салюта подсвечивают ближние облака.
+    const CLOUD_W = 768, CLOUD_H = 300;     // хранится в уменьшенном размере, рисуется растянутым (облака и так мягкие)
+    const CLOUD_VW = 1024, CLOUD_VH = 400;  // «виртуальный» размер, в котором заданы формулы формы облака
+    const CLOUD_LIGHT = [0.55, -0.83];      // откуда падает свет (сверху справа, где луна)
+    const cloudSprites = [];
+    const clouds = [];
+
+    function* cloudSpriteJob(seed, index, wispy) {
+      const canvas = document.createElement("canvas");
+      canvas.width = CLOUD_W;
+      canvas.height = CLOUD_H;
+      const ctx = canvas.getContext("2d");
+      let state = (seed * 9301 + 49297) >>> 0;
+      const random = () => {
+        state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+        return state / 4294967296;
+      };
+      const smooth = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+      const fields = [256, 128, 64, 32, 16, 8, 4].map(cell => {
+        const cols = Math.ceil(CLOUD_VW / cell) + 3, rows = Math.ceil(CLOUD_VH / cell) + 3;
+        const values = new Float32Array(cols * rows);
+        for (let i = 0; i < values.length; i++) values[i] = random();
+        return { cell, cols, rows, values };
+      });
+      const noise = (x, y, f) => {
+        x = Math.max(0, Math.min(CLOUD_VW, x)); y = Math.max(0, Math.min(CLOUD_VH, y));   // за краем берём крайнее значение
+        const gx = x / f.cell, gy = y / f.cell, ix = Math.floor(gx), iy = Math.floor(gy);
+        const tx = smooth(gx - ix), ty = smooth(gy - iy);
+        const at = (a, b) => f.values[b * f.cols + a];
+        const a = at(ix, iy) * (1 - tx) + at(ix + 1, iy) * tx;
+        const b = at(ix, iy + 1) * (1 - tx) + at(ix + 1, iy + 1) * tx;
+        return a * (1 - ty) + b * ty;
+      };
+      const W = CLOUD_W, H = CLOUD_H, N = W * H, k = CLOUD_VW / CLOUD_W;
+      const D = new Float32Array(N);        // «толщина» облака
+      const fine = new Float32Array(N);     // мелкая неровность, чтобы свет не был гладким
+
+      const field = new Float32Array(N);    // сумма мягких пятен: она же служит «высотой» для света
+      const splat = (cx, cy, sx, sy, amp) => {
+        const x0 = Math.max(0, Math.floor(cx - sx * 3)), x1 = Math.min(W - 1, Math.ceil(cx + sx * 3));
+        const y0 = Math.max(0, Math.floor(cy - sy * 3)), y1 = Math.min(H - 1, Math.ceil(cy + sy * 3));
+        for (let y = y0; y <= y1; y++) {
+          const dy = (y - cy) / sy;
+          for (let x = x0; x <= x1; x++) {
+            const dx = (x - cx) / sx;
+            field[y * W + x] += amp * Math.exp(-(dx * dx + dy * dy));
+          }
+        }
+      };
+
+      if (wispy) {
+        // тонкая перистая дымка: много длинных тонких пятен в полосе по центру
+        for (let i = 0; i < 46; i++) splat(W * (.12 + random() * .76), H * (.25 + random() * .5), 50 + random() * 120, 9 + random() * 14, .22 + random() * .25);
+        yield;
+        for (let py = 0; py < H; py++) {
+          const u0 = 0;
+          for (let px = 0; px < W; px++) {
+            const i = py * W + px, g = field[i];
+            if (g < .02) continue;
+            const x0 = px * k, y0 = py * k, u = px / W;
+            const n3 = noise(x0, y0, fields[3]), n4 = noise(x0, y0, fields[4]), n5 = noise(x0, y0, fields[5]);
+            const ero = (n3 - .5) * .55 + (n4 - .5) * .35 + (n5 - .5) * .2;
+            const edge = smooth(u / .16) * smooth((1 - u) / .16);
+            D[i] = smooth((1 - Math.exp(-g * 1.3) + ero - .22) / .42) * edge * .55;
+            fine[i] = (n4 - .5) * .6 + (n5 - .5) * .3;
+          }
+          if ((py & 7) === 7) yield;
+        }
+      } else {
+        // 1) купол из мягких пятен: на нижней линии широкие, сверху — круглые «клубы»
+        const baseY = H * (.78 + random() * .04);
+        const domes = Array.from({ length: 3 + Math.floor(random() * 3) }, () => ({ x: W * (.22 + random() * .56), w: W * (.12 + random() * .16), h: H * (.20 + random() * .17) }));
+        for (let i = 0; i < 9; i++) splat(W * (.1 + i * .1) + (random() - .5) * 30, baseY - random() * 14, 46 + random() * 38, 15 + random() * 10, .9);
+        yield;
+        for (const d of domes) {
+          const blobs = 5 + Math.floor(random() * 4);
+          for (let i = 0; i < blobs; i++) {
+            const a = random() * 6.28, r = Math.sqrt(random());
+            const cx = d.x + Math.cos(a) * d.w * .9 * r, hh = d.h * (1 - Math.pow((cx - d.x) / d.w, 2) * .5);
+            const cy = baseY - Math.max(6, hh * (.25 + random() * .75));
+            const sz = 18 + random() * 22 + d.w * .1;
+            splat(cx, cy, sz, sz * (.82 + random() * .3), .65 + random() * .4);
+          }
+          yield;
+        }
+        for (let i = 0; i < 14; i++) splat(W * (.08 + random() * .84), baseY - random() * H * .22, 12 + random() * 14, 10 + random() * 12, .4);
+        yield;
+        // 2) неровные кудрявые края: шум сдвигает порог
+        for (let py = 0; py < H; py++) {
+          const v = py / H;
+          for (let px = 0; px < W; px++) {
+            const i = py * W + px, x0 = px * k, y0 = py * k;
+            const g = field[i];
+            if (g < .02) continue;
+            const base = 1 - Math.exp(-g * 1.5);
+            const n2 = noise(x0, y0, fields[2]), n3 = noise(x0, y0, fields[3]), n4 = noise(x0, y0, fields[4]), n5 = noise(x0, y0, fields[5]), n6 = noise(x0, y0, fields[6]);
+            const ero = (n2 - .5) * .42 + (n3 - .5) * .30 + ((n4 - .5) * .22 + (n5 - .5) * .15 + (n6 - .5) * .08) * (1.2 - base);
+            const bottom = smooth((baseY + 12 + (n3 - .5) * 16 - py) / 22);       // почти плоское основание
+            D[i] = smooth((base + ero - .34) / .34) * bottom * smooth(px / (W * .1)) * smooth((W - 1 - px) / (W * .1));   // плавно сходит на нет у краёв картинки
+            fine[i] = (n4 - .5) * .6 + (n5 - .5) * .3 + (n6 - .5) * .15;
+          }
+          if ((py & 7) === 7) yield;
+        }
+      }
+
+      // проход 3: объём и свет. Сглаженная плотность — это «высота», свет считается по её наклону.
+      const blur = (src, r) => {
+        const tmp = new Float32Array(N), out = new Float32Array(N), inv = 1 / (2 * r + 1);
+        for (let y = 0; y < H; y++) {
+          let sum = 0;
+          for (let x = -r; x <= r; x++) sum += src[y * W + Math.max(0, Math.min(W - 1, x))];
+          for (let x = 0; x < W; x++) {
+            tmp[y * W + x] = sum * inv;
+            sum += src[y * W + Math.min(W - 1, x + r + 1)] - src[y * W + Math.max(0, x - r)];
+          }
+        }
+        for (let x = 0; x < W; x++) {
+          let sum = 0;
+          for (let y = -r; y <= r; y++) sum += tmp[Math.max(0, Math.min(H - 1, y)) * W + x];
+          for (let y = 0; y < H; y++) {
+            out[y * W + x] = sum * inv;
+            sum += tmp[Math.min(H - 1, y + r + 1) * W + x] - tmp[Math.max(0, y - r) * W + x];
+          }
+        }
+        return out;
+      };
+      let hgt = blur(field, wispy ? 8 : 5);
+      yield;
+      const image = ctx.createImageData(W, H);
+      const Lx = .52, Ly = -.62, Lz = .6, Ll = Math.hypot(Lx, Ly, Lz), lx = Lx / Ll, ly = Ly / Ll, lz = Lz / Ll;
+      const SL = wispy ? 30 : 64;       // насколько рельефным считаем облако
+      for (let py = 1; py < H - 1; py++) {
+        const v = py / H;
+        for (let px = 1; px < W - 1; px++) {
+          const i = py * W + px, a = D[i];
+          if (a < .008) continue;
+          const gx = (hgt[i + 1] - hgt[i - 1]) * .5 * SL, gy = (hgt[i + W] - hgt[i - W]) * .5 * SL;
+          const nl = 1 / Math.hypot(gx, gy, 1);
+          const nx = -gx * nl, ny = -gy * nl, nz = nl;
+          const diff = Math.max(0, nx * lx + ny * ly + nz * lz);                          // освещённость поверхности
+          const thick = smooth((hgt[i] - .7) / .9) * (.4 + .6 * v);                      // толстая середина и низ темнее
+          const rim = Math.max(0, nx * lx + ny * ly) * (1 - a) * .9;                      // серебристая кайма со стороны луны
+          let s = .36 + diff * .56 - thick * (wispy ? .06 : .16) - (wispy ? 0 : smooth((v - .55) / .3) * .10) + rim * .5 + fine[i] * .14 + (wispy ? .12 : 0);
+          s = Math.max(.30, Math.min(1.2, s));
+          const j = i * 4;
+          image.data[j] = Math.min(255, 168 * s + 8 * (1 - s));
+          image.data[j + 1] = Math.min(255, 186 * s + 8 * (1 - s));
+          image.data[j + 2] = Math.min(255, 222 * s + 18 * (1 - s));
+          image.data[j + 3] = Math.round(Math.min(1, a) * 232);
+        }
+        if ((py & 15) === 15) yield;
+      }
+      const layer = document.createElement("canvas");
+      layer.width = W;
+      layer.height = H;
+      layer.getContext("2d").putImageData(image, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.filter = wispy ? "blur(3px)" : "blur(1.4px)";
+      ctx.drawImage(layer, 0, 0);
+      ctx.filter = "none";
+      cloudSprites[index] = canvas;
+    }
+
+    function runJobs(jobs) {
+      const tick = () => {
+        const t0 = performance.now();
+        while (jobs.length && performance.now() - t0 < 5) {
+          if (jobs[0].next().done) jobs.shift();
+        }
+        if (jobs.length) setTimeout(tick, 0);
+      };
+      tick();
+    }
+
+    // слои: [число, масштаб, скорость, прозрачность, высота (доля экрана), минимальное качество]
+    const cloudJobs = [];
+    for (let i = 0; i < 4; i++) cloudJobs.push(cloudSpriteJob(i + 1, i, false));
+    cloudJobs.push(cloudSpriteJob(11, 4, true));
+    const cloudPlan = [
+      { sprite: 4, scale: [1.7, 2.3], speed: [.05, .09], alpha: [.22, .32], y: [.12, .36], q: 1 },     // перистая дымка
+      { sprite: -1, scale: [.5, .85], speed: [.05, .11], alpha: [.30, .42], y: [.06, .24], q: 0 },     // далёкие
+      { sprite: -1, scale: [.5, .85], speed: [.05, .11], alpha: [.30, .42], y: [.22, .40], q: 1 },
+      { sprite: -1, scale: [.5, .85], speed: [.05, .11], alpha: [.30, .42], y: [.12, .38], q: 2 },
+      { sprite: -1, scale: [.9, 1.25], speed: [.14, .24], alpha: [.48, .60], y: [.25, .45], q: 0 },    // средние
+      { sprite: -1, scale: [.9, 1.25], speed: [.14, .24], alpha: [.48, .60], y: [.42, .62], q: 2 },
+      { sprite: -1, scale: [1.35, 1.9], speed: [.28, .42], alpha: [.55, .70], y: [.52, .70], q: 0 },   // ближние, низкие и крупные
+      { sprite: -1, scale: [1.35, 1.9], speed: [.28, .42], alpha: [.55, .70], y: [.64, .84], q: 1 }
+    ];
+    {
+      let pick = 0;
+      for (const p of cloudPlan) {
+        const sp = p.sprite >= 0 ? p.sprite : (pick++ % 4);
+        const r = (lo, hi) => lo + Math.random() * (hi - lo);
+        clouds.push({
+          x: Math.random() * width,
+          y: height * r(p.y[0], p.y[1]),
+          scale: r(p.scale[0], p.scale[1]),
+          speed: r(p.speed[0], p.speed[1]),
+          alpha: r(p.alpha[0], p.alpha[1]),
+          q: p.q,
+          wispy: p.sprite === 4,
+          shown: 0,
+          morphFrom: sp,
+          morphTo: p.sprite === 4 ? sp : (sp + 1 + Math.floor(Math.random() * 3)) % 4,
+          morphStart: performance.now() + 3500 + Math.random() * 9000,
+          morphDuration: 14000 + Math.random() * 12000
+        });
+      }
+    }
+    runJobs(cloudJobs);
+
+    const cloudScratch = document.createElement("canvas");     // сюда рисуется облако, которое подсвечивает вспышка салюта
+    cloudScratch.width = CLOUD_W;
+    cloudScratch.height = CLOUD_H;
+    const scratchCtx = cloudScratch.getContext("2d");
+
+    function drawClouds(step, dt) {
+      const now = performance.now();
+      snowCtx.save();
+      snowCtx.globalCompositeOperation = "screen";
+      for (let c = 0; c < clouds.length; c++) {
+        const cloud = clouds[c];
+        if (cloud.q > quality) continue;
+        const from = cloudSprites[cloud.morphFrom];
+        if (!from) continue;                                    // текстура ещё считается
+        cloud.shown = Math.min(1, cloud.shown + dt / 1.6);      // плавное появление
+        cloud.x += cloud.speed * step;
+        const cloudWidth = 760 * cloud.scale;
+        const cloudHeight = 297 * cloud.scale;
+        if (cloud.x > width + cloudWidth) cloud.x = -cloudWidth;
+        if (cloud.x + cloudWidth < 0 || cloud.y > height) continue;
+
+        // какие текстуры и с какой прозрачностью
+        let aFrom = 1, to = null, aTo = 0;
+        const next = quality >= 2 && !cloud.wispy ? cloudSprites[cloud.morphTo] : null;
+        if (next && now >= cloud.morphStart) {
+          let progress = (now - cloud.morphStart) / cloud.morphDuration;
+          if (progress >= 1) {
+            cloud.morphFrom = cloud.morphTo;
+            let nextShape = Math.floor(Math.random() * 3);
+            if (nextShape >= cloud.morphFrom) nextShape++;
+            cloud.morphTo = nextShape % 4;
+            cloud.morphStart = now;
+            cloud.morphDuration = 14000 + Math.random() * 12000;
+            progress = 0;
+          }
+          const blend = progress * progress * (3 - 2 * progress);
+          aFrom = 1 - blend; aTo = blend; to = next;
+        }
+        const base = cloud.alpha * cloud.shown;
+
+        // вспышка салюта рядом: красим облако её цветом
+        let boost = 0;
+        if (quality >= 1 && fwFlashes.length && !cloud.wispy) {
+          const cx = cloud.x + cloudWidth / 2, cy = cloud.y + cloudHeight / 2;
+          const reach = cloudWidth * 0.7;
+          for (const f of fwFlashes) {
+            const t = f.age / f.life, dist = Math.hypot(f.x - cx, (f.y - cy) * 1.4);
+            boost += (1 - t) * (1 - t) * Math.max(0, 1 - dist / (reach + f.r * 3));
+          }
+        }
+        if (boost > 0.04) {
+          const sc = scratchCtx;
+          sc.globalCompositeOperation = "source-over";
+          sc.clearRect(0, 0, CLOUD_W, CLOUD_H);
+          sc.globalAlpha = aFrom; sc.drawImage(from, 0, 0);
+          if (to) { sc.globalAlpha = aTo; sc.drawImage(to, 0, 0); }
+          sc.globalCompositeOperation = "source-atop";
+          for (const f of fwFlashes) {
+            const t = f.age / f.life, str = (1 - t) * (1 - t);
+            const sx = (f.x - cloud.x) / cloudWidth * CLOUD_W, sy = (f.y - cloud.y) / cloudHeight * CLOUD_H;
+            const rr = Math.max(70, f.r * 3.2 / cloudWidth * CLOUD_W);
+            if (sx < -rr || sx > CLOUD_W + rr || sy < -rr || sy > CLOUD_H + rr) continue;
+            sc.globalAlpha = Math.min(0.85, str * 1.4);
+            sc.drawImage(fwGlow[f.c], sx - rr, sy - rr, rr * 2, rr * 2);
+          }
+          sc.globalAlpha = 1;
+          sc.globalCompositeOperation = "source-over";
+          snowCtx.globalAlpha = Math.min(1, base * (1 + Math.min(boost, 1) * 0.6));
+          snowCtx.drawImage(cloudScratch, cloud.x, cloud.y, cloudWidth, cloudHeight);
+        } else {
+          snowCtx.globalAlpha = base * aFrom;
+          snowCtx.drawImage(from, cloud.x, cloud.y, cloudWidth, cloudHeight);
+          if (to) {
+            snowCtx.globalAlpha = base * aTo;
+            snowCtx.drawImage(to, cloud.x, cloud.y, cloudWidth, cloudHeight);
+          }
+        }
+      }
+      snowCtx.restore();
+    }
+
+    // ====================== Салют ======================
+    // Физика как у настоящих фейерверков:
+    //  • снаряд вылетает из мортиры и замедляется до верхней точки, там и срабатывает;
+    //  • «звёздочки» разлетаются шаром (поэтому у края круг плотнее), их тормозит воздух (экспонента),
+    //    потом они падают под гравитацией и сносятся ветром;
+    //  • звезда горит белым, потом цветом, потом остывает до тёмных углей;
+    //  • след — это послесвечение (длинная выдержка), а не нарисованные линии;
+    //  • вспышка подсвечивает небо, после разрыва остаётся дым, звук приходит с задержкой.
+    const FW_RGB = [
+      [255, 196, 92],   // 0 золото
+      [255, 56, 40],    // 1 красный
+      [255, 132, 40],   // 2 оранжевый
+      [72, 255, 124],   // 3 зелёный
+      [70, 130, 255],   // 4 синий
+      [188, 98, 255],   // 5 фиолетовый
+      [255, 96, 174],   // 6 розовый
+      [70, 232, 255],   // 7 голубой
+      [255, 250, 240],  // 8 белый
+      [196, 255, 72],   // 9 лайм
+      [255, 64, 220],   // 10 маджента
+      [40, 255, 200]    // 11 бирюзовый
+    ];
+    const C_GOLD = 0, C_RED = 1, C_ORANGE = 2, C_GREEN = 3, C_BLUE = 4, C_VIOLET = 5, C_PINK = 6, C_CYAN = 7, C_WHITE = 8,
+          C_LIME = 9, C_MAGENTA = 10, C_TEAL = 11;
+    const FW_ST = 20;
+    const FW_WARM = new Set([0, 1, 2, 8]);
+
+    // Таблица цветов по стадиям жизни звезды: белый жар -> цвет -> остывание -> угасание.
+    const FW_LUT = FW_RGB.map((rgb, ci) => {
+      const ember = FW_WARM.has(ci) ? [255, 104, 36] : rgb.map(v => v * 0.5);
+      const list = [];
+      for (let s = 0; s < FW_ST; s++) {
+        const u = (s + 0.5) / FW_ST;
+        const heat = clamp01(1 - u / 0.09);
+        const cool = Math.pow(clamp01((u - 0.55) / 0.45), 1.2);
+        const mix = (a, b, t) => a + (b - a) * t;
+        let r = mix(rgb[0], ember[0], cool), g = mix(rgb[1], ember[1], cool), b = mix(rgb[2], ember[2], cool);
+        r = mix(r, 255, heat); g = mix(g, 250, heat); b = mix(b, 235, heat);
+        const alpha = (u < 0.55 ? 1 : 1 - Math.pow((u - 0.55) / 0.45, 1.6)) * 0.96;
+        list.push("rgba(" + Math.round(r) + "," + Math.round(g) + "," + Math.round(b) + "," + alpha.toFixed(3) + ")");
+      }
+      return list;
+    });
+
+    function makeGlowSprite(rgb, size = 128) {
+      const c = document.createElement("canvas");
+      c.width = c.height = size;
+      const x = c.getContext("2d");
+      const g = x.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+      const col = rgb.join(",");
+      g.addColorStop(0, "rgba(255,252,240,.95)");
+      g.addColorStop(0.16, "rgba(" + col + ",.55)");
+      g.addColorStop(0.45, "rgba(" + col + ",.14)");
+      g.addColorStop(1, "rgba(" + col + ",0)");
+      x.fillStyle = g;
+      x.fillRect(0, 0, size, size);
+      return c;
+    }
+    const fwGlow = FW_RGB.map(rgb => makeGlowSprite(rgb));
+    const smokeSprite = (() => {
+      const c = document.createElement("canvas");
+      c.width = c.height = 96;
+      const x = c.getContext("2d");
+      const g = x.createRadialGradient(48, 48, 0, 48, 48, 48);
+      g.addColorStop(0, "rgba(150,160,190,1)");
+      g.addColorStop(0.55, "rgba(140,150,180,.45)");
+      g.addColorStop(1, "rgba(130,140,170,0)");
+      x.fillStyle = g;
+      x.fillRect(0, 0, 96, 96);
+      return c;
+    })();
+
+    const fwParticles = [];
+    const fwPool = [];
+    const fwRockets = [];
+    const fwFlashes = [];
+    const fwSmoke = [];
+    const fwEmitters = [];   // фонтаны и колёса: источники искр, которые работают несколько секунд
+    const fwBuckets = Array.from({ length: FW_RGB.length * FW_ST * 2 }, () => []);
+    const fwUsed = [];
+    let fwWasActive = false;
+
+    const fwBudget = () => (innerWidth < 600 ? 900 : 2600) * (quality >= 2 ? 1 : quality === 1 ? 0.55 : 0.3);
+
+    // Параметры новой частицы (один общий объект, чтобы не плодить мусор).
+    const EP = { k: 1.5, g: 0, life: 2, c0: 0, c1: -1, change: 0.5, thin: 0, shed: 0, strobe: 0, crackle: 0, split: 0, splitAt: 0.5 };
+    function resetEP() {
+      EP.k = 1.5; EP.g = 0; EP.life = 2; EP.c0 = 0; EP.c1 = -1; EP.change = 0.5;
+      EP.thin = 0; EP.shed = 0; EP.strobe = 0; EP.crackle = 0; EP.split = 0; EP.splitAt = 0.5;
+    }
+
+    function emit(x, y, vx, vy) {
+      if (fwParticles.length >= fwBudget()) return;
+      const p = fwPool.pop() || {};
+      p.x = x; p.y = y; p.px = x; p.py = y; p.vx = vx; p.vy = vy;
+      p.k = EP.k; p.g = EP.g; p.age = 0; p.life = EP.life;
+      p.c0 = EP.c0; p.c1 = EP.c1; p.change = EP.change; p.thin = EP.thin;
+      p.shed = EP.shed; p.shedAcc = Math.random();
+      p.strobe = EP.strobe; p.phase = Math.random() * 6.2832;
+      p.crackle = EP.crackle; p.split = EP.split; p.splitAt = EP.splitAt;
+      fwParticles.push(p);
+    }
+
+    function pickWeighted(table) {
+      let total = 0;
+      for (const key in table) total += table[key];
+      let r = Math.random() * total;
+      for (const key in table) {
+        r -= table[key];
+        if (r <= 0) return key;
+      }
+      return Object.keys(table)[0];
+    }
+
+    const MAIN_COLORS = [C_GOLD, C_GOLD, C_RED, C_RED, C_GREEN, C_BLUE, C_VIOLET, C_PINK, C_CYAN, C_WHITE, C_ORANGE, C_LIME, C_MAGENTA, C_TEAL];
+    function randomPalette() {
+      const c0 = MAIN_COLORS[Math.floor(Math.random() * MAIN_COLORS.length)];
+      let c1 = c0;
+      while (c1 === c0) c1 = MAIN_COLORS[Math.floor(Math.random() * MAIN_COLORS.length)];
+      const r = Math.random();
+      return { c0, c1, mode: r < 0.55 ? "mono" : r < 0.8 ? "change" : "layers" };
+    }
+    const goldPalette = () => {
+      const r = Math.random();
+      return { c0: r < 0.72 ? C_GOLD : r < 0.88 ? C_ORANGE : C_WHITE, c1: C_RED, mode: "mono" };
+    };
+
+    // Форма «плоских» разрывов (сердце, звезда, кольцо, спираль): возвращает направление скорости.
+    const STAR_PTS = (() => {
+      const pts = [];
+      for (let i = 0; i < 10; i++) {
+        const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 0.42 : 1;
+        pts.push([Math.cos(a) * r, Math.sin(a) * r]);
+      }
+      return pts;
+    })();
+    const polyLen = (pts) => { const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return L; };
+    const polyAt = (pts, L, t) => {
+      const d = (t % 1) * L[L.length - 1];
+      let i = 1;
+      while (i < L.length - 1 && L[i] < d) i++;
+      const f = (d - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]);
+      return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f];
+    };
+    const TREE_PTS = [[0, -1], [-0.42, -0.4], [-0.2, -0.4], [-0.62, 0.15], [-0.3, 0.15], [-0.85, 0.72], [-0.13, 0.72], [-0.13, 1],
+      [0.13, 1], [0.13, 0.72], [0.85, 0.72], [0.3, 0.15], [0.62, 0.15], [0.2, -0.4], [0.42, -0.4], [0, -1]];
+    const TREE_L = polyLen(TREE_PTS);
+    const SHAPES = {
+      snowflake(t, ctx, i) {
+        const arm = i % 6, j = Math.floor(i / 6), per = Math.max(12, Math.floor(ctx.n / 6));
+        const a = arm * Math.PI / 3 - Math.PI / 2, m = per - 8;
+        if (j < m) { const r = (j + 1) / m; return [Math.cos(a) * r, Math.sin(a) * r]; }
+        const b = (j - m) % 8, base = (b >> 2) & 1 ? 0.75 : 0.45, side = b & 1 ? 1 : -1, k = ((b >> 1) & 1) + 1, len = base < 0.5 ? 0.2 : 0.14;
+        const ba = a + side * Math.PI / 3;
+        return [Math.cos(a) * base + Math.cos(ba) * len * k, Math.sin(a) * base + Math.sin(ba) * len * k];
+      },
+      tree(t) { return polyAt(TREE_PTS, TREE_L, t); },
+      flower(t) {
+        const th = t * Math.PI * 4, r = Math.cos(2.5 * th);
+        return [r * Math.cos(th - Math.PI / 2), r * Math.sin(th - Math.PI / 2)];
+      },
+      butterfly(t) {
+        const a = t * Math.PI * 12;
+        const e = Math.exp(Math.cos(a)) - 2 * Math.cos(4 * a) - Math.pow(Math.sin(a / 12), 5);
+        return [Math.sin(a) * e / 3.4, -Math.cos(a) * e / 3.4];
+      },
+      heart(t) {
+        const a = t * Math.PI * 2;
+        const hx = 16 * Math.pow(Math.sin(a), 3);
+        const hy = 13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a);
+        return [hx / 17, -(hy + 2.5) / 17];
+      },
+      star(t) {
+        const seg = t * 10, i = Math.floor(seg) % 10, f = seg - Math.floor(seg);
+        const a = STAR_PTS[i], b = STAR_PTS[(i + 1) % 10];
+        return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+      },
+      ring(t, ctx) {
+        const a = t * Math.PI * 2;
+        const x = Math.cos(a), y = Math.sin(a) * ctx.squash;
+        return [x * ctx.cos - y * ctx.sin, x * ctx.sin + y * ctx.cos];
+      },
+      spiral(t, ctx, i) {
+        const arm = i % 2, tt = Math.floor(i / 2) / (ctx.n / 2);
+        const a = arm * Math.PI + tt * Math.PI * 3.4 + ctx.rot;
+        const r = 0.16 + 0.84 * tt;
+        return [Math.cos(a) * r, Math.sin(a) * r];
+      }
+    };
+
+    // n — число звёзд, v — скорость разлёта (м/с), k — торможение воздухом (1/с),
+    // life — время горения (с), gm — доля земной гравитации, tail — искры хвоста в секунду.
+    const SHELL_DEFS = {
+      peony:         { n: 150, v: 56, k: 1.55, life: [1.7, 2.3], gm: 0.55, tail: 0 },
+      chrysanthemum: { n: 130, v: 52, k: 1.30, life: [2.4, 3.0], gm: 0.60, tail: 7 },
+      willow:        { n: 80,  v: 44, k: 0.95, life: [4.4, 5.4], gm: 0.95, tail: 9, gold: true },
+      palm:          { n: 11,  v: 62, k: 1.05, life: [3.2, 3.8], gm: 0.80, tail: 40, arms: true, gold: true },
+      crossette:     { n: 30,  v: 50, k: 1.35, life: [1.5, 1.7], gm: 0.50, tail: 0, split: true },
+      strobe:        { n: 120, v: 46, k: 1.20, life: [2.6, 3.4], gm: 0.50, tail: 0, strobe: true },
+      heart:         { n: 92,  v: 50, k: 1.50, life: [2.2, 2.7], gm: 0.22, tail: 0, shape: "heart", colors: [C_PINK, C_RED] },
+      star:          { n: 100, v: 52, k: 1.50, life: [2.2, 2.7], gm: 0.22, tail: 0, shape: "star", colors: [C_GOLD, C_WHITE] },
+      ring:          { n: 64,  v: 54, k: 1.55, life: [1.9, 2.4], gm: 0.30, tail: 0, shape: "ring", colors: [C_CYAN, C_BLUE, C_GREEN] },
+      spiral:        { n: 90,  v: 52, k: 1.50, life: [2.2, 2.7], gm: 0.22, tail: 0, shape: "spiral", colors: [C_VIOLET, C_PINK] },
+      // новые виды
+      kamuro:        { n: 170, v: 50, k: 0.85, life: [5.2, 6.2], gm: 1.00, tail: 16, gold: true, crackleAll: 0.22 },      // «золотой дождь»: тяжёлые золотые нити
+      comet:         { n: 26,  v: 44, k: 0.55, life: [2.6, 3.4], gm: 0.55, tail: 46, gold: true },                       // кометы с длинными хвостами
+      pistil:        { n: 150, v: 54, k: 1.50, life: [1.9, 2.4], gm: 0.55, tail: 0, layers: true },                      // пион с цветным ядром
+      dragon:        { n: 120, v: 48, k: 1.25, life: [2.0, 2.6], gm: 0.60, tail: 0, gold: true, crackleAll: 1 },         // «яйца дракона»: трескучие вспышки
+      bouquet:       { n: 8,   v: 40, k: 1.10, life: [1.3, 1.5], gm: 0.35, tail: 10, arms: true, mini: true },           // шар разлетается на 8 мини-салютов
+      saturn:        { n: 90,  v: 33, k: 1.50, life: [2.0, 2.5], gm: 0.35, tail: 0, ring: { n: 54, v: 56 } },            // шар с кольцом
+      snowflake:     { n: 108, v: 50, k: 1.50, life: [2.4, 3.0], gm: 0.20, tail: 0, shape: "snowflake", colors: [C_WHITE, C_CYAN] },
+      tree:          { n: 120, v: 50, k: 1.50, life: [2.4, 3.0], gm: 0.20, tail: 0, shape: "tree", colors: [C_GREEN, C_LIME] },
+      flower:        { n: 120, v: 52, k: 1.50, life: [2.3, 2.8], gm: 0.20, tail: 0, shape: "flower", colors: [C_PINK, C_MAGENTA, C_VIOLET] },
+      butterfly:     { n: 150, v: 52, k: 1.50, life: [2.3, 2.8], gm: 0.20, tail: 0, shape: "butterfly", colors: [C_CYAN, C_TEAL, C_MAGENTA] }
+    };
+    const NORMAL_KINDS = { peony: 16, chrysanthemum: 17, willow: 9, palm: 6, crossette: 9, strobe: 6, ring: 7,
+                           kamuro: 7, comet: 6, pistil: 9, dragon: 6, bouquet: 8, saturn: 7 };
+    const GROUND_KINDS = ["fountain", "wheel"];
+
+    function burst(x, y, style) {
+      const kind = SHELL_DEFS[style] ? style : style === "special" ? SPECIAL_SHAPES[Math.floor(Math.random() * SPECIAL_SHAPES.length)] : pickWeighted(NORMAL_KINDS);
+      const def = SHELL_DEFS[kind];
+      const mobile = innerWidth < 600;
+      const qn = (quality >= 2 ? 1 : quality === 1 ? 0.75 : 0.5) * (mobile ? 0.7 : 1);
+      const n = def.arms ? def.n : Math.max(10, Math.round(def.n * qn));
+      const v0 = def.v * pxPerM;
+      const g = 9.8 * pxPerM * def.gm;
+      const radius = (def.ring ? def.ring.v * pxPerM : v0) / def.k;
+
+      let pal;
+      if (def.colors) pal = { c0: def.colors[Math.floor(Math.random() * def.colors.length)], c1: -1, mode: "mono" };
+      else if (def.gold) pal = goldPalette();
+      else if (def.strobe) pal = { c0: C_WHITE, c1: -1, mode: "mono" };
+      else pal = randomPalette();
+      if (def.layers) pal.mode = "layers";
+      if (def.ring) { pal.mode = "mono"; if (pal.c1 === pal.c0) pal.c1 = C_WHITE; }
+      const shapeCtx = { n, squash: rand(0.22, 0.9), cos: 0, sin: 0, rot: Math.random() * 6.28 };
+      const phi = rand(-0.5, 0.5) + (Math.random() < 0.5 ? 0 : Math.PI / 2);
+      shapeCtx.cos = Math.cos(phi); shapeCtx.sin = Math.sin(phi);
+      if (kind === "ring" && Math.random() < 0.35) shapeCtx.squash = 1;
+
+      for (let i = 0; i < n; i++) {
+        let dx, dy, speed = 1;
+        if (def.shape) {
+          const s = SHAPES[def.shape](i / n, shapeCtx, i);
+          dx = s[0]; dy = s[1];
+          if (def.shape === "spiral") speed = 1;
+        } else if (def.arms) {
+          const a = i / n * Math.PI * 2 + rand(-0.12, 0.12), e = Math.cos(rand(0, 0.55));
+          dx = Math.cos(a) * e; dy = Math.sin(a) * e;
+        } else {
+          // равномерно по сфере; проекция на экран даёт круг, плотный у края
+          const z = rand(-1, 1), a = Math.random() * 6.2832, r = Math.sqrt(1 - z * z);
+          dx = Math.cos(a) * r; dy = Math.sin(a) * r;
+        }
+        const inner = !def.shape && !def.arms && pal.mode === "layers" && Math.random() < (def.layers ? 0.4 : 0.3);
+        if (inner) speed = 0.5;
+        if (def.ring) speed = 0.62;
+        const vv = v0 * speed * (1 + (Math.random() - 0.5) * (def.shape ? 0.03 : 0.08));
+        resetEP();
+        EP.k = def.k; EP.g = g;
+        EP.life = rand(def.life[0], def.life[1]) * (inner ? 0.9 : 1);
+        EP.c0 = inner ? pal.c1 : pal.c0;
+        if (pal.mode === "change" && !def.shape) { EP.c1 = pal.c1; EP.change = rand(0.45, 0.6); }
+        EP.shed = def.tail;
+        EP.thin = def.tail && !def.arms ? 1 : 0;
+        if (def.strobe) EP.strobe = rand(6, 13);
+        if (def.split) { EP.split = 1; EP.splitAt = rand(0.4, 0.5); }
+        EP.crackle = def.crackleAll ? (Math.random() < def.crackleAll ? 1 : 0)
+          : (kind === "willow" || kind === "chrysanthemum" || kind === "peony") && Math.random() < 0.12 ? 1 : 0;
+        if (def.mini) { EP.split = 2; EP.splitAt = rand(0.82, 0.95); }
+        emit(x, y, dx * vv, dy * vv);
+      }
+
+      if (def.ring) {     // кольцо у «сатурна»
+        const rn = Math.max(18, Math.round(def.ring.n * qn)), tilt = rand(-0.55, 0.55), ct = Math.cos(tilt), st = Math.sin(tilt);
+        for (let i = 0; i < rn; i++) {
+          const a = i / rn * 6.2832, rx = Math.cos(a), ry = Math.sin(a) * 0.3;
+          resetEP();
+          EP.k = def.k; EP.g = g; EP.life = rand(def.life[0], def.life[1]); EP.c0 = pal.c1;
+          emit(x, y, (rx * ct - ry * st) * def.ring.v * pxPerM, (rx * st + ry * ct) * def.ring.v * pxPerM);
+        }
+      }
+
+      fwFlashes.push({ x, y, age: 0, life: 0.55, r: radius * 0.55, c: pal.c0 });
+      const puffs = quality >= 1 ? 4 : 2;
+      for (let i = 0; i < puffs && fwSmoke.length < 40; i++) {
+        const a = Math.random() * 6.28, d = Math.random() * radius * 0.35;
+        fwSmoke.push({
+          x: x + Math.cos(a) * d, y: y + Math.sin(a) * d,
+          vx: rand(-6, 6), vy: rand(-5, 2), age: 0, life: rand(7, 12),
+          r0: radius * 0.25, r1: radius * rand(0.7, 1.1), a: rand(0.05, 0.09), c: pal.c0
+        });
+      }
+      FWAudio.burst(x, y, kind, n);
+    }
+
+    function miniBurst(p) {
+      const qn = quality >= 2 ? 1 : quality === 1 ? 0.75 : 0.5;
+      const n = Math.max(8, Math.round(24 * qn)), v0 = 21 * pxPerM;
+      const c = Math.random() < 0.5 ? p.c0 : MAIN_COLORS[Math.floor(Math.random() * MAIN_COLORS.length)];
+      for (let i = 0; i < n; i++) {
+        const z = rand(-1, 1), a = Math.random() * 6.2832, r = Math.sqrt(1 - z * z);
+        resetEP();
+        EP.k = 1.5; EP.g = 9.8 * pxPerM * 0.3; EP.life = rand(1.0, 1.5); EP.c0 = c;
+        emit(p.x, p.y, Math.cos(a) * r * v0 * (1 + rand(-0.06, 0.06)), Math.sin(a) * r * v0 * (1 + rand(-0.06, 0.06)));
+      }
+      fwFlashes.push({ x: p.x, y: p.y, age: 0, life: 0.35, r: 24 * pxPerM / 4.5, c: c });
+      FWAudio.mini(p.x, p.y);
+    }
+
+    function fwSplit(p, mode) {
+      if (mode === 2) { miniBurst(p); return; }
+      const a0 = Math.random() * Math.PI;
+      const sp = 24 * pxPerM;
+      for (let j = 0; j < 4; j++) {
+        const a = a0 + j * Math.PI / 2;
+        resetEP();
+        EP.k = 2.1; EP.g = p.g; EP.life = rand(0.8, 1.1); EP.c0 = p.c0; EP.thin = 1;
+        emit(p.x, p.y, p.vx * 0.4 + Math.cos(a) * sp, p.vy * 0.4 + Math.sin(a) * sp);
+      }
+      fwFlashes.push({ x: p.x, y: p.y, age: 0, life: 0.2, r: 9 * pxPerM / 4.5, c: p.c0 });
+    }
+
+    function fwPop(p) {
+      const count = 1 + Math.floor(Math.random() * 3);
+      for (let j = 0; j < count; j++) {
+        resetEP();
+        EP.k = 8; EP.life = rand(0.05, 0.11); EP.c0 = C_WHITE;
+        emit(p.x + rand(-5, 5), p.y + rand(-5, 5), 0, 0);
+      }
+    }
+
+    function launchShell(x, targetY, style = "normal") {
+      if (style === "fountain" || style === "wheel") { addEmitter(style, x, style === "fountain" ? height - 2 : targetY); return; }
+      const startY = height + 6;
+      const rise = Math.max(60, startY - targetY);
+      const T = rand(1.9, 2.5) + rise / height * 0.9;     // секунды подъёма
+      const g = 2 * rise / (T * T);                        // равномерное замедление до верхней точки
+      fwRockets.push({ x, y: startY, px: x, py: startY, vx: rand(-12, 12), vy: -g * T, g, age: 0, T, style, shedAcc: 0 });
+      FWAudio.launch(x, T);
+    }
+
+    function addEmitter(type, x, y) {
+      const fountainColors = [C_GOLD, C_GOLD, C_WHITE, C_ORANGE, C_CYAN, C_GREEN];
+      const life = type === "fountain" ? rand(4.5, 7) : rand(3.2, 4.4);
+      const c = type === "fountain" ? fountainColors[Math.floor(Math.random() * fountainColors.length)] : MAIN_COLORS[Math.floor(Math.random() * MAIN_COLORS.length)];
+      fwEmitters.push({ type, x, y, age: 0, life, c, acc: 0, env: 0, ang: Math.random() * 6.28, w: rand(9, 13) * (Math.random() < 0.5 ? -1 : 1) });
+      FWAudio.ground(type, x, life);
+    }
+
+    function fwReset() {
+      while (fwParticles.length) fwPool.push(fwParticles.pop());
+      fwRockets.length = 0;
+      fwFlashes.length = 0;
+      fwSmoke.length = 0;
+      fwEmitters.length = 0;
+      fwWasActive = false;
+      fxCtx.globalCompositeOperation = "source-over";
+      fxCtx.clearRect(0, 0, width, height);
+    }
+
+    function fwUpdate(dt) {
+      const sc = pxPerM / 4.5;
+      for (let i = fwRockets.length - 1; i >= 0; i--) {
+        const r = fwRockets[i];
+        r.age += dt;
+        r.px = r.x; r.py = r.y;
+        r.vy += r.g * dt;
+        r.x += (r.vx + windX * 3) * dt;
+        r.y += r.vy * dt;
+        r.shedAcc += dt * 46;
+        while (r.shedAcc >= 1) {
+          r.shedAcc -= 1;
+          resetEP();
+          EP.k = 1.8; EP.g = 9.8 * pxPerM * 0.35; EP.life = rand(0.45, 0.95); EP.c0 = Math.random() < 0.6 ? C_GOLD : C_ORANGE; EP.thin = 1;
+          emit(r.x + rand(-0.8, 0.8), r.y + 3, rand(-14, 14) * sc, rand(22, 70) * sc);
+        }
+        if (r.age >= r.T) {
+          fwRockets[i] = fwRockets[fwRockets.length - 1];
+          fwRockets.pop();
+          burst(r.x, r.y, r.style);
+        }
+      }
+
+      for (let i = fwEmitters.length - 1; i >= 0; i--) {
+        const e = fwEmitters[i];
+        e.age += dt;
+        if (e.age >= e.life) { fwEmitters[i] = fwEmitters[fwEmitters.length - 1]; fwEmitters.pop(); continue; }
+        const u = e.age / e.life;
+        e.env = Math.min(1, e.age / 0.3) * (u > 0.82 ? (1 - u) / 0.18 : 1);
+        if (e.type === "fountain") {
+          e.acc += dt * (quality >= 2 ? 170 : quality === 1 ? 110 : 60) * e.env;
+          while (e.acc >= 1) {
+            e.acc -= 1;
+            resetEP();
+            EP.k = 0.5; EP.g = 9.8 * pxPerM * 0.9; EP.life = rand(1.0, 1.8); EP.thin = 1;
+            EP.c0 = Math.random() < 0.82 ? e.c : C_WHITE;
+            const a = -Math.PI / 2 + rand(-0.22, 0.22), sp = rand(20, 31) * pxPerM * (0.65 + 0.35 * e.env);
+            emit(e.x + rand(-3, 3), e.y, Math.cos(a) * sp, Math.sin(a) * sp);
+          }
+        } else {
+          e.ang += e.w * dt * (1 - u * 0.45);
+          e.acc += dt * (quality >= 2 ? 230 : quality === 1 ? 150 : 90) * e.env;
+          const dir = e.w > 0 ? 1 : -1;
+          while (e.acc >= 1) {
+            e.acc -= 1;
+            const a = e.ang - e.w * dt * Math.random() + (Math.random() < 0.5 ? 0 : 2.0944) + (Math.random() < 0.34 ? 2.0944 : 0);
+            resetEP();
+            EP.k = 0.9; EP.g = 9.8 * pxPerM * 0.5; EP.life = rand(0.5, 0.95); EP.thin = 1; EP.c0 = Math.random() < 0.85 ? e.c : C_WHITE;
+            const sp = rand(13, 20) * pxPerM, R = 3 * pxPerM;
+            emit(e.x + Math.cos(a) * R, e.y + Math.sin(a) * R, Math.sin(a) * sp * dir, -Math.cos(a) * sp * dir);
+          }
+        }
+      }
+
+      for (let i = fwParticles.length - 1; i >= 0; i--) {
+        const p = fwParticles[i];
+        p.age += dt;
+        if (p.age >= p.life) {
+          if (p.crackle) fwPop(p);
+          fwPool.push(p);
+          fwParticles[i] = fwParticles[fwParticles.length - 1];
+          fwParticles.pop();
+          continue;
+        }
+        p.px = p.x; p.py = p.y;
+        const e = Math.exp(-p.k * dt);
+        p.vx *= e;
+        p.vy = p.vy * e + p.g * dt;
+        const u = p.age / p.life;
+        p.x += (p.vx + windX * 8 * (0.15 + u)) * dt;     // чем дольше горит, тем сильнее сносит ветром
+        p.y += p.vy * dt;
+        if (p.shed && quality >= 1) {
+          p.shedAcc += dt * p.shed * (1 - u * 0.6);
+          while (p.shedAcc >= 1) {
+            p.shedAcc -= 1;
+            resetEP();
+            EP.k = 2.2; EP.g = 9.8 * pxPerM * 0.4; EP.life = rand(0.3, 0.6); EP.c0 = p.c0; EP.thin = 1;
+            emit(p.x, p.y, p.vx * 0.1 + rand(-8, 8) * sc, p.vy * 0.1 + rand(-8, 8) * sc);
+          }
+        }
+        if (p.split && u >= p.splitAt) {
+          const sp = p.split;
+          p.split = 0;
+          fwSplit(p, sp);
+          p.age = p.life;
+        }
+      }
+
+      for (const f of fwFlashes) f.age += dt;
+      for (let i = fwFlashes.length - 1; i >= 0; i--) {
+        if (fwFlashes[i].age >= fwFlashes[i].life) { fwFlashes[i] = fwFlashes[fwFlashes.length - 1]; fwFlashes.pop(); }
+      }
+    }
+
+    function fwDraw(rawDt) {
+      const active = fwParticles.length || fwRockets.length || fwFlashes.length || fwEmitters.length;
+      if (!active) {
+        if (fwWasActive) {
+          fxCtx.globalCompositeOperation = "source-over";
+          fxCtx.clearRect(0, 0, width, height);
+          fwWasActive = false;
+        }
+        return;
+      }
+      fwWasActive = true;
+
+      // Послесвечение: каждый кадр чуть стираем прежнюю картинку, поэтому звёзды оставляют плавный след.
+      fxCtx.globalCompositeOperation = "destination-out";
+      fxCtx.fillStyle = "rgba(0,0,0," + (1 - Math.exp(-rawDt / 0.1)).toFixed(3) + ")";
+      fxCtx.fillRect(0, 0, width, height);
+      fxCtx.globalCompositeOperation = "lighter";
+
+      // вспышки разрыва и подсветка неба
+      for (const f of fwFlashes) {
+        const t = f.age / f.life, fade = (1 - t) * (1 - t);
+        const spr = fwGlow[f.c];
+        const core = f.r * (0.35 + t * 0.9);
+        fxCtx.globalAlpha = 0.9 * fade;
+        fxCtx.drawImage(spr, f.x - core, f.y - core, core * 2, core * 2);
+        const halo = f.r * (2.2 + t * 1.2);
+        fxCtx.globalAlpha = 0.2 * fade;
+        fxCtx.drawImage(spr, f.x - halo, f.y - halo, halo * 2, halo * 2);
+      }
+      for (const e of fwEmitters) {    // свечение у основания фонтана / в центре колеса
+        const a = (e.type === "fountain" ? 15 : 10) * pxPerM / 4.5 * (0.85 + Math.random() * 0.3);
+        fxCtx.globalAlpha = 0.5 * e.env;
+        fxCtx.drawImage(fwGlow[e.c], e.x - a, e.y - a, a * 2, a * 2);
+      }
+      fxCtx.globalAlpha = 1;
+
+      fwUsed.length = 0;
+      const put = (c, s, thin, x0, y0, x1, y1) => {
+        const idx = ((c * FW_ST + s) << 1) | thin;
+        const b = fwBuckets[idx];
+        if (b.length === 0) fwUsed.push(idx);
+        b.push(x0, y0, x1, y1);
+      };
+      for (let i = 0; i < fwParticles.length; i++) {
+        const p = fwParticles[i];
+        const u = p.age / p.life;
+        if (p.strobe && Math.sin(p.phase + p.age * p.strobe * 6.2832) < -0.15) continue;
+        let c = p.c0, s;
+        if (p.c1 >= 0) {
+          if (u > p.change) { c = p.c1; s = (0.12 + 0.88 * (u - p.change) / (1 - p.change)) * FW_ST; }
+          else s = u / p.change * 0.55 * FW_ST;
+        } else s = u * FW_ST;
+        put(c, Math.min(FW_ST - 1, s | 0), p.thin, p.px, p.py, p.x, p.y);
+      }
+      for (const r of fwRockets) put(C_GOLD, 1, 0, r.px, r.py, r.x, r.y);
+
+      fxCtx.lineCap = "round";
+      const wScale = innerWidth < 600 ? 0.8 : 1;
+      for (let j = 0; j < fwUsed.length; j++) {
+        const idx = fwUsed[j], b = fwBuckets[idx];
+        const cs = idx >> 1, s = cs % FW_ST, c = (cs / FW_ST) | 0;
+        fxCtx.strokeStyle = FW_LUT[c][s];
+        fxCtx.lineWidth = (2.4 - 1.3 * s / (FW_ST - 1)) * ((idx & 1) ? 0.6 : 1) * wScale;
+        fxCtx.beginPath();
+        for (let k = 0; k < b.length; k += 4) {
+          fxCtx.moveTo(b[k], b[k + 1]);
+          fxCtx.lineTo(b[k + 2] + 0.01, b[k + 3]);
+        }
+        fxCtx.stroke();
+        b.length = 0;
+      }
+
+      // головы ракет
+      for (const r of fwRockets) {
+        fxCtx.globalAlpha = 0.85;
+        const a = 9 * pxPerM / 4.5;
+        fxCtx.drawImage(fwGlow[C_GOLD], r.x - a, r.y - a, a * 2, a * 2);
+        fxCtx.globalAlpha = 1;
+      }
+      fxCtx.globalAlpha = 1;
+      fxCtx.globalCompositeOperation = "source-over";
+    }
+
+    // Дым после разрывов рисуется на заднем холсте (за карточкой), его сносит ветер.
+    function drawSmoke(dt) {
+      if (!fwSmoke.length) return;
+      snowCtx.save();
+      snowCtx.globalCompositeOperation = "screen";
+      for (let i = fwSmoke.length - 1; i >= 0; i--) {
+        const s = fwSmoke[i];
+        s.age += dt;
+        if (s.age >= s.life) { fwSmoke.splice(i, 1); continue; }
+        const u = s.age / s.life;
+        s.x += (s.vx + windX * 6) * dt;
+        s.y += s.vy * dt;
+        const r = s.r0 + (s.r1 - s.r0) * Math.sqrt(u);
+        const a = s.a * Math.min(1, s.age / 0.8) * (1 - u) * (1 - u);
+        snowCtx.globalAlpha = a;
+        snowCtx.drawImage(smokeSprite, s.x - r, s.y - r, r * 2, r * 2);
+        const lit = 1 - s.age / 1.1;     // первые секунды дым подсвечен цветом разрыва
+        if (lit > 0) {
+          snowCtx.globalAlpha = a * 3.2 * lit;
+          snowCtx.drawImage(fwGlow[s.c], s.x - r, s.y - r, r * 2, r * 2);
+        }
+      }
+      snowCtx.restore();
+    }
+
+    // ---------- звук салюта (Web Audio, без файлов) ----------
+    // Звуки не из «пищалок», а из шума, который я собираю в буферы при первом запуске:
+    //  • разрыв: острый N-образный щелчок → хлопок → низкий удар с падением тона → серия отражённых эхо от домов → гул;
+    //  • выстрел мортиры: глухой удар у земли + выброс газов; ракета шипит и иногда свистит;
+    //  • трески: сотни крошечных щелчков разной высоты, разбросанных по стерео;
+    //  • звук приходит позже света (чем выше взрыв, тем дальше), в дали теряются верха;
+    //  • эхо между зданиями и облаками даёт реверберация из отдельных отражений плюс тёмный хвост.
+    const FWAudio = (() => {
+      let ac = null, bus = null, verb = null, noise = null, brown = null, sr = 44100, voices = 0;
+      let burstBufs = [], mortarBufs = [], clickBufs = [], popBuf = null;
+      const MAXV = 110;
+      const ready = () => ac && ac.state === "running" && !document.hidden && CONFIG.fireworksSound !== false;
+      const volume = () => 0.22 + clamp01((+$("volume").value || 0) / 0.5) * 0.78;   // привязана к ползунку громкости
+      const room = () => voices < MAXV;
+      const white = () => Math.random() * 2 - 1;
+
+      // ---- простая обработка сигнала над Float32Array ----
+      function lowpass(d, fc, passes = 1, from = 0, to = d.length) {
+        const a = 1 - Math.exp(-2 * Math.PI * fc / sr);
+        for (let p = 0; p < passes; p++) { let y = 0; for (let i = from; i < to; i++) { y += a * (d[i] - y); d[i] = y; } }
+      }
+      function highpass(d, fc, to = d.length) {
+        const a = 1 - Math.exp(-2 * Math.PI * fc / sr);
+        let y = 0;
+        for (let i = 0; i < to; i++) { y += a * (d[i] - y); d[i] -= y; }
+      }
+      function peakOf(d, to = d.length) { let m = 1e-9; for (let i = 0; i < to; i++) { const v = Math.abs(d[i]); if (v > m) m = v; } return m; }
+      // добавить слой так, чтобы его максимум был равен gain
+      function layer(out, src, len, offset, gain) {
+        const k = gain / peakOf(src, len);
+        for (let i = 0; i < len && i + offset < out.length; i++) out[i + offset] += src[i] * k;
+      }
+      function makeBuffer(arr) {
+        const k = 0.92 / peakOf(arr);
+        const fade = Math.floor(sr * 0.05);
+        for (let i = 0; i < arr.length; i++) { arr[i] *= k * (i > arr.length - fade ? (arr.length - i) / fade : 1); }
+        const b = ac.createBuffer(1, arr.length, sr);
+        b.getChannelData(0).set(arr);
+        return b;
+      }
+
+      // Разрыв снаряда. size: 0.8 — небольшой, 1.3 — крупный.
+      function synthBurst(size, sec) {
+        const n = Math.floor(sr * sec), out = new Float32Array(n);
+        // 1. острый щелчок
+        let len = Math.floor(sr * 0.14), tmp = new Float32Array(len);
+        for (let i = 0; i < len; i++) tmp[i] = white() * Math.exp(-(i / sr) / 0.009);
+        highpass(tmp, 450); lowpass(tmp, 7500);
+        layer(out, tmp, len, 0, 0.85);
+        // 2. «хлопок»
+        len = Math.floor(sr * 1.0); tmp = new Float32Array(len);
+        for (let i = 0; i < len; i++) { const t = i / sr; tmp[i] = white() * Math.exp(-t / (0.10 * size)) * (1 - Math.exp(-t / 0.002)); }
+        lowpass(tmp, 2400, 2);
+        layer(out, tmp, len, 0, 1.0);
+        // 3. низкий удар, тон падает
+        len = Math.floor(sr * 1.4); tmp = new Float32Array(len);
+        let ph = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          ph += 6.2832 * (30 + 78 / size * Math.exp(-t / 0.075)) / sr;
+          tmp[i] = Math.sin(ph) * Math.exp(-t / (0.26 * size)) * (1 - Math.exp(-t / 0.004));
+        }
+        layer(out, tmp, len, 0, 0.8);
+        // 4. отражения от домов и деревьев: приглушённые «бух-бух», каждое тише и глуше
+        let tt = 0.11;
+        for (let k = 0; k < 10; k++) {
+          tt += 0.06 + Math.random() * 0.2;
+          if (tt > sec - 0.5) break;
+          const le = Math.floor(sr * 0.32); tmp = new Float32Array(le);
+          for (let i = 0; i < le; i++) { const t = i / sr; tmp[i] = white() * (1 - Math.exp(-t / 0.012)) * Math.exp(-t / 0.085); }
+          lowpass(tmp, 1100 - k * 70, 2);
+          layer(out, tmp, le, Math.floor(sr * tt), 0.36 * Math.exp(-tt / 0.75) * (0.65 + Math.random() * 0.5));
+        }
+        // 5. гул
+        len = Math.floor(sr * Math.min(sec, 2.6)); tmp = new Float32Array(len);
+        for (let i = 0; i < len; i++) { const t = i / sr; tmp[i] = white() * Math.exp(-t / 0.7) * (1 - Math.exp(-t / 0.06)); }
+        lowpass(tmp, 120, 3);
+        layer(out, tmp, len, 0, 0.5);
+        return makeBuffer(out);
+      }
+      function synthMortar() {
+        const n = Math.floor(sr * 0.7), out = new Float32Array(n);
+        let len = Math.floor(sr * 0.5), tmp = new Float32Array(len), ph = 0;
+        for (let i = 0; i < len; i++) { const t = i / sr; ph += 6.2832 * (36 + 62 * Math.exp(-t / 0.05)) / sr; tmp[i] = Math.sin(ph) * Math.exp(-t / 0.13) * (1 - Math.exp(-t / 0.004)); }
+        layer(out, tmp, len, 0, 1.0);
+        len = Math.floor(sr * 0.3); tmp = new Float32Array(len);
+        for (let i = 0; i < len; i++) { const t = i / sr; tmp[i] = white() * Math.exp(-t / 0.05) * (1 - Math.exp(-t / 0.003)); }
+        lowpass(tmp, 700, 2);
+        layer(out, tmp, len, 0, 0.7);
+        len = Math.floor(sr * 0.2); tmp = new Float32Array(len);
+        for (let i = 0; i < len; i++) { const t = i / sr; tmp[i] = white() * Math.exp(-t / 0.03); }
+        highpass(tmp, 900); lowpass(tmp, 4200);
+        layer(out, tmp, len, 0, 0.3);
+        return makeBuffer(out);
+      }
+      function synthClick() {
+        const n = Math.floor(sr * 0.09), out = new Float32Array(n);
+        for (let i = 0; i < n; i++) { const t = i / sr; out[i] = white() * Math.exp(-t / 0.0032) + Math.sin(6.2832 * 3400 * t) * Math.exp(-t / 0.002) * 0.25; }
+        highpass(out, 1800); lowpass(out, 9500);
+        return makeBuffer(out);
+      }
+
+      function init() {
+        if (ac || CONFIG.fireworksSound === false) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        try {
+          ac = new AC();
+          sr = ac.sampleRate;
+          bus = ac.createGain();
+          bus.gain.value = 1.1;
+          const shelf = ac.createBiquadFilter();            // чуть «низа», как у живого салюта
+          shelf.type = "lowshelf"; shelf.frequency.value = 110; shelf.gain.value = 3;
+          const comp = ac.createDynamicsCompressor();
+          comp.threshold.value = -16; comp.knee.value = 14; comp.ratio.value = 5; comp.attack.value = 0.003; comp.release.value = 0.22;
+          bus.connect(shelf); shelf.connect(comp); comp.connect(ac.destination);
+
+          noise = ac.createBuffer(1, sr * 2, sr);
+          const d = noise.getChannelData(0);
+          for (let i = 0; i < d.length; i++) d[i] = white();
+          brown = ac.createBuffer(1, sr * 3, sr);
+          const b = brown.getChannelData(0);
+          let last = 0;
+          for (let i = 0; i < b.length; i++) { last = (last + 0.02 * white()) / 1.02; b[i] = last * 3.2; }
+
+          // реверберация на улице: отдельные отражения от домов + слабый тёмный хвост
+          const len = Math.floor(sr * 2.6), impulse = ac.createBuffer(2, len, sr);
+          for (let ch = 0; ch < 2; ch++) {
+            const data = impulse.getChannelData(ch), tail = new Float32Array(len);
+            for (let i = 0; i < len; i++) { const t = i / len; tail[i] = white() * Math.pow(1 - t, 3.4) * 0.42; }
+            lowpass(tail, 1500, 2);
+            data.set(tail);
+            let at = 0.035;
+            for (let k = 0; k < 12; k++) {
+              at += 0.03 + Math.random() * 0.085 + k * 0.012;
+              const le = Math.floor(sr * 0.03), e = new Float32Array(le);
+              for (let i = 0; i < le; i++) e[i] = white() * Math.exp(-(i / sr) / 0.008);
+              lowpass(e, 2600 - k * 120, 1);
+              const amp = 0.9 * Math.exp(-at / 0.55) * (Math.random() < 0.5 ? -1 : 1);
+              const off = Math.floor(sr * at);
+              for (let i = 0; i < le && off + i < len; i++) data[off + i] += e[i] * amp;
+            }
+          }
+          verb = ac.createConvolver();
+          verb.buffer = impulse;
+          const wet = ac.createGain();
+          wet.gain.value = 0.5;
+          verb.connect(wet);
+          wet.connect(bus);
+
+          // тяжёлые буферы считаем порциями, чтобы страница не дёргалась
+          mortarBufs = [synthMortar(), synthMortar()];
+          for (let i = 0; i < 5; i++) clickBufs.push(synthClick());
+          const sizes = [[0.8, 3.0], [1.0, 3.4], [1.15, 3.6], [1.3, 3.8]];
+          sizes.forEach((p, i) => setTimeout(() => { if (ac) burstBufs.push(synthBurst(p[0], p[1])); }, 60 + i * 120));
+          setTimeout(() => { if (ac) popBuf = synthBurst(0.5, 1.3); }, 600);
+        } catch (e) { ac = null; }
+      }
+      function resume() { if (ac && ac.state === "suspended") ac.resume().catch(() => {}); }
+
+      // канал: стерео-позиция по экрану, «удалённость» (срез верхов) и доля реверберации
+      function route(x, far = 0.3) {
+        const g = ac.createGain();
+        const lp = ac.createBiquadFilter();
+        lp.type = "lowpass"; lp.frequency.value = 12000 * (1 - far * 0.72); lp.Q.value = 0.4;
+        g.connect(lp);
+        let tail = lp;
+        if (ac.createStereoPanner) {
+          const p = ac.createStereoPanner();
+          p.pan.value = Math.max(-0.8, Math.min(0.8, (x / Math.max(1, width)) * 2 - 1)) * 0.75;
+          tail.connect(p);
+          tail = p;
+        }
+        tail.connect(bus);
+        const send = ac.createGain();
+        send.gain.value = 0.3 + far * 0.6;
+        tail.connect(send);
+        send.connect(verb);
+        return g;
+      }
+
+      function begin(node, t0, t1, offset) {
+        voices++;
+        node.onended = () => { voices--; };
+        if (offset === undefined) node.start(t0); else node.start(t0, offset);
+        node.stop(t1);
+      }
+      function play(dest, buf, t, gain, rate = 1) {
+        if (!buf) return;
+        const s = ac.createBufferSource();
+        s.buffer = buf; s.playbackRate.value = rate;
+        const g = ac.createGain();
+        g.gain.value = gain;
+        s.connect(g); g.connect(dest);
+        begin(s, t, t + buf.duration / rate + 0.05, 0);
+      }
+      function noiseHit(dest, t, dur, f0, f1, peak, type = "lowpass", q = 0.7, attack = 0.006, buf = noise) {
+        const src = ac.createBufferSource();
+        src.buffer = buf; src.loop = true;
+        src.playbackRate.value = rand(0.7, 1.05);
+        const f = ac.createBiquadFilter();
+        f.type = type; f.Q.value = q;
+        f.frequency.setValueAtTime(f0, t);
+        f.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t + attack);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        src.connect(f); f.connect(g); g.connect(dest);
+        begin(src, t, t + dur + 0.05, Math.random() * Math.max(0, buf.duration - 0.2));
+      }
+      function whistle(dest, t, dur, f0, f1, peak) {      // свист ракеты: основной тон + обертон + дрожание
+        for (const [mul, amp] of [[1, 1], [2.01, 0.35]]) {
+          const o = ac.createOscillator();
+          o.type = "sine";
+          o.frequency.setValueAtTime(f0 * mul, t);
+          o.frequency.exponentialRampToValueAtTime(f1 * mul, t + dur);
+          const lfo = ac.createOscillator(), lg = ac.createGain();
+          lfo.frequency.value = rand(5, 9); lg.gain.value = f0 * mul * 0.025;
+          lfo.connect(lg); lg.connect(o.frequency);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(peak * amp, t + dur * 0.25);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          o.connect(g); g.connect(dest);
+          begin(o, t, t + dur + 0.05);
+          begin(lfo, t, t + dur + 0.05);
+        }
+      }
+      const click = (dest, t, peak, rate) => play(dest, clickBufs[Math.floor(Math.random() * clickBufs.length)], t, peak, rate || rand(0.75, 1.7));
+
+      function farOf(y) { return 0.16 + (1 - y / Math.max(1, height)) * 0.5; }
+      function delayOf(y) { return 0.36 + (1 - y / Math.max(1, height)) * 0.5 + Math.random() * 0.14; }
+      const pickBurst = () => burstBufs.length ? burstBufs[Math.floor(Math.random() * burstBufs.length)] : null;
+
+      return {
+        init, resume,
+        _debug: () => ({ burstBufs, mortarBufs, clickBufs, popBuf, sr }),
+        launch(x, T = 2) {
+          if (!ready() || !room()) return;
+          const t = ac.currentTime + 0.02, v = volume(), dest = route(x, 0.05);
+          play(dest, mortarBufs[Math.floor(Math.random() * mortarBufs.length)], t, 0.55 * v, rand(0.92, 1.1));        // выстрел мортиры
+          noiseHit(dest, t + 0.05, T * 0.9, 650, 2600, 0.05 * v, "bandpass", 1.2, 0.25);                                  // шипение горящего заряда
+          if (Math.random() < 0.28) whistle(dest, t + 0.2, T * 0.85, rand(900, 1300), rand(2300, 3300), 0.028 * v);       // свистящая ракета
+        },
+        burst(x, y, kind) {
+          if (!ready()) return;
+          const t = ac.currentTime + delayOf(y);
+          const size = ({ palm: 1, willow: 1, kamuro: 1.05, comet: 0.85, pistil: 0.95, dragon: 0.9, bouquet: 0.7, saturn: 0.95, crossette: 0.85, strobe: 0.85,
+            snowflake: 0.8, tree: 0.8, flower: 0.8, butterfly: 0.8, heart: 0.85, star: 0.85, ring: 0.85, spiral: 0.8 })[kind] || 0.9;
+          const v = volume() * size, far = farOf(y), dest = route(x, far);
+          play(dest, pickBurst(), t, 0.95 * v, rand(0.9, 1.1) * (kind === "bouquet" ? 1.12 : 1));
+          if (kind === "bouquet") return;
+
+          if (kind === "crossette") for (let i = 1; i <= 4; i++) play(dest, popBuf, t + 0.55 + i * 0.045 + rand(-0.01, 0.01), 0.5 * v, rand(1.15, 1.6));
+          if (kind === "willow" || kind === "kamuro")                                           // тихое шипение долго падающих нитей
+            noiseHit(dest, t + 0.3, 3.2, 7200, 3000, 0.05 * v, "bandpass", 0.5, 0.8);
+          if (kind === "comet" || kind === "palm")                                               // свист хвостов
+            noiseHit(dest, t + 0.1, 1.5, 2600, 800, 0.09 * v, "bandpass", 0.8, 0.12);
+
+          // трески: щелчки россыпью, у каждого своя высота и громкость, по всей ширине стерео
+          const crack = kind === "dragon" ? 70 : kind === "kamuro" ? 32 : kind === "willow" ? 26 : kind === "chrysanthemum" || kind === "peony" ? 12 : kind === "strobe" ? 22 : kind === "pistil" ? 9 : 0;
+          if (crack && room()) {
+            const lanes = [route(x - 200, far), route(x - 70, far), route(x + 70, far), route(x + 200, far)];
+            for (let i = 0; i < crack; i++) {
+              if (!room()) break;
+              const burstAt = t + 0.4 + Math.pow(Math.random(), 1.4) * (kind === "dragon" ? 2.3 : 2.0);
+              click(lanes[i & 3], burstAt, rand(0.07, kind === "dragon" ? 0.34 : 0.22) * v);
+              if (Math.random() < 0.3) click(lanes[(i + 1) & 3], burstAt + rand(0.012, 0.05), rand(0.04, 0.12) * v);     // «дребезг» из двух щелчков
+            }
+          }
+        },
+        mini(x, y) {          // маленький хлопок мини-салюта в «букете»
+          if (!ready() || !room()) return;
+          const t = ac.currentTime + delayOf(y) * 0.9, v = volume() * 0.6, dest = route(x, farOf(y));
+          play(dest, popBuf, t, 0.9 * v, rand(0.95, 1.3));
+        },
+        ground(type, x, life) {     // фонтан и колесо: звук идёт сразу, источник рядом
+          if (!ready() || !room()) return;
+          const t = ac.currentTime + 0.03, v = volume(), dest = route(x, 0.08);
+          if (type === "fountain") {
+            noiseHit(dest, t, life, 3200, 2000, 0.07 * v, "bandpass", 0.6, 0.35);               // шипение
+            noiseHit(dest, t, life, 420, 300, 0.1 * v, "lowpass", 0.6, 0.3, brown);              // низкий гул факела
+            for (let i = 0; i < Math.min(60, life * 11); i++) { if (!room()) break; click(dest, t + 0.2 + Math.random() * (life - 0.4), rand(0.03, 0.09) * v, rand(1.1, 1.9)); }
+          } else {
+            const src = ac.createBufferSource();           // вращающееся «жжжж»
+            src.buffer = noise; src.loop = true;
+            const f = ac.createBiquadFilter();
+            f.type = "bandpass"; f.Q.value = 2.2;
+            f.frequency.setValueAtTime(1500, t);
+            f.frequency.linearRampToValueAtTime(2600, t + life);
+            const lfo = ac.createOscillator(), lg = ac.createGain();
+            lfo.frequency.setValueAtTime(11, t); lfo.frequency.linearRampToValueAtTime(5, t + life);
+            lg.gain.value = 520; lfo.connect(lg); lg.connect(f.frequency);
+            const g = ac.createGain();
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(0.09 * v, t + 0.4);
+            g.gain.setValueAtTime(0.09 * v, t + life * 0.8);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + life);
+            src.connect(f); f.connect(g); g.connect(dest);
+            begin(src, t, t + life + 0.05, 0);
+            begin(lfo, t, t + life + 0.05);
+            for (let i = 0; i < 18; i++) { if (!room()) break; click(dest, t + 0.2 + Math.random() * (life - 0.4), rand(0.03, 0.08) * v, rand(1.1, 1.9)); }
+          }
+        }
+      };
+    })();
+
+    // ====================== Главный цикл ======================
+    let lastTime = 0;
+    let lastFrame = 0;
+    let animationFrameId = 0;
+    let animationRunning = false;
+    let slowFrames = 0;
+    let qualityLockUntil = 0;
+
+    function animate(time) {
+      if (!animationRunning || document.hidden) {
+        animationRunning = false;
+        animationFrameId = 0;
+        return;
+      }
+      // Не рисуем чаще ~80 раз в секунду. Порог мал, поэтому на мониторах 60 Гц кадры не пропускаются.
+      if (time - lastFrame < 12) {
+        animationFrameId = requestAnimationFrame(animate);
+        return;
+      }
+      const rawMs = lastTime ? Math.min(time - lastTime, 50) : 16.67;
+      lastFrame = time;
+      lastTime = time;
+      const step = rawMs / 16.67;
+      const dt = rawMs / 1000;
+
+      // Если машина не тянет, качество снижается само (снега и облаков меньше, салют легче).
+      if (qualityParam === null) {
+        if (rawMs > 28 && time > 4000) slowFrames++;
+        else if (slowFrames > 0) slowFrames -= 0.5;
+        if (slowFrames > 60 && quality > 0 && time > qualityLockUntil) {
+          quality--;
+          slowFrames = 0;
+          qualityLockUntil = time + 5000;
+          applyCanvasSize();
+        }
+      }
+
+      if (time >= nextWindChange) {
+        windTarget = (Math.random() - 0.5) * 4.8;
+        nextWindChange = time + 4200 + Math.random() * 6200;
+      }
+      const gustEnvelope = Math.sin(time * 0.00019) * 0.7 + Math.sin(time * 0.00047 + 1.7) * 0.3;
+      windX += (windTarget + gustEnvelope * 1.15 - windX) * Math.min(1, 0.012 * step);
+
+      snowCtx.clearRect(0, 0, width, height);
+      drawClouds(step, dt);
+      drawSmoke(dt);
+      drawStars(time);
+      if (CONFIG.snow && !reduceMotion) drawSnow(time, step);
+
+      fwUpdate(dt);
+      fwDraw(rawMs / 1000);
+
+      animationFrameId = requestAnimationFrame(animate);
+    }
+
+    function startAnimation() {
+      if (animationRunning || document.hidden) return;
+      animationRunning = true;
+      lastTime = 0;
+      lastFrame = 0;
+      animationFrameId = requestAnimationFrame(animate);
+    }
+
+    function stopAnimation() {
+      animationRunning = false;
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      animationFrameId = 0;
+      lastTime = 0;
+      lastFrame = 0;
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      document.documentElement.classList.toggle("page-hidden", document.hidden);
+      if (document.hidden) {
+        stopAnimation();
+        stopFireworks();
+        stopTyping();
+      } else {
+        startAnimation();
+        startFireworks();
+        if (CONFIG.steamId) loadSteam();
+        if (siteEntered) typeNext();
+      }
+    });
+
+    window.addEventListener("pagehide", () => {
+      stopAnimation();
+      stopFireworks();
+    });
+
+    window.addEventListener("pageshow", () => {
+      if (!document.hidden) {
+        startAnimation();
+        startFireworks();
+        if (CONFIG.steamId) loadSteam();
+      }
+    });
+
+    document.documentElement.classList.toggle("page-hidden", document.hidden);
+    startAnimation();
+  </script>
+</body>
+</html>

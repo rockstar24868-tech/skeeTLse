@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
+  "game": "Counter-Strike:Global Offensive",
+  "gameId": "4465480",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4465480/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1797948047,
   "playtime": {
@@ -101,6 +101,12 @@
   "hours2w": 233.5,
   "recent": [
     {
+      "id": "4940750",
+      "n": "Vealo - Clean Desktop",
+      "h": 174.8,
+      "total": 174.7
+    },
+    {
       "id": "480",
       "n": "Spacewar",
       "h": 10.8,
@@ -111,12 +117,6 @@
       "n": "Godot Engine",
       "h": 7.7,
       "total": 7.7
-    },
-    {
-      "id": "4465480",
-      "n": "Counter-Strike:Global Offensive",
-      "h": 0.6,
-      "total": 220.9
     },
     {
       "id": "730",
@@ -131,5 +131,5 @@
       "total": 5.5
     }
   ],
-  "updated": 1797948110
+  "updated": 1797948798
 }

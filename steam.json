@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
+  "game": "Spacewar",
+  "gameId": "480",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/480/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1797937527,
   "playtime": {
@@ -101,16 +101,16 @@
   "hours2w": 227.9,
   "recent": [
     {
+      "id": "4940750",
+      "n": "Vealo - Clean Desktop",
+      "h": 171.9,
+      "total": 171.8
+    },
+    {
       "id": "404790",
       "n": "Godot Engine",
       "h": 7.7,
       "total": 7.7
-    },
-    {
-      "id": "480",
-      "n": "Spacewar",
-      "h": 8.1,
-      "total": 30.8
     },
     {
       "id": "4465480",
@@ -131,5 +131,5 @@
       "total": 5.5
     }
   ],
-  "updated": 1797937549
+  "updated": 1797937865
 }

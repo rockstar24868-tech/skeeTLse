@@ -1,14 +1,14 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "in-game",
-  "persona": "online",
+  "state": "offline",
+  "persona": "offline",
   "privacy": "public",
-  "game": "Spacewar",
-  "gameId": "480",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/480/capsule_184x69.jpg",
+  "game": "",
+  "gameId": "",
+  "gameIcon": "",
   "gameMap": "",
-  "lastOnline": 1797942066,
+  "lastOnline": 1797945748,
   "playtime": {
     "10": 2.8,
     "80": 0.0,
@@ -101,6 +101,12 @@
   "hours2w": 232.3,
   "recent": [
     {
+      "id": "480",
+      "n": "Spacewar",
+      "h": 10.2,
+      "total": 33.0
+    },
+    {
       "id": "4940750",
       "n": "Vealo - Clean Desktop",
       "h": 174.2,
@@ -123,13 +129,7 @@
       "n": "Counter-Strike 2",
       "h": 19.6,
       "total": 770.9
-    },
-    {
-      "id": "365670",
-      "n": "Blender",
-      "h": 5.5,
-      "total": 5.5
     }
   ],
-  "updated": 1797945689
+  "updated": 1797945752
 }

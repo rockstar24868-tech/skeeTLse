@@ -1,12 +1,12 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "in-game",
-  "persona": "online",
+  "state": "offline",
+  "persona": "offline",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
+  "game": "",
+  "gameId": "",
+  "gameIcon": "",
   "gameMap": "",
   "lastOnline": 1798135218,
   "playtime": {
@@ -101,6 +101,12 @@
   "hours2w": 235.9,
   "recent": [
     {
+      "id": "4940750",
+      "n": "Vealo - Clean Desktop",
+      "h": 178.5,
+      "total": 202.9
+    },
+    {
       "id": "730",
       "n": "Counter-Strike 2",
       "h": 23.4,
@@ -123,13 +129,7 @@
       "n": "Godot Engine",
       "h": 7.7,
       "total": 7.7
-    },
-    {
-      "id": "365670",
-      "n": "Blender",
-      "h": 5.5,
-      "total": 5.5
     }
   ],
-  "updated": 1798135244
+  "updated": 1798135495
 }

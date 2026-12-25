@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "GeoGuessr Steam Edition",
-  "gameId": "3478870",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/3478870/capsule_184x69.jpg",
+  "game": "Vealo - Clean Desktop",
+  "gameId": "4940750",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798222751,
   "playtime": {
@@ -101,10 +101,10 @@
   "hours2w": 240.8,
   "recent": [
     {
-      "id": "4940750",
-      "n": "Vealo - Clean Desktop",
-      "h": 178.4,
-      "total": 217.4
+      "id": "3478870",
+      "n": "GeoGuessr Steam Edition",
+      "h": 0.9,
+      "total": 40.2
     },
     {
       "id": "730",
@@ -131,5 +131,5 @@
       "total": 7.7
     }
   ],
-  "updated": 1798226169
+  "updated": 1798226232
 }

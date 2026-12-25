@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
+  "game": "GeoGuessr Steam Edition",
+  "gameId": "3478870",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/3478870/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798222751,
   "playtime": {
@@ -101,6 +101,12 @@
   "hours2w": 240.3,
   "recent": [
     {
+      "id": "4940750",
+      "n": "Vealo - Clean Desktop",
+      "h": 178.4,
+      "total": 216.9
+    },
+    {
       "id": "730",
       "n": "Counter-Strike 2",
       "h": 28.8,
@@ -123,13 +129,7 @@
       "n": "Godot Engine",
       "h": 7.7,
       "total": 7.7
-    },
-    {
-      "id": "365670",
-      "n": "Blender",
-      "h": 5.5,
-      "total": 5.5
     }
   ],
-  "updated": 1798224179
+  "updated": 1798224365
 }

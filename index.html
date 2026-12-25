@@ -51,7 +51,7 @@
     #cloudLayer { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; contain: strict; }
     #cloudLayer img { user-select: none; -webkit-user-drag: none; }
     /* тёплая дымка у горизонта (свет далёкого города) и мягкое затемнение по краям: добавляют глубины небу */
-    #skyGlow { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(120% 55% at 50% 112%, rgba(86,108,170,.34), rgba(54,70,128,.16) 45%, transparent 72%), radial-gradient(90% 60% at 80% 8%, rgba(120,150,220,.10), transparent 70%), linear-gradient(118deg, transparent 28%, rgba(120,142,215,.05) 45%, rgba(165,182,240,.07) 51%, rgba(120,142,215,.04) 58%, transparent 74%); box-shadow: inset 0 0 220px rgba(2,4,12,.55); }
+    #skyGlow { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(120% 55% at 50% 112%, rgba(86,108,170,.34), rgba(54,70,128,.16) 45%, transparent 72%), radial-gradient(90% 60% at 80% 8%, rgba(120,150,220,.10), transparent 70%), radial-gradient(85% 20% at 50% 100%, rgba(160,115,100,.10), transparent 72%), linear-gradient(118deg, transparent 28%, rgba(120,142,215,.05) 45%, rgba(165,182,240,.07) 51%, rgba(120,142,215,.04) 58%, transparent 74%); box-shadow: inset 0 0 220px rgba(2,4,12,.55); }
     #fx { z-index: 30; }
 
     @property --hue { syntax: "<number>"; initial-value: 190; inherits: true; }
@@ -1309,6 +1309,16 @@ html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after {
 #horizon { position: fixed; inset: auto 0 0 0; top: auto; width: 100%; z-index: 1; pointer-events: none; }
 @media (max-width: 600px) { #fxBloom { filter: blur(5px); } }
 
+
+/* Живой горизонт: дым из труб и мерцание окон */
+#horizonFx { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1; pointer-events: none; overflow: hidden; contain: strict; }
+#horizonFx i { position: absolute; display: block; }
+.hz-win { border-radius: 50%; background: radial-gradient(closest-side, rgba(255,184,96,.30), rgba(255,184,96,.10) 55%, rgba(255,184,96,0)); will-change: opacity; animation: hz-flick 4s ease-in-out infinite alternate; }
+@keyframes hz-flick { 0% { opacity: .72; } 20% { opacity: 1; } 34% { opacity: .8; } 58% { opacity: .96; } 76% { opacity: .76; } 100% { opacity: .92; } }
+.hz-smoke { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(closest-side, rgba(176,190,220,.42), rgba(176,190,220,.16) 60%, rgba(176,190,220,0)); opacity: 0; will-change: transform, opacity; animation: hz-chim 8s linear infinite; }
+@keyframes hz-chim { 0% { transform: translate3d(0,0,0) scale(.5); opacity: 0; } 12% { opacity: .6; } 100% { transform: translate3d(var(--dx), -78px, 0) scale(3.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hz-win, .hz-smoke { animation: none; } .hz-smoke { display: none; } }
+
 </style>
 </head>
 
@@ -2227,23 +2237,44 @@ html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after {
       });
     }
 
-    for (let i = 0, starCount = innerWidth < 600 ? 14 : 55; i < starCount; i++) {
+    // Звёзды как на фото ночного неба: ярких мало, тусклых много, цвет от голубоватого до тёплого, мерцание еле заметное
+    const STAR_TINTS = ["205,222,255", "255,255,255", "255,244,224", "255,222,184", "184,206,255"];
+    for (let i = 0, starCount = innerWidth < 600 ? 22 : 80; i < starCount; i++) {
+      const b = 0.14 + 0.86 * Math.pow(Math.random(), 3.2);
       stars.push({
         x: Math.random(),
-        y: Math.random() * 0.75,
-        size: Math.random() * 1.6 + 0.4,
+        y: Math.random() * 0.8,
+        b,
+        r: 0.32 + b * 0.95,
+        tint: STAR_TINTS[Math.floor(Math.random() * STAR_TINTS.length)],
         phase: Math.random() * Math.PI * 2,
-        speed: Math.random() * 2 + 0.5
+        speed: 0.6 + Math.random() * 1.8,
+        amp: 0.1 + Math.random() * 0.2
       });
     }
+    const starGlowSprite = (() => {
+      const R = 16, c = document.createElement("canvas");
+      c.width = c.height = R * 2;
+      const x = c.getContext("2d"), g = x.createRadialGradient(R, R, 0, R, R, R);
+      g.addColorStop(0, "rgba(255,255,255,.5)"); g.addColorStop(0.25, "rgba(220,232,255,.16)"); g.addColorStop(1, "rgba(220,232,255,0)");
+      x.fillStyle = g; x.fillRect(0, 0, R * 2, R * 2);
+      return c;
+    })();
 
     function drawStars(time) {
-      snowCtx.fillStyle = "#fff";
       const limit = quality >= 2 ? stars.length : Math.ceil(stars.length * 0.6);
       for (let i = 0; i < limit; i++) {
-        const star = stars[i];
-        snowCtx.globalAlpha = 0.25 + 0.5 * Math.abs(Math.sin(time * 0.001 * star.speed + star.phase));
-        snowCtx.fillRect(star.x * width, star.y * height, star.size, star.size);
+        const st = stars[i];
+        const tw = 1 - st.amp * (0.5 + 0.5 * Math.sin(time * 0.0011 * st.speed + st.phase)) * (0.6 + 0.4 * Math.sin(time * 0.0043 + st.phase * 3));
+        const px = st.x * width, py = st.y * height;
+        if (st.b > 0.72 && quality >= 1) {
+          snowCtx.globalAlpha = st.b * tw * 0.9;
+          const g = 4 + st.b * 9;
+          snowCtx.drawImage(starGlowSprite, px - g, py - g, g * 2, g * 2);
+        }
+        snowCtx.globalAlpha = Math.min(1, st.b * tw * 1.05);
+        snowCtx.fillStyle = "rgb(" + st.tint + ")";
+        snowCtx.beginPath(); snowCtx.arc(px, py, st.r, 0, 6.2832); snowCtx.fill();
       }
       snowCtx.globalAlpha = 1;
     }
@@ -2309,72 +2340,187 @@ html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after {
         const spr = flakeSprites[b];
         snowCtx.globalAlpha = 0.28 + (b + 0.5) / FLAKE_BUCKETS * 0.55;
         for (let i = 0; i < list.length; i++) {
-          snowCtx.drawImage(spr.canvas, list[i].x - spr.half, list[i].y - spr.half, spr.size, spr.size);
+          if (b >= 5) snowCtx.drawImage(spr.canvas, list[i].x - spr.half, list[i].y - spr.half * 1.25, spr.size, spr.size * 1.25);
+          else snowCtx.drawImage(spr.canvas, list[i].x - spr.half, list[i].y - spr.half, spr.size, spr.size);
         }
       }
       snowCtx.globalAlpha = 1;
       drawBokeh(time, step);
     }
 
-    // ---------- горизонт: силуэты леса и крыш, нарисованы один раз ----------
+    // ---------- зерно: тонкий шум поверх неба, убирает полосы на градиентах ----------
+    (function grain() {
+      const c = document.createElement("canvas"); c.width = c.height = 160;
+      const x = c.getContext("2d"), im = x.createImageData(160, 160);
+      for (let i = 0; i < im.data.length; i += 4) {
+        const v = Math.random() < 0.5 ? 0 : 255;
+        im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 2 + Math.random() * 6;
+      }
+      x.putImageData(im, 0, 0);
+      const d = document.createElement("div");
+      d.id = "grain"; d.setAttribute("aria-hidden", "true");
+      d.style.cssText = "position:fixed;inset:0;z-index:1;pointer-events:none;background:url(" + c.toDataURL() + ")";
+      (document.getElementById("groundFog") || document.body).before(d);
+    })();
+
+    // ---------- горизонт: ёлки, снежные холмы и дома. Рисуется один раз в двойном разрешении ----------
     (function buildHorizon() {
       const host = document.createElement("canvas");
       host.id = "horizon";
       host.setAttribute("aria-hidden", "true");
       (document.getElementById("groundFog") || document.body).before(host);
-      let seed = 7;
+      let seed = 11;
       const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const rr = (a, b) => a + rnd() * (b - a);
+
+      // Ель: ярусы свисающих лап разной длины, неровный низ каждой лапы, тонкая верхушка. Тени и лапы сливаются в один силуэт.
+      function spruce(x, cx, base, th, tw, col, rim) {
+        x.fillStyle = col;
+        x.fillRect(cx - tw * 0.035, base - th * 0.18, tw * 0.07, th * 0.2);          // ствол
+        const whorls = Math.max(7, Math.round(th / 5.5));
+        for (let i = 0; i < whorls; i++) {
+          const k = i / whorls;                                                      // 0 внизу, 1 у верхушки
+          const y = base - th * (0.06 + 0.9 * k);
+          const w = tw * 0.5 * Math.pow(1 - k, 0.82) * rr(0.78, 1.12) + tw * 0.03;
+          const hgt = th * rr(0.09, 0.14) * (1 - k * 0.45);
+          for (const side of [-1, 1]) {
+            const reach = w * rr(0.82, 1.06);
+            const tipY = y + hgt * rr(0.55, 0.95), midY = y - hgt * 0.12 + rr(-0.5, 0.5);
+            x.beginPath();
+            x.moveTo(cx, y - hgt * 0.7);
+            x.lineTo(cx + side * reach * 0.55, midY);
+            x.lineTo(cx + side * reach, tipY);                                        // кончик лапы свисает вниз
+            x.lineTo(cx + side * reach * 0.78, y + hgt * rr(0.2, 0.45));
+            x.lineTo(cx + side * reach * 0.52, y + hgt * rr(0.5, 0.8));
+            x.lineTo(cx + side * reach * 0.28, y + hgt * rr(0.25, 0.5));
+            x.lineTo(cx, y + hgt * 0.35);
+            x.closePath(); x.fill();
+            if (rim && side === 1) {                                                  // луна справа сверху: верхний край лапы чуть светлее
+              x.strokeStyle = rim; x.lineWidth = 0.6;
+              x.beginPath(); x.moveTo(cx, y - hgt * 0.7); x.lineTo(cx + reach * 0.55, midY); x.lineTo(cx + reach, tipY); x.stroke();
+            }
+          }
+        }
+        x.beginPath(); x.moveTo(cx - tw * 0.03, base - th * 0.9); x.lineTo(cx, base - th); x.lineTo(cx + tw * 0.03, base - th * 0.9); x.closePath(); x.fill();
+      }
+
+      // Дом: бревенчатый сруб с двускатной крышей, снегом на крыше, трубой, окнами с переплётом и светом на снегу
+      let fxHouses = [];
+      function cabin(x, left, ground, w, h, S) {
+        const roofH = h * 0.62, eave = w * 0.07;
+        const info = { chimX: left + w * 0.9 - w * 0.12 + w * 0.0375, chimY: ground - h - roofH * 0.95, wins: [] };
+        fxHouses.push(info);
+        x.fillStyle = "rgb(11,14,26)";
+        x.fillRect(left + w * 0.9 - w * 0.12, ground - h - roofH * 0.95, w * 0.075, roofH * 0.5);        // труба
+        x.fillRect(left, ground - h, w, h);                                                              // стены
+        x.beginPath();                                                                                   // крыша
+        x.moveTo(left - eave, ground - h + 1); x.lineTo(left + w / 2, ground - h - roofH); x.lineTo(left + w + eave, ground - h + 1); x.closePath(); x.fill();
+        // снег на крыше: неровная шапка, чуть светлее неба
+        x.fillStyle = "rgba(150,172,214,.62)";
+        x.beginPath(); x.moveTo(left - eave, ground - h + 1);
+        const nS = 9;
+        for (let i = 0; i <= nS; i++) {
+          const u = i / nS, ry = ground - h - roofH * (1 - Math.abs(u - 0.5) * 2);
+          x.lineTo(left - eave + (w + eave * 2) * u, ry + roofH * 0.1 + (i % 2 ? 1.2 : 0.2) * S * rnd() * 2);
+        }
+        x.lineTo(left + w / 2, ground - h - roofH); x.closePath(); x.fill();
+        x.fillStyle = "rgba(170,192,230,.5)"; x.fillRect(left + w * 0.9 - w * 0.12, ground - h - roofH * 0.95, w * 0.075, 2 * S);
+        // окна
+        const wins = w > 70 * S ? 3 : 2;
+        for (let i = 0; i < wins; i++) {
+          if (rnd() < 0.12) continue;
+          const ww = w * 0.13, wh = h * 0.34, wx = left + w * (0.14 + i * (0.7 / wins)), wy = ground - h * 0.72;
+          const g = x.createRadialGradient(wx + ww / 2, wy + wh * 0.9, 0, wx + ww / 2, wy + wh * 0.9, wh * 2.6);
+          g.addColorStop(0, "rgba(255,190,100,.34)"); g.addColorStop(1, "rgba(255,190,100,0)");
+          x.fillStyle = g; x.fillRect(wx - wh * 2.2, wy - wh * 1.6, ww + wh * 4.4, wh * 4.6);
+          info.wins.push({ x: wx + ww / 2, y: wy + wh / 2, r: wh * 1.7 });
+          const lg = x.createLinearGradient(0, wy, 0, wy + wh);
+          lg.addColorStop(0, "rgb(255,214,140)"); lg.addColorStop(1, "rgb(240,160,70)");
+          x.fillStyle = lg; x.fillRect(wx, wy, ww, wh);
+          x.fillStyle = "rgba(24,16,12,.85)"; x.fillRect(wx + ww / 2 - 0.5 * S, wy, 1 * S, wh); x.fillRect(wx, wy + wh * 0.5 - 0.5 * S, ww, 1 * S);   // переплёт
+        }
+        // дверь с лампой над ней
+        const dx = left + w * 0.86 - w * 0.05;
+        x.fillStyle = "rgb(36,24,18)"; x.fillRect(dx, ground - h * 0.58, w * 0.09, h * 0.58);
+        const lg2 = x.createRadialGradient(dx + w * 0.045, ground - h * 0.62, 0, dx + w * 0.045, ground - h * 0.62, w * 0.2);
+        lg2.addColorStop(0, "rgba(255,200,120,.5)"); lg2.addColorStop(1, "rgba(255,200,120,0)");
+        x.fillStyle = lg2; x.fillRect(dx - w * 0.2, ground - h * 0.9, w * 0.5, h);
+        x.fillStyle = "rgb(255,222,160)"; x.fillRect(dx + w * 0.04, ground - h * 0.64, 2 * S, 2.5 * S);
+        // тёплый отсвет на снегу перед домом
+        const sg = x.createRadialGradient(left + w * 0.45, ground + 2 * S, 0, left + w * 0.45, ground + 2 * S, w * 0.75);
+        sg.addColorStop(0, "rgba(255,185,95,.22)"); sg.addColorStop(1, "rgba(255,185,95,0)");
+        x.fillStyle = sg; x.fillRect(left - w * 0.4, ground - 2 * S, w * 1.8, 12 * S);
+      }
+
       function paint() {
-        const W = host.width = Math.round(innerWidth), H = host.height = Math.round(Math.min(innerHeight * 0.15, 130));
+        const S = 2;
+        const W = Math.round(innerWidth), H = Math.round(Math.min(innerHeight * 0.2, 170));
+        host.width = W * S; host.height = H * S;
         host.style.height = H + "px";
         const x = host.getContext("2d");
+        x.setTransform(S, 0, 0, S, 0, 0);
         x.clearRect(0, 0, W, H);
-        seed = 7;
-        // три ряда: дальний светлее и голубее (воздушная дымка), ближний почти чёрный
-        const rows = [
-          { base: H * 0.84, h: H * 0.46, col: "rgba(24,34,64,.9)", dens: 1.0 },
-          { base: H * 0.95, h: H * 0.58, col: "rgba(12,18,36,.97)", dens: 0.85 },
-          { base: H * 1.04, h: H * 0.62, col: "rgba(5,8,17,1)", dens: 0.7 }
-        ];
-        for (const r of rows) {
-          x.fillStyle = r.col;
-          x.beginPath(); x.moveTo(0, H);
-          let px = -10;
-          while (px < W + 20) {
-            const tw = (14 + rnd() * 20) * (r.h / (H * 0.5)) * 1.15;
-            const th = r.h * (0.5 + rnd() * 0.5);
-            const cx = px + tw / 2;
-            // ёлка: ступенчатые ярусы со слегка неровным краем
-            const tiers = 4 + Math.floor(rnd() * 3);
-            x.lineTo(px, r.base);
-            for (let t = 0; t < tiers; t++) {
-              const k = t / tiers, yy = r.base - th * (k + 0.12), ww = tw * 0.5 * (1 - k * 0.8) * (0.86 + rnd() * 0.3);
-              x.lineTo(cx - ww, yy + th * 0.1); x.lineTo(cx - ww * 0.45, yy + th * 0.1);
-            }
-            x.lineTo(cx, r.base - th);
-            for (let t = tiers - 1; t >= 0; t--) {
-              const k = t / tiers, yy = r.base - th * (k + 0.12), ww = tw * 0.5 * (1 - k * 0.8) * (0.86 + rnd() * 0.3);
-              x.lineTo(cx + ww * 0.45, yy + th * 0.1); x.lineTo(cx + ww, yy + th * 0.1);
-            }
-            x.lineTo(px + tw, r.base);
-            px += tw * (0.5 + rnd() * 0.55) / r.dens * 0.8;
+        seed = 11;
+        fxHouses = [];
+        const hills = (base, amp, col, f1, f2, ph) => {
+          x.fillStyle = col; x.beginPath(); x.moveTo(0, H);
+          for (let px = 0; px <= W; px += 6) x.lineTo(px, base - amp * (0.6 * Math.sin(px * f1 + ph) + 0.4 * Math.sin(px * f2 + ph * 2.3)));
+          x.lineTo(W, H); x.closePath(); x.fill();
+        };
+        const forest = (base, hMin, hMax, step, col, haze, skip, rim) => {
+          for (let px = -10; px < W + 20; px += step * rr(0.6, 1.25)) {
+            const th = rr(hMin, hMax), tw = th * rr(0.36, 0.5);
+            if (skip && skip.some(r => px > r[0] && px < r[1])) continue;                       // перед домами деревьев нет
+            spruce(x, px, base + rr(-2, 2), th, tw, col, rim);
           }
-          x.lineTo(W + 20, H); x.closePath(); x.fill();
+          if (haze) { // дальние ряды светлеют к верху: воздушная дымка
+            const g = x.createLinearGradient(0, base - hMax, 0, base);
+            g.addColorStop(0, haze); g.addColorStop(1, "rgba(0,0,0,0)");
+            x.globalCompositeOperation = "source-atop"; x.fillStyle = g; x.fillRect(0, base - hMax - 4, W, hMax + 8); x.globalCompositeOperation = "source-over";
+          }
+        };
+        // дальний ряд: бледный, синеватый
+        hills(H * 0.74, H * 0.05, "rgba(34,48,86,.9)", 0.007, 0.019, 1.1);
+        forest(H * 0.76, H * 0.22, H * 0.4, 7, "rgba(30,43,78,.92)", "rgba(80,104,160,.22)");
+        // средний ряд и снежный холм под домами
+        hills(H * 0.86, H * 0.05, "rgba(54,72,118,.95)", 0.0055, 0.014, 3.4);
+        forest(H * 0.88, H * 0.3, H * 0.55, 11, "rgba(15,22,44,.97)", "rgba(60,84,140,.16)", null, "rgba(135,160,215,.30)");
+        // дома между средним и ближним рядом
+        const spots = W > 900 ? [W * rr(0.07, 0.17), W * rr(0.76, 0.85)] : [W * rr(0.5, 0.64)], skip = [];
+        for (const sx of spots) {
+          const w = rr(70, 96) * (W < 600 ? 0.8 : 1), h = w * rr(0.36, 0.42);
+          cabin(x, sx, H * 0.97, w, h, 1);
+          skip.push([sx - 26, sx + w + 26]);
         }
-        // пара крыш с тёплыми окнами между рядами
-        const houses = Math.max(2, Math.round(W / 420));
-        for (let i = 0; i < houses; i++) {
-          const hw = 46 + rnd() * 44, hh = 22 + rnd() * 18, hx = (i + 0.2 + rnd() * 0.6) * (W / houses), hy = H * 0.97;
-          x.fillStyle = "rgba(12,17,32,1)";
-          x.beginPath(); x.moveTo(hx - 4, hy - hh); x.lineTo(hx + hw / 2, hy - hh - hw * 0.28); x.lineTo(hx + hw + 4, hy - hh); x.lineTo(hx + hw + 4, hy + 4); x.lineTo(hx - 4, hy + 4); x.closePath(); x.fill();
-          const wins = 1 + Math.floor(rnd() * 3);
-          for (let w = 0; w < wins; w++) {
-            if (rnd() < 0.25) continue;
-            const wx = hx + 8 + w * (hw - 24) / Math.max(1, wins - 0.4), wy = hy - hh + 7 + rnd() * 6;
-            const g = x.createRadialGradient(wx + 3, wy + 4, 0, wx + 3, wy + 4, 14);
-            g.addColorStop(0, "rgba(255,196,110,.38)"); g.addColorStop(1, "rgba(255,196,110,0)");
-            x.fillStyle = g; x.fillRect(wx - 12, wy - 10, 30, 28);
-            x.fillStyle = "rgba(255,206,128,.95)"; x.fillRect(wx, wy, 6, 8);
+        // ближний ряд: почти чёрный, крупные ели по краям картинки
+        hills(H * 1.0, H * 0.03, "rgba(10,15,30,1)", 0.0045, 0.012, 5.2);
+        forest(H * 1.03, H * 0.44, H * 0.86, 24, "rgb(5,8,18)", null, skip, "rgba(120,145,200,.17)");
+        liveHouses(H);
+      }
+      // живые детали: дым из труб плывёт по ветру, свет в окнах чуть мерцает (оба эффекта идут на видеокарте)
+      let liveHost = null;
+      function liveHouses(H) {
+        if (!liveHost) {
+          liveHost = document.createElement("div");
+          liveHost.id = "horizonFx"; liveHost.setAttribute("aria-hidden", "true");
+          host.after(liveHost);
+        }
+        liveHost.textContent = "";
+        liveHost.style.height = H + "px";
+        const mobile = innerWidth < 600;
+        for (const hs of fxHouses) {
+          for (const w of hs.wins) {
+            const g = document.createElement("i");
+            g.className = "hz-win";
+            g.style.cssText = "left:" + (w.x - w.r) + "px;top:" + (w.y - w.r) + "px;width:" + w.r * 2 + "px;height:" + w.r * 2 + "px;animation-duration:" + (3 + Math.random() * 4).toFixed(2) + "s;animation-delay:-" + (Math.random() * 6).toFixed(2) + "s";
+            liveHost.appendChild(g);
+          }
+          const dir = Math.random() < 0.5 ? -1 : 1, puffs = mobile ? 3 : 5;
+          for (let i = 0; i < puffs; i++) {
+            const p = document.createElement("i");
+            p.className = "hz-smoke";
+            p.style.cssText = "left:" + (hs.chimX - 7) + "px;top:" + (hs.chimY - 10) + "px;--dx:" + (dir * (14 + Math.random() * 22)).toFixed(1) + "px;animation-delay:-" + (i * 8 / puffs + Math.random()).toFixed(2) + "s";
+            liveHost.appendChild(p);
           }
         }
       }
@@ -2519,6 +2665,8 @@ html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after {
       };
       let hgt = blur(field, Math.round((wispy ? 8 : 5) * F));
       yield;
+      const hgt2 = blur(field, Math.round((wispy ? 20 : 17) * F));      // более грубое сглаживание: по разнице видно ложбины и выпуклости клубов
+      yield;
       const image = ctx.createImageData(W, H);
       const Lx = .52, Ly = -.62, Lz = .6, Ll = Math.hypot(Lx, Ly, Lz), lx = Lx / Ll, ly = Ly / Ll, lz = Lz / Ll;
       const SL = (wispy ? 30 : 64) * F;       // насколько рельефным считаем облако
@@ -2533,13 +2681,14 @@ html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after {
           const diff = Math.max(0, nx * lx + ny * ly + nz * lz);                          // освещённость поверхности
           const thick = smooth((hgt[i] - .7) / .9) * (.4 + .6 * v);                      // толстая середина и низ темнее
           const rim = Math.max(0, nx * lx + ny * ly) * (1 - a) * .9;                      // серебристая кайма со стороны луны
-          let s = .36 + diff * .56 - thick * (wispy ? .06 : .16) - (wispy ? 0 : smooth((v - .55) / .3) * .10) + rim * .5 + fine[i] * .2 + (wispy ? .12 : 0);
+          const hollow = Math.max(0, Math.min(1, (hgt2[i] - hgt[i]) * 3.2)), bulge = Math.max(0, Math.min(1, (hgt[i] - hgt2[i]) * 2.4));
+          let s = .36 + diff * .56 - thick * (wispy ? .06 : .16) - (wispy ? 0 : smooth((v - .55) / .3) * .10) + rim * .5 + fine[i] * .26 + (wispy ? .12 : 0) - hollow * (wispy ? .05 : .15) + bulge * (wispy ? .02 : .09) * (.5 + diff);
           s = Math.max(.30, Math.min(1.2, s));
           const j = i * 4;
           image.data[j] = Math.min(255, 168 * s + 8 * (1 - s));
           image.data[j + 1] = Math.min(255, 186 * s + 8 * (1 - s));
           image.data[j + 2] = Math.min(255, 222 * s + 18 * (1 - s));
-          image.data[j + 3] = Math.round(Math.min(1, a) * 232);
+          image.data[j + 3] = Math.round(Math.pow(Math.min(1, a), 1.22) * 238);
         }
         if ((py & 15) === 15) yield;
       }
@@ -2746,28 +2895,37 @@ html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after {
       x.fillRect(0, 0, S, S);
       return c;
     })();
-    // Дым: 4 текстуры клубов из шума (края рваные, внутри завитки), рисуются с поворотом и разным размером.
+    // Дым: 8 текстур. Без резкого края: плотность плавно спадает от центра, внутри волокна и завитки из шума.
+    // Каждый клуб маленький и очень прозрачный, а дым получается из сотен наложенных клубов, как настоящий.
+    const SMOKE_N = 8, SMOKE_S = 192;
     const smokeSprites = (() => {
-      const S = 128, out = [];
-      for (let v = 0; v < 4; v++) {
+      const S = SMOKE_S, out = [];
+      for (let v = 0; v < SMOKE_N; v++) {
         let st = (v * 7919 + 104729) >>> 0;
         const rnd = () => { st = (Math.imul(st, 1664525) + 1013904223) >>> 0; return st / 4294967296; };
-        const grid = [32, 16, 8, 4].map(cell => { const n = Math.ceil(S / cell) + 2, a = new Float32Array(n * n); for (let i = 0; i < a.length; i++) a[i] = rnd(); return { cell, n, a }; });
+        const grid = [48, 24, 12, 6, 3].map(cell => { const n = Math.ceil(S / cell) + 3, a = new Float32Array(n * n); for (let i = 0; i < a.length; i++) a[i] = rnd(); return { cell, n, a }; });
         const sm = t => t * t * (3 - 2 * t);
-        const nz = (x, y, g) => { const gx = x / g.cell, gy = y / g.cell, ix = Math.floor(gx), iy = Math.floor(gy), tx = sm(gx - ix), ty = sm(gy - iy), A = (i, j) => g.a[j * g.n + i];
+        const nz = (x, y, g) => { x = Math.max(0, Math.min(S, x)); y = Math.max(0, Math.min(S, y)); const gx = x / g.cell, gy = y / g.cell, ix = Math.floor(gx), iy = Math.floor(gy), tx = sm(gx - ix), ty = sm(gy - iy), A = (i, j) => g.a[j * g.n + i];
           return (A(ix, iy) * (1 - tx) + A(ix + 1, iy) * tx) * (1 - ty) + (A(ix, iy + 1) * (1 - tx) + A(ix + 1, iy + 1) * tx) * ty; };
         const c = document.createElement("canvas");
         c.width = c.height = S;
         const x = c.getContext("2d"), img = x.createImageData(S, S);
+        const stretch = 0.75 + rnd() * 0.6;                                              // у каждого клуба своя вытянутость
         for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) {
-          const dx = (px - S / 2) / (S / 2), dy = (py - S / 2) / (S / 2), r = Math.hypot(dx, dy);
+          const dx = (px - S / 2) / (S / 2) / stretch, dy = (py - S / 2) / (S / 2) * stretch, r = Math.hypot(dx, dy);
           if (r >= 1) continue;
-          const f = nz(px + 9, py + 5, grid[0]) * .45 + nz(px, py, grid[1]) * .3 + nz(px, py, grid[2]) * .17 + nz(px, py, grid[3]) * .08;
-          const body = Math.max(0, 1 - r * r) * (.55 + f * .9) - (1 - f) * .25;       // рваный край
-          const alpha = Math.max(0, Math.min(1, body * 1.25));
-          const shade = 128 + (f - .5) * 110 - dy * 26;                                   // сверху чуть светлее, внутри завитки
+          // закручивание: координаты сдвигаются шумом, поэтому внутри клуба завитки, а не ровная каша
+          const wx = px + (nz(px + 31, py, grid[1]) - .5) * 46 + (nz(px, py + 9, grid[2]) - .5) * 16;
+          const wy = py + (nz(px, py + 57, grid[1]) - .5) * 46 + (nz(px + 17, py, grid[2]) - .5) * 16;
+          const f = nz(wx, wy, grid[0]) * .38 + nz(wx, wy, grid[1]) * .3 + nz(wx, wy, grid[2]) * .2 + nz(wx, wy, grid[3]) * .12;
+          const g2 = nz(wx + 70, wy + 40, grid[2]) * .6 + nz(wx, wy, grid[3]) * .4;
+          const ridge = 1 - Math.abs(g2 * 2 - 1);                                         // тонкие волокна
+          const env = Math.exp(-r * r * 2.7) * (1 - r * r);
+          const dens = env * (0.22 + 0.78 * Math.max(0, Math.min(1, f * 1.3 + ridge * 0.5 - 0.38)));
+          const alpha = Math.max(0, Math.min(1, dens * 1.25));
+          const shade = 108 + (f - .5) * 130 - dy * 36;                                   // сверху светлее, в завитках темнее
           const j = (py * S + px) * 4;
-          img.data[j] = shade * .9 + 28; img.data[j + 1] = shade * .95 + 30; img.data[j + 2] = shade * 1.08 + 36; img.data[j + 3] = alpha * 255;
+          img.data[j] = shade * .9 + 26; img.data[j + 1] = shade * .95 + 28; img.data[j + 2] = shade * 1.08 + 34; img.data[j + 3] = alpha * 255;
         }
         x.putImageData(img, 0, 0);
         out.push(c);
@@ -2778,15 +2936,15 @@ html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after {
     // цветные копии клубов дыма (создаются по требованию): подсветка повторяет рваную форму дыма
     const smokeTinted = [];
     function tintedSmoke(c, v) {
-      const key = c * 4 + v;
+      const key = c * SMOKE_N + v;
       if (smokeTinted[key]) return smokeTinted[key];
       const cv = document.createElement("canvas");
-      cv.width = cv.height = 128;
+      cv.width = cv.height = SMOKE_S;
       const x = cv.getContext("2d");
       x.drawImage(smokeSprites[v], 0, 0);
       x.globalCompositeOperation = "source-in";
       x.fillStyle = "rgb(" + FW_RGB[c].join(",") + ")";
-      x.fillRect(0, 0, 128, 128);
+      x.fillRect(0, 0, SMOKE_S, SMOKE_S);
       return (smokeTinted[key] = cv);
     }
 
@@ -3053,14 +3211,14 @@ html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after {
         emit(x, y, Math.cos(a) * v + bvx, Math.sin(a) * v + bvy);
       }
       // дым: много небольших клубов по всему шару, они расползаются и сносятся ветром; в центре гуще
-      const puffs = quality >= 2 ? 16 : quality === 1 ? 9 : 4, cap = quality >= 2 ? 150 : quality === 1 ? 90 : 36;
+      const puffs = quality >= 2 ? 34 : quality === 1 ? 18 : 8, cap = quality >= 2 ? 360 : quality === 1 ? 190 : 70;
       for (let i = 0; i < puffs && fwSmoke.length < cap; i++) {
         const a = Math.random() * 6.28, d = Math.sqrt(Math.random()) * radius * 0.62;
         fwSmoke.push({
           x: x + Math.cos(a) * d, y: y + Math.sin(a) * d,
           vx: Math.cos(a) * rand(0, 5) + rand(-3, 3), vy: Math.sin(a) * rand(0, 4) - rand(0, 2.5), age: 0, life: rand(9, 17),
-          r0: radius * rand(0.08, 0.15), r1: radius * rand(0.2, 0.42), a: rand(0.05, 0.1) * (1 - d / (radius * 0.9)),
-          c: pal.c0, spr: Math.floor(Math.random() * 4), rot: Math.random() * 6.28, spin: rand(-0.08, 0.08)
+          r0: radius * rand(0.07, 0.12), r1: radius * rand(0.15, 0.32), a: rand(0.08, 0.15) * (1 - d / (radius * 0.9)),
+          c: pal.c0, spr: Math.floor(Math.random() * SMOKE_N), rot: rand(-0.5, 0.5), spin: rand(-0.015, 0.015)
         });
       }
       FWAudio.burst(x, y, kind, n);
@@ -3170,7 +3328,7 @@ html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after {
           fwSmoke.push({
             x: r.x + rand(-1.5, 1.5), y: r.y + rand(0, 4), vx: rand(-3, 3), vy: rand(0, 3), age: 0, life: rand(3.5, 7),
             r0: rand(2.5, 4.5) * sc * w, r1: rand(12, 24) * sc * w, a: rand(0.07, 0.12) * Math.max(0.35, 1 - r.age / r.T * 0.5),
-            c: C_ORANGE, litT: 0.55, spr: Math.floor(Math.random() * 4), rot: Math.random() * 6.28, spin: rand(-0.3, 0.3)
+            c: C_ORANGE, litT: 0.55, spr: Math.floor(Math.random() * SMOKE_N), rot: rand(-0.6, 0.6), spin: rand(-0.05, 0.05)
           });
         }
         r.shedAcc += dt * 46;
@@ -3411,6 +3569,7 @@ html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after {
         snowCtx.save();
         snowCtx.translate(s.x, s.y);
         snowCtx.rotate(s.rot);
+        snowCtx.scale(1 + u * 0.75, 1 - u * 0.12);
         snowCtx.globalAlpha = a;
         snowCtx.drawImage(smokeSprites[s.spr], -r, -r, r * 2, r * 2);
         if (lit > 0.03) {

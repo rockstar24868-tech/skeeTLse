@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "away",
   "privacy": "public",
-  "game": "Blender",
-  "gameId": "365670",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/365670/capsule_184x69.jpg",
+  "game": "GeoGuessr Steam Edition",
+  "gameId": "3478870",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/3478870/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798296539,
   "playtime": {
@@ -102,6 +102,12 @@
   "hours2w": 243.3,
   "recent": [
     {
+      "id": "365670",
+      "n": "Blender",
+      "h": 7.6,
+      "total": 7.6
+    },
+    {
       "id": "730",
       "n": "Counter-Strike 2",
       "h": 29.7,
@@ -112,12 +118,6 @@
       "n": "Vealo - Clean Desktop",
       "h": 179.3,
       "total": 230.2
-    },
-    {
-      "id": "3478870",
-      "n": "GeoGuessr Steam Edition",
-      "h": 2.1,
-      "total": 41.4
     },
     {
       "id": "236390",
@@ -132,5 +132,5 @@
       "total": 0.0
     }
   ],
-  "updated": 1798298400
+  "updated": 1798298465
 }

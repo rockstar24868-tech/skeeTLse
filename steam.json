@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Blender",
-  "gameId": "365670",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/365670/capsule_184x69.jpg",
+  "game": "Vealo - Clean Desktop",
+  "gameId": "4940750",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798310213,
   "playtime": {
@@ -99,8 +99,14 @@
     "4704690": 16.7,
     "5711280": 0.0
   },
-  "hours2w": 251.1,
+  "hours2w": 251.2,
   "recent": [
+    {
+      "id": "365670",
+      "n": "Blender",
+      "h": 14.0,
+      "total": 14.0
+    },
     {
       "id": "704850",
       "n": "Thief Simulator",
@@ -120,17 +126,11 @@
       "total": 782.8
     },
     {
-      "id": "4940750",
-      "n": "Vealo - Clean Desktop",
-      "h": 180.2,
-      "total": 236.5
-    },
-    {
       "id": "236390",
       "n": "War Thunder",
       "h": 0.6,
       "total": 32.6
     }
   ],
-  "updated": 1798321040
+  "updated": 1798321533
 }

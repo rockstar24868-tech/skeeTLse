@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Blender",
-  "gameId": "365670",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/365670/capsule_184x69.jpg",
+  "game": "Thief Simulator",
+  "gameId": "704850",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/704850/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798310213,
   "playtime": {
@@ -99,8 +99,14 @@
     "4704690": 16.7,
     "5711280": 0.0
   },
-  "hours2w": 247.2,
+  "hours2w": 247.1,
   "recent": [
+    {
+      "id": "365670",
+      "n": "Blender",
+      "h": 10.9,
+      "total": 10.8
+    },
     {
       "id": "3478870",
       "n": "GeoGuessr Steam Edition",
@@ -124,13 +130,7 @@
       "n": "War Thunder",
       "h": 0.6,
       "total": 32.6
-    },
-    {
-      "id": "2908480",
-      "n": "Gladio Mori Demo",
-      "h": 0.0,
-      "total": 0.0
     }
   ],
-  "updated": 1798310500
+  "updated": 1798310628
 }

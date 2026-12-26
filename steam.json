@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
+  "game": "War Thunder",
+  "gameId": "236390",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/236390/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798275306,
   "playtime": {
@@ -98,8 +98,14 @@
     "4704690": 16.7,
     "5711280": 0.0
   },
-  "hours2w": 241.6,
+  "hours2w": 241.5,
   "recent": [
+    {
+      "id": "4940750",
+      "n": "Vealo - Clean Desktop",
+      "h": 179.3,
+      "total": 223.4
+    },
     {
       "id": "365670",
       "n": "Blender",
@@ -123,13 +129,7 @@
       "n": "Counter-Strike 2",
       "h": 28.5,
       "total": 781.6
-    },
-    {
-      "id": "480",
-      "n": "Spacewar",
-      "h": 10.0,
-      "total": 34.9
     }
   ],
-  "updated": 1798275328
+  "updated": 1798275391
 }

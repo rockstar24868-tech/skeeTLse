@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
+  "game": "Blender",
+  "gameId": "365670",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/365670/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798270407,
   "playtime": {
@@ -101,6 +101,12 @@
   "hours2w": 240.8,
   "recent": [
     {
+      "id": "4940750",
+      "n": "Vealo - Clean Desktop",
+      "h": 179.2,
+      "total": 222.0
+    },
+    {
       "id": "2908480",
       "n": "Gladio Mori Demo",
       "h": 0.0,
@@ -123,13 +129,7 @@
       "n": "Spacewar",
       "h": 10.0,
       "total": 34.9
-    },
-    {
-      "id": "4465480",
-      "n": "Counter-Strike:Global Offensive",
-      "h": 0.4,
-      "total": 221.0
     }
   ],
-  "updated": 1798270665
+  "updated": 1798270857
 }

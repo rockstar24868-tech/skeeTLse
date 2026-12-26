@@ -2,7 +2,7 @@
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
   "state": "in-game",
-  "persona": "online",
+  "persona": "away",
   "privacy": "public",
   "game": "Thief Simulator",
   "gameId": "704850",
@@ -122,7 +122,7 @@
     {
       "id": "4940750",
       "n": "Vealo - Clean Desktop",
-      "h": 179.2,
+      "h": 179.1,
       "total": 233.4
     },
     {
@@ -132,5 +132,5 @@
       "total": 32.6
     }
   ],
-  "updated": 1798310628
+  "updated": 1798310951
 }

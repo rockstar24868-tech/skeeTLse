@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Thief Simulator",
-  "gameId": "704850",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/704850/capsule_184x69.jpg",
+  "game": "Blender",
+  "gameId": "365670",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/365670/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798310213,
   "playtime": {
@@ -52,7 +52,7 @@
     "645630": 6.9,
     "674750": 0.0,
     "700580": 0.0,
-    "704850": 0.0,
+    "704850": 0.2,
     "738520": 0.1,
     "739630": 80.2,
     "769920": 0.0,
@@ -99,13 +99,13 @@
     "4704690": 16.7,
     "5711280": 0.0
   },
-  "hours2w": 246.9,
+  "hours2w": 247.1,
   "recent": [
     {
-      "id": "365670",
-      "n": "Blender",
-      "h": 10.9,
-      "total": 10.8
+      "id": "704850",
+      "n": "Thief Simulator",
+      "h": 0.2,
+      "total": 0.2
     },
     {
       "id": "3478870",
@@ -132,5 +132,5 @@
       "total": 32.6
     }
   ],
-  "updated": 1798311280
+  "updated": 1798311537
 }

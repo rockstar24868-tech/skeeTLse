@@ -1,12 +1,12 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "offline",
-  "persona": "offline",
+  "state": "in-game",
+  "persona": "online",
   "privacy": "public",
-  "game": "",
-  "gameId": "",
-  "gameIcon": "",
+  "game": "Vealo - Clean Desktop",
+  "gameId": "4940750",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798262862,
   "playtime": {
@@ -101,12 +101,6 @@
   "hours2w": 239.6,
   "recent": [
     {
-      "id": "4940750",
-      "n": "Vealo - Clean Desktop",
-      "h": 178.0,
-      "total": 220.0
-    },
-    {
       "id": "3478870",
       "n": "GeoGuessr Steam Edition",
       "h": 0.9,
@@ -129,7 +123,13 @@
       "n": "Counter-Strike:Global Offensive",
       "h": 0.4,
       "total": 221.0
+    },
+    {
+      "id": "404790",
+      "n": "Godot Engine",
+      "h": 7.7,
+      "total": 7.7
     }
   ],
-  "updated": 1798262863
+  "updated": 1798262928
 }

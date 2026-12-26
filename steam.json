@@ -2,7 +2,7 @@
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
   "state": "in-game",
-  "persona": "online",
+  "persona": "away",
   "privacy": "public",
   "game": "War Thunder",
   "gameId": "236390",
@@ -98,7 +98,7 @@
     "4704690": 16.7,
     "5711280": 0.0
   },
-  "hours2w": 241.4,
+  "hours2w": 241.3,
   "recent": [
     {
       "id": "4940750",
@@ -131,5 +131,5 @@
       "total": 781.6
     }
   ],
-  "updated": 1798275646
+  "updated": 1798275831
 }

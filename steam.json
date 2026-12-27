@@ -1,14 +1,14 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "in-game",
-  "persona": "away",
+  "state": "offline",
+  "persona": "offline",
   "privacy": "public",
-  "game": "War Thunder",
-  "gameId": "236390",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/236390/capsule_184x69.jpg",
+  "game": "",
+  "gameId": "",
+  "gameIcon": "",
   "gameMap": "",
-  "lastOnline": 1798366930,
+  "lastOnline": 1798371905,
   "playtime": {
     "10": 2.8,
     "80": 0.0,
@@ -99,8 +99,14 @@
     "4704690": 16.7,
     "5711280": 0.0
   },
-  "hours2w": 261.6,
+  "hours2w": 262.3,
   "recent": [
+    {
+      "id": "236390",
+      "n": "War Thunder",
+      "h": 2.0,
+      "total": 33.6
+    },
     {
       "id": "365670",
       "n": "Blender",
@@ -110,7 +116,7 @@
     {
       "id": "4940750",
       "n": "Vealo - Clean Desktop",
-      "h": 185.2,
+      "h": 185.6,
       "total": 242.6
     },
     {
@@ -124,13 +130,7 @@
       "n": "GeoGuessr Steam Edition",
       "h": 3.1,
       "total": 42.3
-    },
-    {
-      "id": "730",
-      "n": "Counter-Strike 2",
-      "h": 29.7,
-      "total": 782.8
     }
   ],
-  "updated": 1798371840
+  "updated": 1798371904
 }

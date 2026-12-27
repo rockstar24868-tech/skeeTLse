@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
+  "game": "Spacewar",
+  "gameId": "480",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/480/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798391197,
   "playtime": {
@@ -102,6 +102,12 @@
   "hours2w": 263.9,
   "recent": [
     {
+      "id": "4940750",
+      "n": "Vealo - Clean Desktop",
+      "h": 185.1,
+      "total": 248.2
+    },
+    {
       "id": "365670",
       "n": "Blender",
       "h": 22.2,
@@ -124,13 +130,7 @@
       "n": "GeoGuessr Steam Edition",
       "h": 3.1,
       "total": 42.3
-    },
-    {
-      "id": "730",
-      "n": "Counter-Strike 2",
-      "h": 29.1,
-      "total": 782.8
     }
   ],
-  "updated": 1798393199
+  "updated": 1798393325
 }

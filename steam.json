@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
+  "game": "Blender",
+  "gameId": "365670",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/365670/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798391197,
   "playtime": {
@@ -99,8 +99,14 @@
     "4704690": 16.7,
     "5711280": 0.0
   },
-  "hours2w": 263.9,
+  "hours2w": 263.8,
   "recent": [
+    {
+      "id": "4940750",
+      "n": "Vealo - Clean Desktop",
+      "h": 185.4,
+      "total": 249.4
+    },
     {
       "id": "236390",
       "n": "War Thunder",
@@ -112,12 +118,6 @@
       "n": "Spacewar",
       "h": 10.0,
       "total": 34.9
-    },
-    {
-      "id": "365670",
-      "n": "Blender",
-      "h": 22.2,
-      "total": 22.9
     },
     {
       "id": "704850",
@@ -132,5 +132,5 @@
       "total": 42.3
     }
   ],
-  "updated": 1798395727
+  "updated": 1798395916
 }

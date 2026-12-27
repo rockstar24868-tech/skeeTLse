@@ -1,12 +1,12 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "offline",
-  "persona": "offline",
+  "state": "in-game",
+  "persona": "online",
   "privacy": "public",
-  "game": "",
-  "gameId": "",
-  "gameIcon": "",
+  "game": "Vealo - Clean Desktop",
+  "gameId": "4940750",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798371905,
   "playtime": {
@@ -114,12 +114,6 @@
       "total": 18.9
     },
     {
-      "id": "4940750",
-      "n": "Vealo - Clean Desktop",
-      "h": 185.6,
-      "total": 242.6
-    },
-    {
       "id": "704850",
       "n": "Thief Simulator",
       "h": 0.2,
@@ -130,7 +124,13 @@
       "n": "GeoGuessr Steam Edition",
       "h": 3.1,
       "total": 42.3
+    },
+    {
+      "id": "730",
+      "n": "Counter-Strike 2",
+      "h": 29.7,
+      "total": 782.8
     }
   ],
-  "updated": 1798371904
+  "updated": 1798371969
 }

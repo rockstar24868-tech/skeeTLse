@@ -2,7 +2,7 @@
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
   "state": "in-game",
-  "persona": "online",
+  "persona": "away",
   "privacy": "public",
   "game": "Blender",
   "gameId": "365670",
@@ -132,5 +132,5 @@
       "total": 32.6
     }
   ],
-  "updated": 1798365047
+  "updated": 1798365480
 }

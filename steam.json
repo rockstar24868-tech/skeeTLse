@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Blender",
-  "gameId": "365670",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/365670/capsule_184x69.jpg",
+  "game": "War Thunder",
+  "gameId": "236390",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/236390/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798371905,
   "playtime": {
@@ -99,19 +99,19 @@
     "4704690": 16.7,
     "5711280": 0.0
   },
-  "hours2w": 262.1,
+  "hours2w": 262.5,
   "recent": [
+    {
+      "id": "365670",
+      "n": "Blender",
+      "h": 18.8,
+      "total": 19.4
+    },
     {
       "id": "4940750",
       "n": "Vealo - Clean Desktop",
       "h": 185.4,
       "total": 243.5
-    },
-    {
-      "id": "236390",
-      "n": "War Thunder",
-      "h": 2.0,
-      "total": 34.0
     },
     {
       "id": "704850",
@@ -132,5 +132,5 @@
       "total": 782.8
     }
   ],
-  "updated": 1798374339
+  "updated": 1798374403
 }

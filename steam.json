@@ -1,12 +1,12 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "offline",
-  "persona": "offline",
+  "state": "in-game",
+  "persona": "online",
   "privacy": "public",
-  "game": "",
-  "gameId": "",
-  "gameIcon": "",
+  "game": "Vealo - Clean Desktop",
+  "gameId": "4940750",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798402516,
   "playtime": {
@@ -102,12 +102,6 @@
   "hours2w": 260.7,
   "recent": [
     {
-      "id": "4940750",
-      "n": "Vealo - Clean Desktop",
-      "h": 183.9,
-      "total": 252.0
-    },
-    {
       "id": "365670",
       "n": "Blender",
       "h": 22.9,
@@ -130,7 +124,13 @@
       "n": "Thief Simulator",
       "h": 0.2,
       "total": 0.2
+    },
+    {
+      "id": "3478870",
+      "n": "GeoGuessr Steam Edition",
+      "h": 3.1,
+      "total": 42.3
     }
   ],
-  "updated": 1798433848
+  "updated": 1798433911
 }

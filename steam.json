@@ -1,12 +1,12 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "online",
+  "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "",
-  "gameId": "",
-  "gameIcon": "",
+  "game": "Blender",
+  "gameId": "365670",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/365670/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798553185,
   "playtime": {
@@ -101,12 +101,6 @@
   "hours2w": 269.6,
   "recent": [
     {
-      "id": "365670",
-      "n": "Blender",
-      "h": 35.7,
-      "total": 40.1
-    },
-    {
       "id": "4940750",
       "n": "Vealo - Clean Desktop",
       "h": 183.3,
@@ -129,7 +123,13 @@
       "n": "War Thunder",
       "h": 3.7,
       "total": 35.7
+    },
+    {
+      "id": "480",
+      "n": "Spacewar",
+      "h": 10.0,
+      "total": 34.9
     }
   ],
-  "updated": 1798553266
+  "updated": 1798553329
 }

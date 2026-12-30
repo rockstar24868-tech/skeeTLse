@@ -1,14 +1,14 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "in-game",
-  "persona": "online",
+  "state": "offline",
+  "persona": "offline",
   "privacy": "public",
-  "game": "Blender",
-  "gameId": "365670",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/365670/capsule_184x69.jpg",
+  "game": "",
+  "gameId": "",
+  "gameIcon": "",
   "gameMap": "",
-  "lastOnline": 1798665304,
+  "lastOnline": 1798668025,
   "playtime": {
     "10": 2.8,
     "80": 0.0,
@@ -98,12 +98,18 @@
     "4704690": 16.7,
     "5711280": 0.0
   },
-  "hours2w": 286.4,
+  "hours2w": 286.9,
   "recent": [
+    {
+      "id": "365670",
+      "n": "Blender",
+      "h": 51.1,
+      "total": 56.5
+    },
     {
       "id": "4940750",
       "n": "Vealo - Clean Desktop",
-      "h": 184.2,
+      "h": 184.5,
       "total": 293.6
     },
     {
@@ -123,13 +129,7 @@
       "n": "Gladio Mori Demo",
       "h": 0.1,
       "total": 0.1
-    },
-    {
-      "id": "236390",
-      "n": "War Thunder",
-      "h": 3.7,
-      "total": 35.7
     }
   ],
-  "updated": 1798667740
+  "updated": 1798668050
 }

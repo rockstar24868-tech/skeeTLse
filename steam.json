@@ -8,7 +8,7 @@
   "gameId": "365670",
   "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/365670/capsule_184x69.jpg",
   "gameMap": "",
-  "lastOnline": 1798703100,
+  "lastOnline": 1798705028,
   "playtime": {
     "10": 2.8,
     "80": 0.0,
@@ -98,7 +98,7 @@
     "4704690": 16.7,
     "5711280": 0.0
   },
-  "hours2w": 288.1,
+  "hours2w": 288.2,
   "recent": [
     {
       "id": "4940750",
@@ -131,5 +131,5 @@
       "total": 35.7
     }
   ],
-  "updated": 1798704913
+  "updated": 1798705037
 }

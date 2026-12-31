@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
+  "game": "GeoGuessr Steam Edition",
+  "gameId": "3478870",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/3478870/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798723036,
   "playtime": {
@@ -101,6 +101,12 @@
   "hours2w": 292.8,
   "recent": [
     {
+      "id": "4940750",
+      "n": "Vealo - Clean Desktop",
+      "h": 186.8,
+      "total": 298.8
+    },
+    {
       "id": "365670",
       "n": "Blender",
       "h": 54.8,
@@ -123,13 +129,7 @@
       "n": "Gladio Mori Demo",
       "h": 0.1,
       "total": 0.1
-    },
-    {
-      "id": "236390",
-      "n": "War Thunder",
-      "h": 3.7,
-      "total": 35.7
     }
   ],
-  "updated": 1798723170
+  "updated": 1798723233
 }

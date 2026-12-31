@@ -1,20 +1,20 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "in-game",
-  "persona": "online",
+  "state": "offline",
+  "persona": "offline",
   "privacy": "public",
-  "game": "Counter-Strike 2",
-  "gameId": "730",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/capsule_184x69.jpg",
+  "game": "",
+  "gameId": "",
+  "gameIcon": "",
   "gameMap": "",
-  "lastOnline": 1798723036,
+  "lastOnline": 1798731683,
   "playtime": {
     "10": 2.8,
     "80": 0.0,
     "100": 0.0,
     "240": 2.9,
-    "730": 786.4,
+    "730": 786.5,
     "8650": 0.0,
     "204450": 0.0,
     "214340": 0.0,
@@ -101,6 +101,12 @@
   "hours2w": 294.4,
   "recent": [
     {
+      "id": "730",
+      "n": "Counter-Strike 2",
+      "h": 25.9,
+      "total": 786.5
+    },
+    {
       "id": "365670",
       "n": "Blender",
       "h": 55.6,
@@ -123,13 +129,7 @@
       "n": "Pigeon Agents",
       "h": 0.1,
       "total": 0.1
-    },
-    {
-      "id": "2908480",
-      "n": "Gladio Mori Demo",
-      "h": 0.1,
-      "total": 0.1
     }
   ],
-  "updated": 1798731636
+  "updated": 1798731702
 }

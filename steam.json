@@ -1,12 +1,12 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "offline",
-  "persona": "offline",
+  "state": "in-game",
+  "persona": "online",
   "privacy": "public",
-  "game": "",
-  "gameId": "",
-  "gameIcon": "",
+  "game": "Vealo - Clean Desktop",
+  "gameId": "4940750",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798756706,
   "playtime": {
@@ -101,12 +101,6 @@
   "hours2w": 303.4,
   "recent": [
     {
-      "id": "4940750",
-      "n": "Vealo - Clean Desktop",
-      "h": 190.6,
-      "total": 308.6
-    },
-    {
       "id": "2908480",
       "n": "Gladio Mori Demo",
       "h": 0.7,
@@ -129,7 +123,13 @@
       "n": "GeoGuessr Steam Edition",
       "h": 3.6,
       "total": 42.8
+    },
+    {
+      "id": "5538620",
+      "n": "Pigeon Agents",
+      "h": 0.1,
+      "total": 0.1
     }
   ],
-  "updated": 1798756711
+  "updated": 1798756775
 }

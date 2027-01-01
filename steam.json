@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
+  "game": "Gladio Mori Demo",
+  "gameId": "2908480",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/2908480/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798785937,
   "playtime": {
@@ -98,8 +98,14 @@
     "4704690": 16.7,
     "5711280": 0.0
   },
-  "hours2w": 306.8,
+  "hours2w": 306.7,
   "recent": [
+    {
+      "id": "4940750",
+      "n": "Vealo - Clean Desktop",
+      "h": 193.9,
+      "total": 312.6
+    },
     {
       "id": "4262460",
       "n": "ROB RUN",
@@ -111,12 +117,6 @@
       "n": "Blender",
       "h": 59.3,
       "total": 64.8
-    },
-    {
-      "id": "2908480",
-      "n": "Gladio Mori Demo",
-      "h": 0.7,
-      "total": 0.7
     },
     {
       "id": "730",
@@ -131,5 +131,5 @@
       "total": 42.8
     }
   ],
-  "updated": 1798792224
+  "updated": 1798792471
 }

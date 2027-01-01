@@ -2,7 +2,7 @@
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
   "state": "in-game",
-  "persona": "online",
+  "persona": "away",
   "privacy": "public",
   "game": "Blender",
   "gameId": "365670",
@@ -127,9 +127,9 @@
     {
       "id": "730",
       "n": "Counter-Strike 2",
-      "h": 24.4,
+      "h": 24.3,
       "total": 787.1
     }
   ],
-  "updated": 1798831954
+  "updated": 1798832018
 }

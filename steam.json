@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
+  "game": "Godot Engine",
+  "gameId": "404790",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/404790/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798798512,
   "playtime": {
@@ -101,6 +101,12 @@
   "hours2w": 307.4,
   "recent": [
     {
+      "id": "4940750",
+      "n": "Vealo - Clean Desktop",
+      "h": 193.9,
+      "total": 313.1
+    },
+    {
       "id": "2908480",
       "n": "Gladio Mori Demo",
       "h": 1.4,
@@ -123,13 +129,7 @@
       "n": "Counter-Strike 2",
       "h": 26.6,
       "total": 787.1
-    },
-    {
-      "id": "3478870",
-      "n": "GeoGuessr Steam Edition",
-      "h": 3.6,
-      "total": 42.8
     }
   ],
-  "updated": 1798798593
+  "updated": 1798798841
 }

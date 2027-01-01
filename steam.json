@@ -1,12 +1,12 @@
 {
   "name": "skeeTLse ♛",
   "avatar": "https://avatars.steamstatic.com/4f3fabb2ca7886d8f802db801e83d30d8a5cf589_full.jpg",
-  "state": "offline",
-  "persona": "offline",
+  "state": "in-game",
+  "persona": "online",
   "privacy": "public",
-  "game": "",
-  "gameId": "",
-  "gameIcon": "",
+  "game": "Blender",
+  "gameId": "365670",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/365670/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798826835,
   "playtime": {
@@ -98,14 +98,8 @@
     "4704690": 16.7,
     "5711280": 0.0
   },
-  "hours2w": 311.4,
+  "hours2w": 311.3,
   "recent": [
-    {
-      "id": "365670",
-      "n": "Blender",
-      "h": 64.7,
-      "total": 69.7
-    },
     {
       "id": "4940750",
       "n": "Vealo - Clean Desktop",
@@ -129,7 +123,13 @@
       "n": "ROB RUN",
       "h": 0.0,
       "total": 106.6
+    },
+    {
+      "id": "730",
+      "n": "Counter-Strike 2",
+      "h": 25.6,
+      "total": 787.1
     }
   ],
-  "updated": 1798827305
+  "updated": 1798827368
 }

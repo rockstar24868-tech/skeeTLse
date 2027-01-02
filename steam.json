@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Vealo - Clean Desktop",
-  "gameId": "4940750",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/4940750/capsule_184x69.jpg",
+  "game": "Blender",
+  "gameId": "365670",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/365670/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798907144,
   "playtime": {
@@ -101,10 +101,10 @@
   "hours2w": 308.9,
   "recent": [
     {
-      "id": "365670",
-      "n": "Blender",
-      "h": 71.7,
-      "total": 77.1
+      "id": "4940750",
+      "n": "Vealo - Clean Desktop",
+      "h": 191.1,
+      "total": 334.1
     },
     {
       "id": "2908480",
@@ -131,5 +131,5 @@
       "total": 7.8
     }
   ],
-  "updated": 1798909608
+  "updated": 1798909672
 }

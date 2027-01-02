@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "GeoGuessr Steam Edition",
-  "gameId": "3478870",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/3478870/capsule_184x69.jpg",
+  "game": "Blender",
+  "gameId": "365670",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/365670/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798896452,
   "playtime": {
@@ -101,6 +101,12 @@
   "hours2w": 309.5,
   "recent": [
     {
+      "id": "3478870",
+      "n": "GeoGuessr Steam Edition",
+      "h": 3.6,
+      "total": 42.8
+    },
+    {
       "id": "730",
       "n": "Counter-Strike 2",
       "h": 21.6,
@@ -113,12 +119,6 @@
       "total": 331.1
     },
     {
-      "id": "365670",
-      "n": "Blender",
-      "h": 70.5,
-      "total": 76.0
-    },
-    {
       "id": "2908480",
       "n": "Gladio Mori Demo",
       "h": 1.8,
@@ -127,9 +127,9 @@
     {
       "id": "404790",
       "n": "Godot Engine",
-      "h": 6.8,
+      "h": 6.7,
       "total": 7.8
     }
   ],
-  "updated": 1798899371
+  "updated": 1798899434
 }

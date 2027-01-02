@@ -4,9 +4,9 @@
   "state": "in-game",
   "persona": "online",
   "privacy": "public",
-  "game": "Gladio Mori Demo",
-  "gameId": "2908480",
-  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/2908480/capsule_184x69.jpg",
+  "game": "Blender",
+  "gameId": "365670",
+  "gameIcon": "https://cdn.cloudflare.steamstatic.com/steam/apps/365670/capsule_184x69.jpg",
   "gameMap": "",
   "lastOnline": 1798899443,
   "playtime": {
@@ -98,12 +98,18 @@
     "4704690": 16.7,
     "5711280": 0.0
   },
-  "hours2w": 309.4,
+  "hours2w": 309.8,
   "recent": [
+    {
+      "id": "2908480",
+      "n": "Gladio Mori Demo",
+      "h": 2.2,
+      "total": 2.2
+    },
     {
       "id": "4940750",
       "n": "Vealo - Clean Desktop",
-      "h": 191.0,
+      "h": 190.9,
       "total": 332.0
     },
     {
@@ -111,12 +117,6 @@
       "n": "GeoGuessr Steam Edition",
       "h": 4.2,
       "total": 43.5
-    },
-    {
-      "id": "365670",
-      "n": "Blender",
-      "h": 70.6,
-      "total": 76.1
     },
     {
       "id": "730",
@@ -127,9 +127,9 @@
     {
       "id": "404790",
       "n": "Godot Engine",
-      "h": 6.0,
+      "h": 5.9,
       "total": 7.8
     }
   ],
-  "updated": 1798902254
+  "updated": 1798902317
 }
